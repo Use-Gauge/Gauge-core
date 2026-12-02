@@ -54,6 +54,9 @@ deliberately, so the boundary is a stated policy rather than a reaction to a
 specific PR. See [docs/maintainer-owned-areas.md](docs/maintainer-owned-areas.md).
 The risk score composition and label methodology are still unwritten.
 
+The [threat model](docs/threat-model.md) is maintainer-owned; propose threats by
+issue, and only the maintainer edits statuses.
+
 ## What is wanted
 
 - **Ingestion.** Endpoint coverage, pagination edge cases, retry behaviour,

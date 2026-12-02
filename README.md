@@ -89,6 +89,7 @@ unrecoverable and their P&L is genuinely unknowable rather than zero.
 | [docs/metrics.md](docs/metrics.md) | Definition of each metric: formula, units, UNKNOWN conditions |
 | [docs/non-goals.md](docs/non-goals.md) | What Gauge will not do |
 | [docs/backlog-proposal.md](docs/backlog-proposal.md) | Proposed first issues |
+| [docs/threat-model.md](docs/threat-model.md) | What can go wrong, what is tested, what is open |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, and what is maintainer-owned |
 
 ## Licence

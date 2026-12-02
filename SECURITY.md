@@ -20,6 +20,9 @@ Use GitHub's private vulnerability reporting on this repository
 Expect an acknowledgement within 7 days. Gauge is maintained by a small team
 and has no bounty.
 
+See the [threat model](docs/threat-model.md) for what is defended, what is
+open, and what is out of scope.
+
 ## What is not a vulnerability
 
 A *disagreement* with a metric definition is a normal issue; see
