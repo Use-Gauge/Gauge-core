@@ -1,0 +1,10 @@
+# Maintainer-owned areas: see docs/maintainer-owned-areas.md.
+# Blast radius, not gatekeeping: a change here alters what a published number means.
+/pkg/metrics/gauge_metrics/     @Fury03
+/docs/metrics.md                @Fury03
+/docs/metrics-verification.md   @Fury03
+/docs/data-survey.md            @Fury03
+/docs/threat-model.md           @Fury03
+/docs/api/                      @Fury03
+/pkg/census/run.go              @Fury03
+/.github/                       @Fury03
