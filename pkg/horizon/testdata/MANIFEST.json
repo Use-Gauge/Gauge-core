@@ -1,0 +1,18 @@
+{
+  "note": "sha256 of each recorded Horizon response. 'first_committed' is the git date the file entered the repo; the exact capture time and query were not recorded when these were saved, so they are unknown rather than guessed. Change a fixture and this file in the same commit, with the reason in the message.",
+  "source": "https://horizon.stellar.org (mainnet)",
+  "files": {
+    "holders_page.json": {
+      "sha256": "68c850b73afb40313f49e17967164c84f99049c294bac90a4b36e8d907b88163",
+      "first_committed": "2026-09-06T07:31:36+01:00"
+    },
+    "pools_page.json": {
+      "sha256": "c01d8ffcb66d713be87c5052bd9faca469344271a43ddb42a5ac844b41670bed",
+      "first_committed": "2026-09-06T07:31:36+01:00"
+    },
+    "trades_page.json": {
+      "sha256": "9c1531660cbf4564d205473ae4546b91d4ff2cdf52dd439affbe8ab1d0026ac9",
+      "first_committed": "2026-09-06T17:48:06+01:00"
+    }
+  }
+}
