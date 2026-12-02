@@ -8,7 +8,7 @@ arithmetic is shown so a reader can do it on paper.
 Reproduce with:
 
 ```sh
-make py-test          # 55 tests
+make py-test          # 97 tests
 ```
 
 **Nothing here is verified against Gauge's own output.** A formula checked only
@@ -305,6 +305,33 @@ by 5, while the medians barely moved. That is the shape of the hazard: the
 aggregate looked reasonable throughout, and only individual pools were wrong.
 
 ---
+
+## 9. A second computation that shares no code
+
+`scripts/verify_metrics.py` recomputes four metrics by a different route and
+imports nothing from `gauge_metrics`:
+
+| Metric | Production route | Independent route |
+|---|---|---|
+| IL | `2*sqrt(r)/(1+r) - 1` | simulate the pool: deposit 1e6/1e6, move to price r along x*y=k, compare value with holding. Exact `Fraction` when r is a rational square |
+| Fee yield | `sqrt(k)/shares` ratios | same quantity from raw reserves and shares, in `Fraction` where the root is exact |
+| Drawdown | running peak, one pass | every (earlier, later) pair |
+| HHI | `Decimal` sum of squared shares | `Fraction` |
+
+Reproduce: `python3 scripts/verify_metrics.py` prints the table;
+`pytest pkg/metrics/tests/test_independent.py` compares it with the package
+(29 comparisons, tolerance 1e-40, all agree). Three of the IL values can be
+redone on paper: r=4 gives -1/5, r=9 gives -2/5, r=100 gives -81/101.
+
+**Known-wrong variants.** The same test file lists six plausible mistakes
+(for example `sqrt(r)/(1+r) - 1`, or omitting the `- 1`) and requires each to
+disagree with the independent result at some r. They all do, which shows the
+comparison would notice if the production formula drifted toward one.
+
+**What this does not establish.** Both routes assume a constant-product 50/50
+pool with no fee on rebalancing. The fee-retention assumption behind fee yield
+(fees stay in the reserves) is *not* tested here; it needs a recorded trade
+and is still unverified.
 
 ## What is *not* verified here
 
