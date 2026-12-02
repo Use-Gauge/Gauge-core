@@ -62,6 +62,18 @@ type Manifest struct {
 
 	// Trades records the price-history pass. Nil when it did not run.
 	Trades *TradeStats `json:"trades,omitempty"`
+
+	// Files holds the sha256 and row count of every data file in the run, so
+	// a reader can tell whether the bytes are the ones this run wrote. Absent
+	// in runs made before this field existed; Verify reports those as unhashed
+	// rather than as valid.
+	Files map[string]FileInfo `json:"files,omitempty"`
+}
+
+// FileInfo identifies one data file in a run.
+type FileInfo struct {
+	SHA256 string `json:"sha256"`
+	Rows   int    `json:"rows"`
 }
 
 // HolderStats describes the position-attribution pass.
@@ -246,6 +258,12 @@ func (w *Writer) Close(m Manifest) error {
 	}
 
 	m.DurationS = int64(m.FinishedAt.Sub(m.StartedAt) / time.Second)
+
+	files, err := hashRunFiles(w.dir)
+	if err != nil {
+		return err
+	}
+	m.Files = files
 
 	// PoolsFailed is enumerated in the manifest, and a nil slice would encode
 	// as null. An explicit empty list says "the attribution pass ran and
