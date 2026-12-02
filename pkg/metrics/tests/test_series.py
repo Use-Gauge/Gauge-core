@@ -3,6 +3,7 @@
 from decimal import Decimal as D
 
 from gauge_metrics.series import max_drawdown, price_series, realised_volatility
+from gauge_metrics.unknown import Reason, Unknown
 
 
 def dd(*xs):
@@ -23,9 +24,10 @@ def test_monotonic_rise_is_zero_not_none():
     assert dd("1", "2", "3") == D(0)
 
 
-def test_too_short_is_none():
-    assert dd("1") is None
-    assert max_drawdown([]).max_drawdown is None
+def test_too_short_is_unknown_with_a_reason():
+    unknown = Unknown(Reason.INSUFFICIENT_OBSERVATIONS)
+    assert dd("1") == unknown
+    assert max_drawdown([]).max_drawdown == unknown
 
 
 def test_drawdown_stays_exact():
@@ -50,8 +52,9 @@ def test_volatility_of_a_flat_series_is_zero():
 def test_volatility_needs_enough_observations():
     """Two points give one return and a sample stdev of zero, which would report
     a volatile pool as perfectly calm."""
-    assert realised_volatility([D(100), D(200)]) is None
-    assert realised_volatility([D(100)]) is None
+    unknown = Unknown(Reason.INSUFFICIENT_OBSERVATIONS)
+    assert realised_volatility([D(100), D(200)]) == unknown
+    assert realised_volatility([D(100)]) == unknown
 
 
 def test_annualisation_scales_by_root_time():

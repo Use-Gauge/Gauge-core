@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from .exact import ONE, ZERO, ratio
+from .unknown import Reason, Unknown
 
 # Stellar closes a ledger about every 5 seconds.
 LEDGERS_PER_YEAR = 365 * 24 * 60 * 60 // 5
@@ -39,9 +40,9 @@ LEDGERS_PER_YEAR = 365 * 24 * 60 * 60 // 5
 class Drawdown:
     """Largest peak-to-trough decline in a series, as a negative fraction."""
 
-    max_drawdown: Decimal | None
-    peak: Decimal | None
-    trough: Decimal | None
+    max_drawdown: Decimal | Unknown
+    peak: Decimal | Unknown
+    trough: Decimal | Unknown
 
 
 def max_drawdown(series: list[Decimal]) -> Drawdown:
@@ -56,7 +57,8 @@ def max_drawdown(series: list[Decimal]) -> Drawdown:
     never happened if the trough precedes the peak.
     """
     if len(series) < 2:
-        return Drawdown(None, None, None)
+        u = Unknown(Reason.INSUFFICIENT_OBSERVATIONS)
+        return Drawdown(u, u, u)
 
     peak = series[0]
     worst = ZERO
@@ -82,7 +84,7 @@ def max_drawdown(series: list[Decimal]) -> Drawdown:
 
 def realised_volatility(
     series: list[Decimal], *, ledgers_between: int | None = None
-) -> float | None:
+) -> float | Unknown:
     """Standard deviation of log returns, annualised if a spacing is given.
 
     Returns a ``float``, and the type is the documentation: this is a statistic,
@@ -93,12 +95,12 @@ def realised_volatility(
     volatile pool as perfectly calm.
     """
     if len(series) < 3:
-        return None
+        return Unknown(Reason.INSUFFICIENT_OBSERVATIONS)
 
     # The one permitted conversion in Gauge's Python, marked as such.
     values = [float(v) for v in series if v > ZERO]
     if len(values) < 3:
-        return None
+        return Unknown(Reason.INSUFFICIENT_OBSERVATIONS)
 
     returns = [
         math.log(values[i] / values[i - 1])
@@ -106,7 +108,7 @@ def realised_volatility(
         if values[i - 1] > 0
     ]
     if len(returns) < 2:
-        return None
+        return Unknown(Reason.INSUFFICIENT_OBSERVATIONS)
 
     mean = sum(returns) / len(returns)
     # Sample variance, Bessel-corrected: these are a sample of the pool's

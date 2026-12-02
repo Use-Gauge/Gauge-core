@@ -19,6 +19,7 @@ from gauge_metrics.exact import PRECISION
 from gauge_metrics.impermanent_loss import impermanent_loss
 from gauge_metrics.position import fee_yield, sqrt_k_per_share
 from gauge_metrics.series import max_drawdown
+from gauge_metrics.unknown import Reason, Unknown
 
 SCRIPT = Path(__file__).resolve().parents[3] / "scripts" / "verify_metrics.py"
 spec = importlib.util.spec_from_file_location("verify_metrics", SCRIPT)
@@ -62,7 +63,9 @@ def test_fee_yield_agrees_with_raw_reserves(row):
 def test_drawdown_agrees_with_pairwise_bruteforce(row):
     got = max_drawdown([Decimal(x) for x in row["series"]]).max_drawdown
     if len(row["series"]) < 2:
-        assert got is None  # one observation: not computable, not zero
+        assert got == Unknown(
+            Reason.INSUFFICIENT_OBSERVATIONS
+        )  # not computable, not zero
         return
     assert abs(got - as_decimal(row["value"])) <= TOLERANCE
 
