@@ -49,8 +49,10 @@ spends a weekend on a pull request that was never going to be merged:
    population actually looks like. Corrections backed by a reproducible run are
    very welcome. Rewrites that soften a finding are not.
 
-None of these exist yet as code. The list is written before them deliberately,
-so the boundary is a stated policy rather than a reaction to a specific PR.
+The metric formulas now exist as code. The list was written before them
+deliberately, so the boundary is a stated policy rather than a reaction to a
+specific PR. See [docs/maintainer-owned-areas.md](docs/maintainer-owned-areas.md).
+The risk score composition and label methodology are still unwritten.
 
 ## What is wanted
 

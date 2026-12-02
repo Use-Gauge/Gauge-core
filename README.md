@@ -14,10 +14,16 @@ fraud detection on the same pools, and why the difference matters.
 
 ## Status
 
-Early, and deliberately so. This repository is at the ingest-and-survey stage:
-it fetches real pool and position data and characterises the population. No
-metrics are implemented yet — a metric computed over a population nobody has
-described is decorative, so [the survey](docs/data-survey.md) came first.
+**v0.1 Survey.** Ingestion, the data survey and six deterministic metrics
+exist; nothing is served yet (the read API is a [draft spec](docs/api/openapi.yaml)),
+there is no model layer, and most per-position metrics are UNKNOWN because the
+ledger cannot support them. The [survey](docs/data-survey.md) came first because
+a metric computed over a population nobody has described is decorative.
+
+Layers: observed fact, deterministic calculation, probabilistic inference,
+verifiable output; a layer is never more certain than the one beneath it
+([architecture](docs/architecture.md)). Gauge does not predict prices and does
+not detect manipulation ([non-goals](docs/non-goals.md)).
 
 What the survey found, in three lines:
 
@@ -80,6 +86,9 @@ unrecoverable and their P&L is genuinely unknowable rather than zero.
 | [docs/data-survey.md](docs/data-survey.md) | What is actually in the data. The document everything else rests on |
 | [docs/metrics-verification.md](docs/metrics-verification.md) | Every formula, checked against a case whose answer exists independently |
 | [docs/positioning.md](docs/positioning.md) | What Gauge measures that adjacent projects do not, with the evidence |
+| [docs/metrics.md](docs/metrics.md) | Definition of each metric: formula, units, UNKNOWN conditions |
+| [docs/non-goals.md](docs/non-goals.md) | What Gauge will not do |
+| [docs/backlog-proposal.md](docs/backlog-proposal.md) | Proposed first issues |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, and what is maintainer-owned |
 
 ## Licence
