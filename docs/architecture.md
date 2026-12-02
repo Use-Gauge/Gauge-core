@@ -35,9 +35,10 @@ The boundary between them is files on disk, not a library call.
 
 ## Tracked risk: Horizon is deprecated
 
-Stellar has deprecated Horizon, and Stellar RPC does not expose liquidity-pool
-state, trades-by-pool or holders-by-pool. Gauge currently depends on Horizon
-for all three. Consequences, none of them hypothetical:
+Horizon is deprecated, and as far as the maintainer has established there is no
+RPC successor for listing pools, trades-by-pool or holders-by-pool (this was
+not re-verified against current Stellar RPC documentation when written).
+Gauge currently depends on Horizon for all three. Consequences, none of them hypothetical:
 
 1. Retention is fixed at about 365 days (measured: `history_elder_ledger`),
    which already makes the entry basis unrecoverable for most positions.
