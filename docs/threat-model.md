@@ -56,7 +56,7 @@ Statuses: mitigated | partially-mitigated | accepted | open | out-of-scope.
 | T-G6a | Unparseable amount / wrong pool shape | Horizon | Medium | strict decode | TestUnparseableAmountIsAnError, TestPoolShapeIsNotGuessed | mitigated for those cases only |
 | T-G6b | Followed pagination link leaves configured host | Horizon | High (SSRF-like) | Client.rebase | TestNextLinksAreRebasedOntoConfiguredHost, TestPageWalkNeverLeavesTheConfiguredHost | mitigated |
 | T-G6c | Oversized or truncated body, duplicate or out-of-order records, other-pool effects | Horizon | Medium | Request timeout only (30 s); no body size limit found in client.go; no dedupe; effects not ingested yet | none | open |
-| T-G7 | Run files tampered, truncated or replaced | Contributor, host | High | none (data/runs is git-ignored; manifests committed without file hashes) | none | open |
+| T-G7 | Run files tampered, truncated or replaced | Contributor, host | High | census.Verify checks sha256 and row count per file against manifest.json; survey -verify exposes it; old runs report unverified (exit 3), not valid | TestVerifyRejectsATruncatedFile, TestVerifyRejectsAnEditedFileOfTheSameLength, TestVerifyRejectsAnUnlistedDataFile, TestVerifyReportsAnOldManifestAsUnhashedNotValid | partially-mitigated (the manifest itself is not signed; the committed 2026-09-06 runs predate hashes; no published head hash) |
 | T-G8 | API injection, leakage, DoS | Reader | n/a today | no API exists | none | out-of-scope until M4; must be revisited then |
 | T-G9 | Past P&L read as forecast or as safe | Consumer | High | README and non-goals state it; no score field exists | docs only | partially-mitigated (no test possible for prose) |
 | T-G10a | Fork PR gets secrets / elevated token | Contributor | High | ci.yml triggers on pull_request (not _target); permissions: contents: read; no secrets referenced | grep of ci.yml (no test) | mitigated by absence |
@@ -110,7 +110,7 @@ change, Horizon behaviour change. Re-stamp the commit hash at the top on each ch
 
 ## Counts
 
-open: 6 (T-G1, T-G6c, T-G7, T-G10b, T-G11, T-G15)
-partially-mitigated: 9 · mitigated: 3 (T-G6a, T-G6b, T-G10a) · out-of-scope: 1 (T-G8). Total 19 rows.
-Three weakest points: no integrity check on run files; pool price has no
+open: 5 (T-G1, T-G6c, T-G10b, T-G11, T-G15)
+partially-mitigated: 10 · mitigated: 3 (T-G6a, T-G6b, T-G10a) · out-of-scope: 1 (T-G8). Total 19 rows.
+Three weakest points: the committed runs and manifests are unsigned; pool price has no
 independent cross-check; no reason codes on UNKNOWN.
