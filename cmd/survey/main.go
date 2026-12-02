@@ -12,6 +12,7 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -24,10 +25,24 @@ import (
 )
 
 func main() {
+	verify := flag.Bool("verify", false, "check the run's files against the hashes in its manifest, then exit")
 	flag.Parse()
 	if flag.NArg() != 1 {
-		fmt.Fprintln(os.Stderr, "usage: survey <run-directory>")
+		fmt.Fprintln(os.Stderr, "usage: survey [-verify] <run-directory>")
 		os.Exit(2)
+	}
+	if *verify {
+		switch err := census.Verify(flag.Arg(0)); {
+		case err == nil:
+			fmt.Println("verified: every file matches the manifest")
+		case errors.Is(err, census.ErrUnhashed):
+			fmt.Fprintln(os.Stderr, "unverified: this run predates file hashes; nothing was checked")
+			os.Exit(3)
+		default:
+			fmt.Fprintf(os.Stderr, "verification FAILED: %v\n", err)
+			os.Exit(1)
+		}
+		return
 	}
 	if err := run(flag.Arg(0)); err != nil {
 		fmt.Fprintf(os.Stderr, "survey: %v\n", err)
