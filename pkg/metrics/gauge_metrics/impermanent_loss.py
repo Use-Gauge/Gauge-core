@@ -48,6 +48,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from .exact import ONE, TWO, ZERO, sqrt
+from .unknown import Reason, Unknown
 
 
 def impermanent_loss(price_ratio: Decimal) -> Decimal:
@@ -77,7 +78,7 @@ def price_ratio(
     entry_reserve_b: Decimal,
     now_reserve_a: Decimal,
     now_reserve_b: Decimal,
-) -> Decimal | None:
+) -> Decimal | Unknown:
     """Price ratio of A in B, from pool composition at two moments.
 
     The pool price of A in B is ``reserve_b / reserve_a``, so
@@ -88,9 +89,9 @@ def price_ratio(
     the ledger records. It is also what determines IL: the pool rebalances
     against its own price, not against anyone's mark.
 
-    Returns ``None`` when any reserve is zero — a drained pool has no price, and
-    the survey found 428 pools in that state.
+    Returns ``Unknown(pool_drained)`` when any reserve is zero — a drained pool
+    has no price, and the survey found 428 pools in that state.
     """
     if ZERO in (entry_reserve_a, entry_reserve_b, now_reserve_a, now_reserve_b):
-        return None
+        return Unknown(Reason.POOL_DRAINED)
     return (now_reserve_b / now_reserve_a) / (entry_reserve_b / entry_reserve_a)

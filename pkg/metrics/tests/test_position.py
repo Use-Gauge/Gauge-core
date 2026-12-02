@@ -3,11 +3,15 @@
 from decimal import Decimal as D
 
 from gauge_metrics.position import claim, fee_yield, net_pnl, sqrt_k_per_share
+from gauge_metrics.unknown import Reason, Unknown
 
 # A pool at 1000/1000 whose price of A in B has doubled. Constant product holds
 # k = 1e6, so reserves become sqrt(k/P), sqrt(k*P) at P = 2.
 K_1E6_AT_PRICE_2_A = D("707.1067811865475244008443621048")
 K_1E6_AT_PRICE_2_B = D("1414.2135623730950488016887242097")
+
+
+NO_BASIS = Unknown(Reason.ENTRY_BASIS_UNRECOVERABLE)
 
 
 def test_claim_is_proportional():
@@ -17,8 +21,8 @@ def test_claim_is_proportional():
     assert c.reserve_b == D(200)
 
 
-def test_claim_is_none_when_no_shares_exist():
-    assert claim(D(0), D(0), D(1), D(1)) is None
+def test_claim_is_unknown_when_no_shares_exist():
+    assert claim(D(0), D(0), D(1), D(1)) == Unknown(Reason.POOL_DRAINED)
 
 
 def test_pnl_against_holding_equals_impermanent_loss_without_fees():
@@ -43,7 +47,7 @@ def test_pnl_against_holding_equals_impermanent_loss_without_fees():
     assert abs(p.net_fraction * 100 - D("-5.7191")) < D("0.001")
 
 
-def test_no_entry_basis_yields_none_not_zero():
+def test_no_entry_basis_yields_unknown_not_zero():
     """82% of in-scope positions are in this state. It must not read as break-even."""
     p = net_pnl(
         shares=D(100),
@@ -52,10 +56,10 @@ def test_no_entry_basis_yields_none_not_zero():
         reserve_b=D(2000),
     )
     assert p.value_now == D(400)  # 10% of (500 A at price 4) + 200 B
-    assert p.net is None
-    assert p.net_fraction is None
-    assert p.impermanent_loss is None
-    assert p.fee_yield is None
+    assert p.net == NO_BASIS
+    assert p.net_fraction == NO_BASIS
+    assert p.impermanent_loss == NO_BASIS
+    assert p.fee_yield == NO_BASIS
 
 
 def test_fee_yield_is_zero_when_k_per_share_is_unchanged():

@@ -28,6 +28,7 @@ from decimal import Decimal
 
 from .exact import ONE, ZERO, ratio, sqrt
 from .impermanent_loss import impermanent_loss
+from .unknown import Reason, Unknown
 
 
 @dataclass(frozen=True)
@@ -44,7 +45,7 @@ def claim(
     total_shares: Decimal,
     reserve_a: Decimal,
     reserve_b: Decimal,
-) -> Claim | None:
+) -> Claim | Unknown:
     """A holder's claim on the pool's reserves.
 
     A pool-share balance is a proportional claim, so the position's holdings are
@@ -60,7 +61,7 @@ def claim(
     """
     fraction = ratio(shares, total_shares)
     if fraction is None:
-        return None
+        return Unknown(Reason.POOL_DRAINED)
     return Claim(
         reserve_a=fraction * reserve_a,
         reserve_b=fraction * reserve_b,
@@ -78,15 +79,16 @@ def value_in_b(claim_: Claim, price_a_in_b: Decimal) -> Decimal:
     return claim_.reserve_b + price_a_in_b * claim_.reserve_a
 
 
-def pool_price_a_in_b(reserve_a: Decimal, reserve_b: Decimal) -> Decimal | None:
+def pool_price_a_in_b(reserve_a: Decimal, reserve_b: Decimal) -> Decimal | Unknown:
     """The pool's own price of A in B: ``reserve_b / reserve_a``."""
-    return ratio(reserve_b, reserve_a)
+    price = ratio(reserve_b, reserve_a)
+    return Unknown(Reason.POOL_DRAINED) if price is None else price
 
 
 def fee_yield(
     entry_reserves_per_share: Decimal,
     now_reserves_per_share: Decimal,
-) -> Decimal | None:
+) -> Decimal | Unknown:
     """Growth in the constant-product invariant per share.
 
         fee_yield = (k_now/shares_now) / (k_entry/shares_entry) - 1
@@ -101,24 +103,25 @@ def fee_yield(
     unchanged by a swap that only moves price, and changes only when fees are
     added or liquidity is deposited or withdrawn.
 
-    Returns ``None`` without an entry basis, which is the common case.
+    The caller owns the entry-basis check: without an entry there is nothing to
+    pass, and ``net_pnl`` reports ``entry_basis_unrecoverable``.
     """
     r = ratio(now_reserves_per_share, entry_reserves_per_share)
     if r is None:
-        return None
+        return Unknown(Reason.POOL_DRAINED)
     return r - ONE
 
 
 def sqrt_k_per_share(
     reserve_a: Decimal, reserve_b: Decimal, total_shares: Decimal
-) -> Decimal | None:
+) -> Decimal | Unknown:
     """``sqrt(reserve_a * reserve_b) / total_shares``.
 
     The per-share size of the pool, independent of price. Used as the fee-yield
     basis.
     """
     if total_shares == ZERO:
-        return None
+        return Unknown(Reason.POOL_DRAINED)
     return sqrt(reserve_a * reserve_b) / total_shares
 
 
@@ -126,16 +129,21 @@ def sqrt_k_per_share(
 class PnL:
     """Net outcome for a position, all figures denominated in asset B.
 
-    ``None`` on any field means the ledger does not support computing it, not
-    that it is zero.
+    An ``Unknown`` on any field means the ledger does not support computing it,
+    and says why. It does not mean zero.
     """
 
     value_now: Decimal
-    value_if_held: Decimal | None
-    net: Decimal | None
-    net_fraction: Decimal | None
-    impermanent_loss: Decimal | None
-    fee_yield: Decimal | None
+    value_if_held: Decimal | Unknown
+    net: Decimal | Unknown
+    net_fraction: Decimal | Unknown
+    impermanent_loss: Decimal | Unknown
+    fee_yield: Decimal | Unknown
+
+
+def _no_basis(value_now: Decimal, reason: Reason) -> PnL:
+    u = Unknown(reason)
+    return PnL(value_now, u, u, u, u, u)
 
 
 def net_pnl(
@@ -148,7 +156,7 @@ def net_pnl(
     entry_reserve_b: Decimal | None = None,
     entry_shares: Decimal | None = None,
     entry_total_shares: Decimal | None = None,
-) -> PnL | None:
+) -> PnL | Unknown:
     """Net position P&L against holding the deposited tokens.
 
     The comparison is deliberately against *holding*, not against zero. A
@@ -157,28 +165,28 @@ def net_pnl(
     former, which is the decision the position holder actually made.
 
     Without an entry basis only ``value_now`` is returned and every other field
-    is ``None``.
+    is ``Unknown(entry_basis_unrecoverable)``. A drained pool has no price at
+    all, so the whole result is ``Unknown(pool_drained)``.
     """
     now = claim(shares, total_shares, reserve_a, reserve_b)
-    if now is None:
-        return None
+    if isinstance(now, Unknown):
+        return now
     price_now = pool_price_a_in_b(reserve_a, reserve_b)
-    if price_now is None:
-        return None
+    if isinstance(price_now, Unknown):
+        return price_now
     value_now = value_in_b(now, price_now)
 
-    have_entry = None not in (
-        entry_reserve_a,
-        entry_reserve_b,
-        entry_shares,
-        entry_total_shares,
-    )
-    if not have_entry:
-        return PnL(value_now, None, None, None, None, None)
+    if (
+        entry_reserve_a is None
+        or entry_reserve_b is None
+        or entry_shares is None
+        or entry_total_shares is None
+    ):
+        return _no_basis(value_now, Reason.ENTRY_BASIS_UNRECOVERABLE)
 
     entry = claim(entry_shares, entry_total_shares, entry_reserve_a, entry_reserve_b)
-    if entry is None:
-        return PnL(value_now, None, None, None, None, None)
+    if isinstance(entry, Unknown):
+        return _no_basis(value_now, Reason.ENTRY_BASIS_UNRECOVERABLE)
 
     # What the deposited tokens would be worth now if simply held.
     value_if_held = value_in_b(entry, price_now)
@@ -186,16 +194,24 @@ def net_pnl(
     net = value_now - value_if_held
     net_fraction = ratio(net, value_if_held)
 
-    r = None
+    il: Decimal | Unknown = Unknown(Reason.POOL_DRAINED)
     entry_price = pool_price_a_in_b(entry_reserve_a, entry_reserve_b)
-    if entry_price is not None and entry_price > ZERO:
+    if not isinstance(entry_price, Unknown) and entry_price > ZERO:
         r = price_now / entry_price
-    il = impermanent_loss(r) if r is not None and r > ZERO else None
+        if r > ZERO:
+            il = impermanent_loss(r)
 
-    fy = None
+    fy: Decimal | Unknown = Unknown(Reason.POOL_DRAINED)
     now_k = sqrt_k_per_share(reserve_a, reserve_b, total_shares)
     entry_k = sqrt_k_per_share(entry_reserve_a, entry_reserve_b, entry_total_shares)
-    if now_k is not None and entry_k is not None:
+    if not isinstance(now_k, Unknown) and not isinstance(entry_k, Unknown):
         fy = fee_yield(entry_k, now_k)
 
-    return PnL(value_now, value_if_held, net, net_fraction, il, fy)
+    return PnL(
+        value_now,
+        value_if_held,
+        net,
+        Unknown(Reason.POOL_DRAINED) if net_fraction is None else net_fraction,
+        il,
+        fy,
+    )

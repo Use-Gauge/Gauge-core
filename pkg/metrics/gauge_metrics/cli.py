@@ -174,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
                 continue
 
             c = claim(pos.shares, pool.total_shares, pool.reserve_a, pool.reserve_b)
-            if c is None:
+            if isinstance(c, Unknown):
                 continue
 
             # Entry basis: available only if this position's balance last moved
@@ -187,12 +187,13 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 stats["no_entry"] += 1
 
-            pnl = net_pnl(
+            result = net_pnl(
                 shares=pos.shares,
                 total_shares=pool.total_shares,
                 reserve_a=pool.reserve_a,
                 reserve_b=pool.reserve_b,
             )
+            pnl = None if isinstance(result, Unknown) else result
 
             line = (
                 f"{short(pos.account_id):<11} {short(pool.id):<11} "

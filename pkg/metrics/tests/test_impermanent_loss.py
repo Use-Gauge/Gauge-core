@@ -12,6 +12,7 @@ import pytest
 
 from gauge_metrics.exact import ZERO
 from gauge_metrics.impermanent_loss import impermanent_loss, price_ratio
+from gauge_metrics.unknown import Reason, Unknown
 
 # (price ratio, published IL as a percentage, tolerance in percentage points)
 CANONICAL = [
@@ -79,8 +80,8 @@ def test_price_ratio_from_pool_composition():
     assert impermanent_loss(r) == D("-0.2")
 
 
-def test_price_ratio_is_none_for_a_drained_pool():
+def test_price_ratio_is_unknown_for_a_drained_pool():
     # 428 pools in the census hold nothing. They have no price, and reporting
     # one would be fabricating it.
-    assert price_ratio(D(1000), D(1000), ZERO, ZERO) is None
-    assert price_ratio(ZERO, D(1000), D(500), D(2000)) is None
+    assert price_ratio(D(1000), D(1000), ZERO, ZERO) == Unknown(Reason.POOL_DRAINED)
+    assert price_ratio(ZERO, D(1000), D(500), D(2000)) == Unknown(Reason.POOL_DRAINED)
