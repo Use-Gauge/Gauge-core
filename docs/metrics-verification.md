@@ -330,8 +330,10 @@ comparison would notice if the production formula drifted toward one.
 
 **What this does not establish.** Both routes assume a constant-product 50/50
 pool with no fee on rebalancing. The fee-retention assumption behind fee yield
-(fees stay in the reserves) is *not* tested here; it needs a recorded trade
-and is still unverified.
+(fees stay in the reserves) is not tested here; it is checked separately in
+[spike-fee-retention](spikes/spike-fee-retention.md): 9 of 9 consecutive
+trades of one pool match the fee formula exactly. Deposits and withdrawals
+remain untested.
 
 ## What is *not* verified here
 
