@@ -3,7 +3,7 @@
 Proposed first-month issues for the maintainer to open. **None has been opened.** One pool or one metric per issue; sizes are S (< 1 day), M (1-3 days), L (> 3 days).
 Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.md) and are not for first-time contributors; they are listed so the dependency chain is visible.
 
-## 1. Reason codes: define the UNKNOWN result type
+## 1. ~~Reason codes: define the UNKNOWN result type~~ — done 2026-12-02
 
 **Size:** M · **Note:** maintainer
 
@@ -13,7 +13,7 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Do not touch:** all existing metric modules
 - **Test command:** `make py-test`
 
-## 2. Reason codes: adopt in position.py (fee_yield, net_pnl)
+## 2. ~~Reason codes: adopt in position.py (fee_yield, net_pnl)~~ — done 2026-12-02
 
 **Size:** M · **Note:** after #1
 
@@ -23,7 +23,7 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Do not touch:** impermanent_loss.py, docs/metrics-verification.md
 - **Test command:** `make py-test py-lint`
 
-## 3. Reason codes: adopt in concentration.py
+## 3. ~~Reason codes: adopt in concentration.py~~ — done 2026-12-02
 
 **Size:** S · **Note:** after #1
 
@@ -33,7 +33,7 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Do not touch:** run.py
 - **Test command:** `make py-test py-lint`
 
-## 4. Reason codes: adopt in series.py (drawdown, volatility)
+## 4. ~~Reason codes: adopt in series.py (drawdown, volatility)~~ — done 2026-12-02
 
 **Size:** S · **Note:** after #1
 

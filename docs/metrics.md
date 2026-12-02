@@ -8,11 +8,12 @@ the answer is UNKNOWN. These are **maintainer-owned**. The worked checks are in
 All metrics are layer 2 (deterministic calculation). Inputs are layer 1 (a
 recorded run). Amounts are `decimal.Decimal`; the one exception is stated below.
 
-> **Known gap.** Functions currently signal UNKNOWN by returning `None`. The
-> reason codes in the right-hand column are the contract the API exposes
-> ([api/openapi.yaml](api/openapi.yaml)); attaching them in code is
-> [backlog](backlog-proposal.md) work. Until then the reason is in this
-> document, not in the return value.
+> UNKNOWN is returned as `Unknown(reason)` from
+> [`unknown.py`](../pkg/metrics/gauge_metrics/unknown.py). It has no truth
+> value (`bool()` raises), so it cannot be mistaken for zero or false. The
+> reason codes are listed at the end of this file and in the API spec.
+> All six codes are returned somewhere in the code. The CLI table still prints a
+> dash rather than the reason.
 
 | ID | Metric | Unit | Type |
 |---|---|---|---|
