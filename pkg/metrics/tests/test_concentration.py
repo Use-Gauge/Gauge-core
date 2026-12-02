@@ -3,6 +3,7 @@
 from decimal import Decimal as D
 
 from gauge_metrics.concentration import holder_hhi, top_holder_share
+from gauge_metrics.unknown import Reason, Unknown
 
 
 def hhi(*xs, complete=True):
@@ -20,17 +21,23 @@ def test_known_split():
     assert hhi("90", "10") == D("0.82")
 
 
-def test_single_holder_is_none_not_one():
+def test_single_holder_is_unknown_not_one():
     """86.37% of pools are single-holder. Reporting HHI 1.0 for them would be
     measuring the arithmetic, not the market."""
-    assert hhi("100") is None
-    assert hhi("100", "0") is None  # the zero holder is not a holder
+    assert hhi("100") == Unknown(Reason.SINGLE_HOLDER)
+    # the zero holder is not a holder
+    assert hhi("100", "0") == Unknown(Reason.SINGLE_HOLDER)
 
 
-def test_incomplete_holder_set_is_none():
+def test_incomplete_holder_set_is_unknown():
     """A concentration over an unknown fraction of a pool is wrong, not weak."""
-    assert hhi("50", "30", complete=False) is None
-    assert top_holder_share([D("50")], complete=False) is None
+    incomplete = Unknown(Reason.HOLDER_SET_INCOMPLETE)
+    assert hhi("50", "30", complete=False) == incomplete
+    assert top_holder_share([D("50")], complete=False) == incomplete
+
+
+def test_no_balances_is_unknown_with_its_own_reason():
+    assert top_holder_share([], complete=True) == Unknown(Reason.INPUT_NOT_RECORDED)
 
 
 def test_zero_balances_are_excluded():

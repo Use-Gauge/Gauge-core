@@ -38,9 +38,10 @@ from __future__ import annotations
 from decimal import Decimal
 
 from .exact import ZERO
+from .unknown import Reason, Unknown
 
 
-def holder_hhi(balances: list[Decimal], *, complete: bool) -> Decimal | None:
+def holder_hhi(balances: list[Decimal], *, complete: bool) -> Decimal | Unknown:
     """HHI over holder balances.
 
     ``complete`` asserts that every holder of the pool is present. Pass ``False``
@@ -49,22 +50,22 @@ def holder_hhi(balances: list[Decimal], *, complete: bool) -> Decimal | None:
     measurement, it is a wrong one.
     """
     if not complete:
-        return None
+        return Unknown(Reason.HOLDER_SET_INCOMPLETE)
 
     live = [b for b in balances if b > ZERO]
     if len(live) < 2:
         # One holder, or none. Nothing to be concentrated relative to.
-        return None
+        return Unknown(Reason.SINGLE_HOLDER)
 
     total = sum(live, ZERO)
     if total == ZERO:
-        return None
+        return Unknown(Reason.SINGLE_HOLDER)
 
     # Written out rather than delegated: sum of squared fractional shares.
     return sum(((b / total) ** 2 for b in live), ZERO)
 
 
-def top_holder_share(balances: list[Decimal], *, complete: bool) -> Decimal | None:
+def top_holder_share(balances: list[Decimal], *, complete: bool) -> Decimal | Unknown:
     """Fraction of the pool held by its largest holder.
 
     Reported alongside HHI because they answer different questions. HHI is
@@ -73,11 +74,11 @@ def top_holder_share(balances: list[Decimal], *, complete: bool) -> Decimal | No
     single point of failure.
     """
     if not complete:
-        return None
+        return Unknown(Reason.HOLDER_SET_INCOMPLETE)
     live = [b for b in balances if b > ZERO]
     if not live:
-        return None
+        return Unknown(Reason.INPUT_NOT_RECORDED)
     total = sum(live, ZERO)
     if total == ZERO:
-        return None
+        return Unknown(Reason.INPUT_NOT_RECORDED)
     return max(live) / total

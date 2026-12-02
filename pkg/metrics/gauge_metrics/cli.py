@@ -18,6 +18,7 @@ from .exact import ZERO, quantise
 from .position import claim, net_pnl
 from .run import Run, load
 from .series import max_drawdown, realised_volatility
+from .unknown import Unknown
 
 # Horizon's retention boundary on horizon.stellar.org, observed 2026-09-06.
 # A position that last changed before this has no recoverable entry basis.
@@ -49,14 +50,16 @@ def asset_name(a: str) -> str:
     return "XLM" if a == "native" else a.split(":")[0]
 
 
-def fmt(value: Decimal | float | None, places: int = 4, pct: bool = False) -> str:
+def fmt(
+    value: Decimal | float | Unknown | None, places: int = 4, pct: bool = False
+) -> str:
     """Format a metric, or ``-`` when the ledger does not support it.
 
     The dash is load-bearing. It is the difference between "this position broke
     even" and "nobody can know what this position did", and the survey found the
     second case is 82% of the population.
     """
-    if value is None:
+    if value is None or isinstance(value, Unknown):
         return "-"
     if isinstance(value, float):  # statistical layer only
         return f"{value:.{places}f}"
