@@ -8,7 +8,8 @@ The entry-basis problem, stated up front
 Three of these quantities — impermanent loss, net P&L and drawdown from entry —
 need to know what the position cost. The ledger records that in
 ``liquidity_pool_deposited`` effects, and Horizon retains only 365 days of
-history (``history_elder_ledger`` 57,993,841 as of 2026-09-06).
+history. The boundary moves: ``history_elder_ledger`` was 57,993,841 on
+2026-09-06 and 59,553,361 on 2026-12-06, so each run records its own.
 
 The survey measured the consequence: **81.91% of positions in Gauge's in-scope
 population last changed before that boundary**, so their establishing deposit is
