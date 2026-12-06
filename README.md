@@ -1,96 +1,84 @@
 # Gauge
 
-A quantitative risk-measurement engine for Stellar liquidity positions.
+What would this liquidity position have earned or lost, compared with just
+holding the assets, and how sure are we?
 
-Gauge answers one question about a liquidity position: **did this capital lose
-money, and how badly.** It reads real mainnet AMM pool and liquidity-position
-data from Horizon and computes deterministic metrics over it — impermanent loss,
-realised volatility, concentration, drawdown, fee yield, net P&L.
+## What it does
 
-It does not classify behaviour, and it does not predict. Where a number cannot
-be computed from the ledger, Gauge reports it as missing rather than estimating
-it. See [docs/positioning.md](docs/positioning.md) for how this differs from
-fraud detection on the same pools, and why the difference matters.
+Reads Stellar classic liquidity-pool data from Horizon and computes, with exact
+arithmetic: impermanent loss, fee yield, net P&L against holding, drawdown,
+realised volatility and holder concentration. A value the ledger cannot support
+is returned as UNKNOWN with a reason, never as zero.
+Definitions: [docs/metrics.md](docs/metrics.md).
 
-## Status
+## What it does not do
 
-**v0.1 Survey.** Ingestion, the data survey and six deterministic metrics
-exist; nothing is served yet (the read API is a [draft spec](docs/api/openapi.yaml)),
-there is no model layer, and most per-position metrics are UNKNOWN because the
-ledger cannot support them. The [survey](docs/data-survey.md) came first because
-a metric computed over a population nobody has described is decorative.
+- It does not predict prices, and it does not detect manipulation
+  ([positioning](docs/positioning.md)).
+- It reports history in pool-asset units. It is not a forecast, a rating, advice
+  or a fiat figure.
+- It does not cover Soroban AMMs.
 
-Layers: observed fact, deterministic calculation, probabilistic inference,
-verifiable output; a layer is never more certain than the one beneath it
-([architecture](docs/architecture.md)). Gauge does not predict prices and does
-not detect manipulation ([non-goals](docs/non-goals.md)).
+The full list is in [docs/non-goals.md](docs/non-goals.md).
 
-What the survey found, in three lines:
+## Status and limitations
 
-- There are **39,833** AMM pools on Stellar mainnet. One of them holds **54.37%**
-  of all pooled XLM.
-- Filtering to pools with enough value to matter *and* more than one holder
-  leaves **208 pools** — 0.52% of the population.
-- **3.86%** of the monetary values in the census do not survive a `float64`
-  round trip, which is why the decimal rule below is enforced by CI rather than
-  by good intentions.
+**Pre-alpha, toward v0.1 Survey.** No release is tagged and nothing is served;
+the API is a [draft spec](docs/api/openapi.yaml).
 
-## Invariants
+The code is moving from Go to Python ([ADR 0004](docs/adr/0004-python-first.md)).
+Today the ingestion is Go, the metrics are Python in `pkg/metrics/`, and the new
+package `src/gauge/` holds only the exact amount parser.
 
-- **`decimal.Decimal` for every monetary value**, from the first line of
-  ingestion. Floats are confined to the eventual statistical layer and never
-  appear in an accounting path. CI enforces this.
-- **No fabricated data.** Every figure in this repository traces to a real
-  ingested mainnet run, including the ones in the documentation.
+The weakest points:
 
-## Building
+- **Most per-position figures are UNKNOWN.** The survey found 81.91% of in-scope
+  positions last changed before Horizon's retention boundary, so their entry
+  cost cannot be recovered ([survey](docs/data-survey.md)).
+- **A pool's price is whatever its last trades made it.** There is no
+  independent price cross-check yet.
+- **One census.** The survey describes one day; nothing in it is longitudinal.
 
-```sh
-make build   # binaries into bin/
-make race    # the test suite as CI runs it
-make help    # all targets
-```
+What can go wrong and what is tested: [threat model](docs/threat-model.md).
 
-## Reproducing the survey
+## Quick start
+
+Needs Python 3.13, [uv](https://docs.astral.sh/uv/) and, until the port is
+finished, Go 1.22 or newer.
 
 ```sh
-./bin/ingest -out data/runs                          # pool census: ~200 requests, ~60s
-./bin/ingest -out data/runs -holders                 # full attribution: ~7 hours
-./bin/ingest -out data/runs -holders -min-native 1000  # in-scope only: minutes
-./bin/survey data/runs/<run>                         # the figures in the survey
+git clone https://github.com/Use-Gauge/Gauge-core && cd Gauge-core
+make setup   # locked Python toolchain
+make ci      # lint, types, every test, doc links, build
 ```
 
-Ingested runs are not committed by default — they are large and reproducible
-from the commands above. The manifests are, under [docs/runs/](docs/runs/).
-
-## Metrics
+A real table from live mainnet data:
 
 ```sh
-make metrics RUN=data/runs/<run>
+./bin/ingest -out data/runs -holders -min-native 1000 -trades 3
+make metrics RUN=data/runs/<the directory it printed>
 ```
 
-Impermanent loss, concentration, fee yield, drawdown, realised volatility and
-net P&L — each written out longhand in [pkg/metrics/](pkg/metrics/) with its
-derivation, and verified against independently-known cases in
-[docs/metrics-verification.md](docs/metrics-verification.md).
+## The survey
 
-Quantities the ledger cannot support are printed as `-`, never estimated. That
-is most of them: Horizon retains 365 days of history and **81.91% of in-scope
-positions last moved before that boundary**, so their entry basis is
-unrecoverable and their P&L is genuinely unknowable rather than zero.
+Findings, each reproducible from [docs/data-survey.md](docs/data-survey.md):
 
-## Documentation
+- **39,833** AMM pools on mainnet on 2026-09-06; one holds **54.37%** of all
+  pooled XLM.
+- Pools with more than one holder and at least 1,000 XLM: **208**.
+- **3.86%** of monetary values do not survive a `float64` round trip.
 
-| Document | What it is |
-|---|---|
-| [docs/data-survey.md](docs/data-survey.md) | What is actually in the data. The document everything else rests on |
-| [docs/metrics-verification.md](docs/metrics-verification.md) | Every formula, checked against a case whose answer exists independently |
-| [docs/positioning.md](docs/positioning.md) | What Gauge measures that adjacent projects do not, with the evidence |
-| [docs/metrics.md](docs/metrics.md) | Definition of each metric: formula, units, UNKNOWN conditions |
-| [docs/non-goals.md](docs/non-goals.md) | What Gauge will not do |
-| [docs/backlog-proposal.md](docs/backlog-proposal.md) | Proposed first issues |
-| [docs/threat-model.md](docs/threat-model.md) | What can go wrong, what is tested, what is open |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute, and what is maintainer-owned |
+## Other Gauge repositories
+
+This is the core, and the only Gauge repository with work in it. A model layer,
+a dashboard and an on-chain attestation are separate repositories that have not
+started; their starting conditions are in [docs/handoff/](docs/handoff/).
+
+## Contributing
+
+Start with [docs/first-15-minutes.md](docs/first-15-minutes.md), then
+[CONTRIBUTING.md](CONTRIBUTING.md). Proposed issues:
+[docs/backlog-proposal.md](docs/backlog-proposal.md).
 
 ## Licence
 
