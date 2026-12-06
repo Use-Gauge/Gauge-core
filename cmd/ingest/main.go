@@ -91,6 +91,14 @@ func run() error {
 	// so the walk needs to know which asset the pool calls A.
 	poolAssetA := map[string]string{}
 
+	// A failure here does not stop the census: the field stays absent and the
+	// retention boundary is reported as unknown downstream.
+	if elder, _, eerr := client.ElderLedger(ctx); eerr != nil {
+		log.Warn("could not read the retention boundary", "err", eerr)
+	} else {
+		m.HistoryElderLedger = elder
+	}
+
 	pages, requests, err := client.ListPools(ctx, *maxPages, func(page []horizon.Pool) error {
 		if err := w.WritePools(page); err != nil {
 			return err

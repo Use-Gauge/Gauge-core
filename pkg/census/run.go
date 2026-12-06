@@ -57,6 +57,10 @@ type Manifest struct {
 	LedgerHigh int `json:"ledger_high"`
 	LedgerLow  int `json:"ledger_low"`
 
+	// HistoryElderLedger is the oldest ledger Horizon held when the run began.
+	// Absent means it was not recorded, which readers must treat as unknown.
+	HistoryElderLedger int `json:"history_elder_ledger,omitempty"`
+
 	// Holders records the attribution pass. Nil when it did not run.
 	Holders *HolderStats `json:"holders,omitempty"`
 
