@@ -1,16 +1,34 @@
 GO      ?= go
 BIN     := bin
 PKGS    := ./...
+UV      ?= uv
+METRICS := cd pkg/metrics && $(UV) run --no-sync --project ../..
 
-.PHONY: all build test race vet fmt cover census metrics py-test py-lint clean help
+.PHONY: setup lint type test docs ci all build go-test race vet fmt cover census metrics py-test py-lint clean help
 
-all: fmt vet test build py-lint py-test ## Everything CI runs
+setup: ## Install the locked Python toolchain
+	$(UV) sync --locked
+
+lint: py-lint vet ## Lint and format-check Python and Go
+	@test -z "$$(gofmt -l .)" || { echo "not gofmt'd:"; gofmt -l .; exit 1; }
+
+type: ## Strict type check of src/
+	$(UV) run --no-sync mypy
+
+test: py-test go-test ## Run every test
+
+docs: ## Check relative links in the Markdown files
+	python3 scripts/check_links.py
+
+ci: lint type test docs build ## What CI runs, except the audit and the no-network sandbox
+
+all: ci ## Same as ci
 
 build: ## Build all binaries into bin/
 	@mkdir -p $(BIN)
 	$(GO) build -o $(BIN)/ $(PKGS)
 
-test: ## Run tests
+go-test: ## Run the Go suite (until Go is removed, ADR 0004)
 	$(GO) test $(PKGS)
 
 race: ## Run tests with the race detector (this is what CI runs)
@@ -32,13 +50,17 @@ census: ## Ingest the full pool census from live mainnet Horizon
 
 metrics: ## Print the metrics table for a run (make metrics RUN=data/runs/...)
 	@test -n "$(RUN)" || { echo "usage: make metrics RUN=data/runs/<run>"; exit 2; }
-	cd pkg/metrics && python3 -m gauge_metrics $(CURDIR)/$(RUN)
+	$(METRICS) python -m gauge_metrics $(abspath $(RUN))
 
-py-test: ## Run the metrics layer test suite
-	cd pkg/metrics && python3 -m pytest -q
+py-test: ## Run both Python suites
+	$(UV) run --no-sync pytest -q
+	$(METRICS) python -m pytest -q
 
-py-lint: ## Lint and format-check the metrics layer
-	cd pkg/metrics && python3 -m ruff check . && python3 -m ruff format --check .
+py-lint: ## Lint and format-check all Python
+	$(UV) run --no-sync ruff check .
+	$(UV) run --no-sync ruff format --check .
+	$(METRICS) ruff check .
+	$(METRICS) ruff format --check .
 
 clean: ## Remove build and coverage artifacts
 	rm -rf $(BIN) coverage.out coverage.html
