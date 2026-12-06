@@ -10,10 +10,10 @@ docs/metrics.md and docs/api/openapi.yaml.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 
-class Reason(str, Enum):
+class Reason(StrEnum):
     ENTRY_BASIS_UNRECOVERABLE = "entry_basis_unrecoverable"
     POOL_DRAINED = "pool_drained"
     HOLDER_SET_INCOMPLETE = "holder_set_incomplete"
