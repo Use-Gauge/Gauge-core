@@ -33,5 +33,5 @@ files = ["src"]
 python_version = "3.13"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--strict-markers"
+testpaths = ["tests", "src"]
+addopts = "--strict-markers --doctest-modules"
