@@ -3,7 +3,7 @@
 Status of this document: **draft (M1 stage)**, written against the repository as it is
 today (Go ingestion, Python metrics, no API, no archive manifest hashes).
 Statuses are the honest present ones; most are open. Last verified against
-commit 8f13cc3 on 2026-12-02.
+commit 813e646 on 2026-12-02.
 
 ## 1. Scope and what is protected
 
