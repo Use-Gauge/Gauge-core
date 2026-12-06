@@ -90,21 +90,39 @@ def results() -> dict:
     out: dict = {"il": [], "fee_yield": [], "drawdown": [], "hhi": []}
     for r in ["1", "4", "9", "1/4", "1/9", "16/9", "100", "1000000", "1/1000000"]:
         v = il_by_simulation(frac(r))
-        out["il"].append({"r": r, "value": str(Fraction(v)) if isinstance(v, Fraction) else str(v), "exact": isinstance(v, Fraction)})
+        out["il"].append(
+            {
+                "r": r,
+                "value": str(Fraction(v)) if isinstance(v, Fraction) else str(v),
+                "exact": isinstance(v, Fraction),
+            }
+        )
     v = il_by_simulation(Fraction(2))
     out["il"].append({"r": "2", "value": str(v), "exact": False})
 
     # (entry reserves, entry shares, now reserves, now shares)
     for case in [
-        ((1000, 1000), 1000, (1010, 1010), 1000),    # +1% sqrt(k): 1.0%
-        ((1000, 1000), 1000, (2000, 2000), 2000),    # proportional deposit: 0
-        ((1000, 4000), 100, (2000, 2000), 100),      # pure price move, k fixed: 0
-        ((1000, 1000), 1000, (500, 500), 500),       # proportional withdraw: 0
+        ((1000, 1000), 1000, (1010, 1010), 1000),  # +1% sqrt(k): 1.0%
+        ((1000, 1000), 1000, (2000, 2000), 2000),  # proportional deposit: 0
+        ((1000, 4000), 100, (2000, 2000), 100),  # pure price move, k fixed: 0
+        ((1000, 1000), 1000, (500, 500), 500),  # proportional withdraw: 0
     ]:
         v = fee_yield(*case)
-        out["fee_yield"].append({"case": str(case), "value": str(Fraction(v)) if isinstance(v, Fraction) else str(v), "exact": isinstance(v, Fraction)})
+        out["fee_yield"].append(
+            {
+                "case": str(case),
+                "value": str(Fraction(v)) if isinstance(v, Fraction) else str(v),
+                "exact": isinstance(v, Fraction),
+            }
+        )
 
-    for s in [["100", "120", "60", "80"], ["100", "50", "200"], ["1", "2", "3"], ["3", "1"], ["5"]]:
+    for s in [
+        ["100", "120", "60", "80"],
+        ["100", "50", "200"],
+        ["1", "2", "3"],
+        ["3", "1"],
+        ["5"],
+    ]:
         v = drawdown_bruteforce([Fraction(x) for x in s])
         out["drawdown"].append({"series": s, "value": str(v)})
 

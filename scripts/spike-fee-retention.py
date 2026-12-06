@@ -34,16 +34,23 @@ def stroops(s: str) -> int:
 def main(path: str, pool_id: str) -> int:
     recs = json.load(open(path))["_embedded"]["records"]
     foreign = sum(
-        1 for r in recs
+        1
+        for r in recs
         if r["type"] == "liquidity_pool_trade" and r["liquidity_pool"]["id"] != pool_id
     )
     mine = [
-        r for r in recs
+        r
+        for r in recs
         if r["type"] == "liquidity_pool_trade" and r["liquidity_pool"]["id"] == pool_id
     ]
-    mine.sort(key=lambda r: int(r["paging_token"].split("-")[0]) * 1000 + int(r["paging_token"].split("-")[1]))
-    print(f"effects: {len(recs)}; liquidity_pool_trade: {len(mine) + foreign}; "
-          f"for this pool: {len(mine)}; belonging to other pools: {foreign}")
+    mine.sort(
+        key=lambda r: int(r["paging_token"].split("-")[0]) * 1000
+        + int(r["paging_token"].split("-")[1])
+    )
+    print(
+        f"effects: {len(recs)}; liquidity_pool_trade: {len(mine) + foreign}; "
+        f"for this pool: {len(mine)}; belonging to other pools: {foreign}"
+    )
 
     ok = bad = skipped = 0
     for a, b in zip(mine, mine[1:]):
@@ -72,10 +79,14 @@ def main(path: str, pool_id: str) -> int:
             ok += 1
         else:
             bad += 1
-        print(f"{flag} {b['created_at']} dx={dx} dy_reported={dy_reported} dy_formula={dy} "
-              f"state_consistent={state_ok} k_growth={growth:.3e}")
-    print(f"pairs checked: {ok + bad}  consistent: {ok}  inconsistent: {bad}  "
-          f"skipped (shares changed): {skipped}")
+        print(
+            f"{flag} {b['created_at']} dx={dx} dy_reported={dy_reported} dy_formula={dy} "
+            f"state_consistent={state_ok} k_growth={growth:.3e}"
+        )
+    print(
+        f"pairs checked: {ok + bad}  consistent: {ok}  inconsistent: {bad}  "
+        f"skipped (shares changed): {skipped}"
+    )
     return 1 if bad else 0
 
 

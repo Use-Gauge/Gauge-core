@@ -37,7 +37,11 @@ n = len(spans)
 print(f"pools with trades: {n}  (horizon {horizon}d)")
 for name, xs in (("span days", spans), ("active days", days), ("horizons", horizons)):
     q = statistics.quantiles(xs, n=4)
-    print(f"{name:12s} min {min(xs)}  q1 {q[0]:.0f}  median {q[1]:.0f}  q3 {q[2]:.0f}  max {max(xs)}")
+    print(
+        f"{name:12s} min {min(xs)}  q1 {q[0]:.0f}  median {q[1]:.0f}  q3 {q[2]:.0f}  max {max(xs)}"
+    )
 for k in (10, 30, 52, 100):
-    print(f"pools with >= {k} non-overlapping horizons: {sum(h >= k for h in horizons)}")
+    print(
+        f"pools with >= {k} non-overlapping horizons: {sum(h >= k for h in horizons)}"
+    )
 print(f"total non-overlapping horizons, summed over pools: {sum(horizons)}")
