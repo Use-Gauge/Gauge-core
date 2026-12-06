@@ -15,7 +15,8 @@ make ci      # lint, types, tests, doc links, Go build
 On the verification machine both took 66 seconds together. The package cache was
 already warm; a first-ever download takes longer and was not timed.
 
-You should see 46 and 101 tests pass, two Go packages `ok`, and no broken links.
+At that commit 46 and 101 Python tests passed, both Go packages were `ok` and
+no link was broken. Later commits add tests.
 
 ## 2. Find your way
 
@@ -26,15 +27,19 @@ You should see 46 and 101 tests pass, two Go packages `ok`, and no broken links.
 | check a number independently | `python3 scripts/verify_metrics.py` |
 | see how Horizon is read | `pkg/horizon/` (Go, being replaced, [ADR 0004](adr/0004-python-first.md)) |
 
-## 3. See real data (about 20 minutes, needs network)
+## 3. See real data (about half an hour, needs network)
 
 ```sh
 ./bin/ingest -out data/runs -holders -min-native 1000 -trades 3
 make metrics RUN=data/runs/<the directory it printed>
 ```
 
-Expect most IL, fee yield and P&L cells to be `-`: the entry cost of most
-positions is older than Horizon keeps.
+Every IL, fee yield and P&L cell is `-`: entry costs are not ingested yet, and
+for most positions they are older than Horizon keeps.
+
+Verified in the same clone: 1,675 seconds, 39,651 pools, 43,629 positions,
+115,281 trades, three pools whose trade fetch failed
+([manifest](runs/20261206T205128Z-manifest.json)).
 
 ## Not covered by this verification
 
