@@ -1,4 +1,4 @@
-"""Spike: do fees stay in the reserves of a classic constant-product pool?
+r"""Spike: do fees stay in the reserves of a classic constant-product pool?
 
 The fee-yield metric assumes fee_bp is taken from the input side and stays in
 the pool, so that sqrt(x*y)/shares grows with every trade. This checks that
@@ -13,7 +13,8 @@ For consecutive trades of one pool with unchanged total_shares:
 
 and k' >= k. Any pair that fails either check is reported, not dropped.
 
-    python3 scripts/spike-fee-retention.py docs/spikes/data/effects-a468d41d.json <pool-id>
+    python3 scripts/spike-fee-retention.py \
+        docs/spikes/data/effects-a468d41d.json <pool-id>
 
 Integer stroop arithmetic only.
 """
@@ -32,7 +33,8 @@ def stroops(s: str) -> int:
 
 
 def main(path: str, pool_id: str) -> int:
-    recs = json.load(open(path))["_embedded"]["records"]
+    with open(path) as f:
+        recs = json.load(f)["_embedded"]["records"]
     foreign = sum(
         1
         for r in recs
@@ -43,17 +45,14 @@ def main(path: str, pool_id: str) -> int:
         for r in recs
         if r["type"] == "liquidity_pool_trade" and r["liquidity_pool"]["id"] == pool_id
     ]
-    mine.sort(
-        key=lambda r: int(r["paging_token"].split("-")[0]) * 1000
-        + int(r["paging_token"].split("-")[1])
-    )
+    mine.sort(key=lambda r: tuple(int(p) for p in r["paging_token"].split("-")))
     print(
         f"effects: {len(recs)}; liquidity_pool_trade: {len(mine) + foreign}; "
         f"for this pool: {len(mine)}; belonging to other pools: {foreign}"
     )
 
     ok = bad = skipped = 0
-    for a, b in zip(mine, mine[1:]):
+    for a, b in zip(mine, mine[1:], strict=False):
         pa, pb = a["liquidity_pool"], b["liquidity_pool"]
         if pa["total_shares"] != pb["total_shares"]:
             skipped += 1
@@ -80,7 +79,8 @@ def main(path: str, pool_id: str) -> int:
         else:
             bad += 1
         print(
-            f"{flag} {b['created_at']} dx={dx} dy_reported={dy_reported} dy_formula={dy} "
+            f"{flag} {b['created_at']} dx={dx} "
+            f"dy_reported={dy_reported} dy_formula={dy} "
             f"state_consistent={state_ok} k_growth={growth:.3e}"
         )
     print(

@@ -145,9 +145,8 @@ def main(argv: list[str]) -> int:
         else:
             partial += 1
             verdict = f"partial (net {net} vs balance {balance})"
-        print(
-            f"  {index:>3}. {account[:10]}… {pool_id[:10]}… events={events:<3} {verdict}"
-        )
+        who = f"{account[:10]}… {pool_id[:10]}…"
+        print(f"  {index:>3}. {who} events={events:<3} {verdict}")
 
     total = len(sample)
     print(f"\n=== result over {total} sampled in-window positions ===")
