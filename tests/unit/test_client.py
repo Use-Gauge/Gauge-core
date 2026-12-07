@@ -61,6 +61,12 @@ def test_next_page_is_asked_of_the_configured_host_by_token() -> None:
     assert seen[0].headers["User-Agent"] == "gauge-core/0.1"
 
 
+def test_the_page_size_can_be_reduced() -> None:
+    client, _, seen = make(lambda r: page("1"), page_limit=5)
+    client.pools()
+    assert seen[0].url.params["limit"] == "5"
+
+
 def test_an_empty_page_ends_the_walk() -> None:
     client, _, _ = make(lambda r: page())
     assert client.pools().next_cursor is None

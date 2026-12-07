@@ -65,12 +65,14 @@ class HorizonClient:
         max_bytes: int = 10_000_000,
         max_attempts: int = 6,
         timeout_seconds: int = 60,
+        page_limit: int = PAGE_LIMIT,
         sleep: Callable[[int], None] = time.sleep,
     ) -> None:
         self.stats = Stats()
         self._budget = budget
         self._max_bytes = max_bytes
         self._max_attempts = max_attempts
+        self._page_limit = page_limit
         self._sleep = sleep
         self._http = httpx.Client(
             base_url=base_url,
@@ -116,12 +118,16 @@ class HorizonClient:
         params = {"liquidity_pool": _checked(pool_id)}
         return self._page("/accounts", params, cursor, "asc")
 
+    def get_object(self, path: str, params: dict[str, str] | None = None) -> Record:
+        """Any other resource, under the same limits. For recording and probes."""
+        return self._object(path, params)
+
     # -- transport ----------------------------------------------------------
 
     def _page(
         self, path: str, params: dict[str, str], cursor: str | None, order: Order
     ) -> Page:
-        query = {**params, "order": order, "limit": str(PAGE_LIMIT)}
+        query = {**params, "order": order, "limit": str(self._page_limit)}
         if cursor is not None:
             query["cursor"] = cursor
         body = self._object(path, query)
