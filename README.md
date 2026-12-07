@@ -27,8 +27,8 @@ The full list is in [docs/non-goals.md](docs/non-goals.md).
 the API is a [draft spec](docs/api/openapi.yaml).
 
 The code is moving from Go to Python ([ADR 0004](docs/adr/0004-python-first.md)).
-Today the ingestion is Go, the metrics are Python in `pkg/metrics/`, and the new
-package `src/gauge/` holds only the exact amount parser.
+`src/gauge/` now ingests pools, trades, effects and holders into Parquet. The
+metrics, in `pkg/metrics/`, still read only the runs written by the Go ingestion.
 
 The weakest points:
 
@@ -58,6 +58,16 @@ A real table from live mainnet data:
 ./bin/ingest -out data/runs -holders -min-native 1000 -trades 3
 make metrics RUN=data/runs/<the directory it printed>
 ```
+
+The new ingestion, for one pool (nothing computes metrics from it yet):
+
+```sh
+uv run --no-sync python -m gauge.ingest --out data/runs/mine \
+  --pool a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088
+```
+
+It reads the newest page of trades and effects and one page of holders, so it
+prints how many streams it stopped early. Raise `--max-pages` to read more.
 
 ## The survey
 

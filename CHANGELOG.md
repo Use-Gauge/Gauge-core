@@ -4,6 +4,8 @@ Capability-based, not date-based. No release has been tagged; tags are cut by th
 
 ## Unreleased (toward v0.1 Survey)
 
+- Python ingestion: a provider protocol, a bounded Horizon client, strict record
+  decoding, Parquet runs with hashed manifests, and recorded fixtures.
 - Python-first (ADR 0004): `src/gauge/` with a hash-locked toolchain and strict
   typing; exact amount parser with property tests. Go ingestion still in use.
 - CI: actions pinned by commit, dependency audit, doc link check, workflow tests.
