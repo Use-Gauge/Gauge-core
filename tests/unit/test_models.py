@@ -111,6 +111,8 @@ def test_holders_and_server_info_decode() -> None:
         ("total_shares", 12),
         ("fee_bp", True),
         ("fee_bp", "30"),
+        ("fee_bp", 2**63),
+        ("total_trustlines", "9999999999999999999"),
         ("total_trustlines", 828),
         ("reserves", []),
         ("id", "../accounts"),

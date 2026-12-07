@@ -125,9 +125,14 @@ def _text(value: Any, pattern: re.Pattern[str], name: str) -> str:
 
 def _count(value: Any, name: str) -> int:
     """A non-negative JSON integer. bool is an int in Python; refuse it."""
-    if type(value) is not int or value < 0:
+    if type(value) is not int or not 0 <= value <= amounts.MAX_STROOPS:
         raise DecodeError(f"bad {name}: {value!r:.80}")
     return value
+
+
+def _digits(value: Any, name: str) -> int:
+    """A non-negative integer written as a string, within int64."""
+    return _count(int(_text(value, _UINT, name)), name)
 
 
 def _time(value: Any) -> datetime:
@@ -162,9 +167,7 @@ def _pool_state(record: Any) -> PoolState:
     return PoolState(
         pool_id=_text(record["id"], _POOL_ID, "pool id"),
         fee_bp=_count(record["fee_bp"], "fee_bp"),
-        total_trustlines=int(
-            _text(record["total_trustlines"], _UINT, "total_trustlines")
-        ),
+        total_trustlines=_digits(record["total_trustlines"], "total_trustlines"),
         total_shares=amounts.parse(record["total_shares"]),
         reserves=_pair(record["reserves"], "reserves"),
     )
@@ -204,8 +207,8 @@ def _trade(record: Record) -> Trade:
     if (base_pool is None) == (counter_pool is None):
         raise DecodeError("exactly one side of a pool trade must be a pool")
     price = record["price"]
-    n = int(_text(price["n"], _UINT, "price.n"))
-    d = int(_text(price["d"], _UINT, "price.d"))
+    n = _digits(price["n"], "price.n")
+    d = _digits(price["d"], "price.d")
     if n == 0 or d == 0:
         raise DecodeError("price has a zero term")
     return Trade(
