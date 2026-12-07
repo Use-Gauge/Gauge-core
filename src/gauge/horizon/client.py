@@ -116,7 +116,16 @@ class HorizonClient:
 
     def holders(self, pool_id: str, cursor: str | None = None) -> Page:
         params = {"liquidity_pool": _checked(pool_id)}
-        return self._page("/accounts", params, cursor, "asc")
+        # Horizon returns every balance of every holder, so a full page can pass
+        # the size limit. Ask for fewer accounts rather than raise the limit.
+        limit = self._page_limit
+        while True:
+            try:
+                return self._page("/accounts", params, cursor, "asc", limit)
+            except ResponseTooLarge:
+                if limit == 1:
+                    raise
+                limit = max(limit // 4, 1)
 
     def get_object(self, path: str, params: dict[str, str] | None = None) -> Record:
         """Any other resource, under the same limits. For recording and probes."""
@@ -125,9 +134,14 @@ class HorizonClient:
     # -- transport ----------------------------------------------------------
 
     def _page(
-        self, path: str, params: dict[str, str], cursor: str | None, order: Order
+        self,
+        path: str,
+        params: dict[str, str],
+        cursor: str | None,
+        order: Order,
+        limit: int | None = None,
     ) -> Page:
-        query = {**params, "order": order, "limit": str(self._page_limit)}
+        query = {**params, "order": order, "limit": str(limit or self._page_limit)}
         if cursor is not None:
             query["cursor"] = cursor
         body = self._object(path, query)

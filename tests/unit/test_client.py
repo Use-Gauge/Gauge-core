@@ -67,6 +67,26 @@ def test_the_page_size_can_be_reduced() -> None:
     assert seen[0].url.params["limit"] == "5"
 
 
+def test_an_oversized_holder_page_is_asked_for_again_in_smaller_pieces() -> None:
+    def answer(request: httpx.Request) -> httpx.Response:
+        if int(request.url.params["limit"]) > 12:
+            return httpx.Response(200, content=b" " * 2000)
+        return page("1")
+
+    client, _, seen = make(answer, max_bytes=1000)
+    assert client.holders("a" * 64).next_cursor == "1"
+    assert [r.url.params["limit"] for r in seen] == ["200", "50", "12"]
+
+
+def test_a_single_oversized_holder_is_still_refused() -> None:
+    client, _, seen = make(
+        lambda r: httpx.Response(200, content=b" " * 2000), max_bytes=1000
+    )
+    with pytest.raises(ResponseTooLarge):
+        client.holders("a" * 64)
+    assert seen[-1].url.params["limit"] == "1"
+
+
 def test_an_empty_page_ends_the_walk() -> None:
     client, _, _ = make(lambda r: page())
     assert client.pools().next_cursor is None
