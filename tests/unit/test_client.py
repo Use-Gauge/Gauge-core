@@ -87,6 +87,13 @@ def test_a_single_oversized_holder_is_still_refused() -> None:
     assert seen[-1].url.params["limit"] == "1"
 
 
+def test_each_retry_records_what_it_was_for() -> None:
+    answers = iter([httpx.Response(429), httpx.Response(503), page("1")])
+    client, _, _ = make(lambda r: next(answers))
+    client.pools()
+    assert client.stats.retry_causes == {"HTTP 429": 1, "HTTP 503": 1}
+
+
 def test_an_empty_page_ends_the_walk() -> None:
     client, _, _ = make(lambda r: page())
     assert client.pools().next_cursor is None

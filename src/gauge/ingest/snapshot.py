@@ -244,6 +244,7 @@ def snapshot(
         record["http"] = {
             "requests": stats.requests,
             "retries": stats.retries,
+            "retry_causes": dict(stats.retry_causes),
             "bytes": stats.bytes,
         }
     manifest.write(directory, record)

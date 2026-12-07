@@ -19,7 +19,7 @@ import random
 import re
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
@@ -52,7 +52,9 @@ class ResponseTooLarge(HorizonError):
 class Stats:
     requests: int = 0
     retries: int = 0
-    bytes: int = 0
+    bytes: int = 0  # of accepted responses
+    # What each retry was for: "HTTP 503", "ReadTimeout" and so on.
+    retry_causes: dict[str, int] = field(default_factory=dict)
 
 
 class HorizonClient:
@@ -187,6 +189,8 @@ class HorizonClient:
                 problem = type(error).__name__
             if attempt + 1 < self._max_attempts:
                 self.stats.retries += 1
+                causes = self.stats.retry_causes
+                causes[problem] = causes.get(problem, 0) + 1
                 self._sleep(_delay(attempt, retry_after))
         raise HorizonError(
             f"gave up on {path} after {self._max_attempts} attempts: {problem}"
