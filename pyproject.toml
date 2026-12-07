@@ -6,7 +6,10 @@ readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.13"
 # Runtime dependencies are added in the commit that first imports them.
-dependencies = ["httpx==0.28.1"]
+dependencies = [
+    "httpx==0.28.1",
+    "pyarrow==26.0.1",
+]
 
 [dependency-groups]
 dev = ["pytest==9.1.1", "ruff==0.14.5", "mypy==1.19.0", "hypothesis==6.148.0"]
@@ -35,3 +38,7 @@ python_version = "3.13"
 [tool.pytest.ini_options]
 testpaths = ["tests", "src"]
 addopts = "--strict-markers --doctest-modules"
+
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
