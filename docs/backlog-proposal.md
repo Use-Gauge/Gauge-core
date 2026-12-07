@@ -63,7 +63,7 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Do not touch:** data/runs (stays ignored)
 - **Test command:** `make py-test`
 
-## 7. Pin Python with .python-version
+## 7. ~~Pin Python with .python-version~~ — done
 
 **Size:** S
 
@@ -73,7 +73,7 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Do not touch:** anything else
 - **Test command:** `make py-test`
 
-## 8. Docs link-check CI job
+## 8. ~~Docs link-check CI job~~ — done
 
 **Size:** S · **Note:** maintainer-owned CI
 
@@ -93,15 +93,15 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Do not touch:** docs/api/openapi.yaml semantics
 - **Test command:** `validator command in the job`
 
-## 10. Define a Horizon provider interface
+## 10. Record the remaining pool effect types
 
-**Size:** M · **Note:** maintainer-owned
+**Size:** M
 
-- **Context:** Horizon is deprecated (architecture.md). cmd/ingest calls horizon.Client directly.
-- **Acceptance:** An interface covering ListPools, Pool, PoolHolders, PoolTrades; Client satisfies it; cmd/ingest depends on the interface; no behaviour change.
-- **Touch:** pkg/horizon/provider.go, cmd/ingest/main.go
-- **Do not touch:** pkg/census output format
-- **Test command:** `make race`
+- **Context:** `liquidity_pool_created`, `_removed` and `_revoked` effects have no fixture, so ingestion lists them as unrecognised and does not read them.
+- **Acceptance:** A recorded mainnet response for at least one of the three, added to the fixture manifest; a decoder for exactly the recorded shape, with a test. A type with no recording stays unrecognised.
+- **Touch:** scripts/record_fixtures.py, tests/fixtures/, src/gauge/horizon/models.py, tests/unit/test_models.py
+- **Do not touch:** existing fixtures
+- **Test command:** `uv run --no-sync pytest -q`
 
 ## 11. Go fuzz test: amount parsing
 
@@ -242,3 +242,23 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Touch:** cmd/survey/*_test.go, testdata/
 - **Do not touch:** survey docs
 - **Test command:** `make race`
+
+## 25. Count a duplicated record once
+
+**Size:** S
+
+- **Context:** Ingestion stores whatever a page returns. A record repeated across two pages is stored twice and would be counted twice.
+- **Acceptance:** A repeated paging token in one stream is stored once and counted in the manifest; two different records with the same token fail the stream.
+- **Touch:** src/gauge/ingest/, tests/unit/test_ingest.py
+- **Do not touch:** the Parquet columns
+- **Test command:** `uv run --no-sync pytest -q`
+
+## 26. Reject a page that is out of order
+
+**Size:** S
+
+- **Context:** Ingestion sorts rows before writing, which would hide a server returning records out of order, and the resume cursor assumes order.
+- **Acceptance:** A stream whose paging tokens do not move strictly in the requested order fails and is listed under `failures`. Holder streams, whose tokens are account ids, are covered or explicitly excluded with a reason.
+- **Touch:** src/gauge/ingest/cursor.py, tests/unit/test_ingest.py
+- **Do not touch:** the client's retry and budget logic
+- **Test command:** `uv run --no-sync pytest -q`
