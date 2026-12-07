@@ -1,0 +1,1058 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon.stellar.org/accounts?cursor=\u0026limit=3\u0026liquidity_pool=36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2\u0026order=asc"
+    },
+    "next": {
+      "href": "https://horizon.stellar.org/accounts?cursor=GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK\u0026limit=3\u0026liquidity_pool=36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2\u0026order=asc"
+    },
+    "prev": {
+      "href": "https://horizon.stellar.org/accounts?cursor=GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23\u0026limit=3\u0026liquidity_pool=36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2\u0026order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23/operations{?cursor,limit,order}",
+            "templated": true
+          },
+          "payments": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23/payments{?cursor,limit,order}",
+            "templated": true
+          },
+          "effects": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23/effects{?cursor,limit,order}",
+            "templated": true
+          },
+          "offers": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23/offers{?cursor,limit,order}",
+            "templated": true
+          },
+          "trades": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23/trades{?cursor,limit,order}",
+            "templated": true
+          },
+          "data": {
+            "href": "https://horizon.stellar.org/accounts/GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23/data/{key}",
+            "templated": true
+          }
+        },
+        "id": "GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23",
+        "account_id": "GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23",
+        "sequence": "196276599518134291",
+        "sequence_ledger": 46236574,
+        "sequence_time": "1683818150",
+        "subentry_count": 6,
+        "home_domain": "stellarterm.com",
+        "last_modified_ledger": 65828242,
+        "last_modified_time": "2026-12-04T23:35:46Z",
+        "thresholds": {
+          "low_threshold": 0,
+          "med_threshold": 0,
+          "high_threshold": 0
+        },
+        "flags": {
+          "auth_required": false,
+          "auth_revocable": false,
+          "auth_immutable": false,
+          "auth_clawback_enabled": false
+        },
+        "balances": [
+          {
+            "balance": "435.1329367",
+            "liquidity_pool_id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+            "limit": "922337203685.4775807",
+            "last_modified_ledger": 46136388,
+            "is_authorized": false,
+            "is_authorized_to_maintain_liabilities": false,
+            "asset_type": "liquidity_pool_shares"
+          },
+          {
+            "balance": "828004005453.8956270",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 59623342,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "IBM",
+            "asset_issuer": "GC7FABWS7OABOQHNH6TA3RNUUDGO5TWYYQUMCHSBQ5ZOOI2WNW2D2IBM"
+          },
+          {
+            "balance": "378743006065.4812412",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60264028,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "IBMQuantum",
+            "asset_issuer": "GDXO4C33IEXGF4TE4RRZFCJ2N4RVV65UAGTYHRMFC4KAP4RFD2Q3IBMQ"
+          },
+          {
+            "balance": "29152753.4176239",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 65858088,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "LDEX",
+            "asset_issuer": "GCTAWY73CNMLONWUID7TMJT55NW4MS2MHMW26O222UGG2PRFE6ZXEH7N"
+          },
+          {
+            "balance": "1086967216.5571642",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60262332,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "LumenCash",
+            "asset_issuer": "GCBMPQ43R2O2PDI7HCAWNOOPIX4NCVYXDER25CVCRR4IFHM3ZCYKSGWI"
+          },
+          {
+            "balance": "64.9466527",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "asset_type": "native"
+          }
+        ],
+        "signers": [
+          {
+            "weight": 1,
+            "key": "GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23",
+            "type": "ed25519_public_key"
+          }
+        ],
+        "data": {},
+        "num_sponsoring": 0,
+        "num_sponsored": 0,
+        "paging_token": "GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO/operations{?cursor,limit,order}",
+            "templated": true
+          },
+          "payments": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO/payments{?cursor,limit,order}",
+            "templated": true
+          },
+          "effects": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO/effects{?cursor,limit,order}",
+            "templated": true
+          },
+          "offers": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO/offers{?cursor,limit,order}",
+            "templated": true
+          },
+          "trades": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO/trades{?cursor,limit,order}",
+            "templated": true
+          },
+          "data": {
+            "href": "https://horizon.stellar.org/accounts/GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO/data/{key}",
+            "templated": true
+          }
+        },
+        "id": "GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO",
+        "account_id": "GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO",
+        "sequence": "220859420362407944",
+        "sequence_ledger": 54455805,
+        "sequence_time": "1731928119",
+        "subentry_count": 4,
+        "home_domain": "Interstellar.exchange",
+        "last_modified_ledger": 65783411,
+        "last_modified_time": "2026-12-02T09:19:29Z",
+        "thresholds": {
+          "low_threshold": 0,
+          "med_threshold": 0,
+          "high_threshold": 0
+        },
+        "flags": {
+          "auth_required": false,
+          "auth_revocable": false,
+          "auth_immutable": false,
+          "auth_clawback_enabled": false
+        },
+        "balances": [
+          {
+            "balance": "1.8630241",
+            "liquidity_pool_id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+            "limit": "922337203685.4775807",
+            "last_modified_ledger": 52771674,
+            "is_authorized": false,
+            "is_authorized_to_maintain_liabilities": false,
+            "asset_type": "liquidity_pool_shares"
+          },
+          {
+            "balance": "0.0000186",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 52771674,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "LDEX",
+            "asset_issuer": "GCTAWY73CNMLONWUID7TMJT55NW4MS2MHMW26O222UGG2PRFE6ZXEH7N"
+          },
+          {
+            "balance": "6.1835724",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60026764,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "XRP",
+            "asset_issuer": "GCNSGHUCG5VMGLT5RIYYZSO7VQULQKAJ62QA33DBC5PPBSO57LFWVV6P"
+          },
+          {
+            "balance": "3.6660633",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "asset_type": "native"
+          }
+        ],
+        "signers": [
+          {
+            "weight": 1,
+            "key": "GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO",
+            "type": "ed25519_public_key"
+          }
+        ],
+        "data": {},
+        "num_sponsoring": 0,
+        "num_sponsored": 0,
+        "paging_token": "GA23HO6RFQNOATFNQCTJBWRNNGIBLMW46B5XQP37Y6AZVGZLUM27Y3KO"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK/operations{?cursor,limit,order}",
+            "templated": true
+          },
+          "payments": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK/payments{?cursor,limit,order}",
+            "templated": true
+          },
+          "effects": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK/effects{?cursor,limit,order}",
+            "templated": true
+          },
+          "offers": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK/offers{?cursor,limit,order}",
+            "templated": true
+          },
+          "trades": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK/trades{?cursor,limit,order}",
+            "templated": true
+          },
+          "data": {
+            "href": "https://horizon.stellar.org/accounts/GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK/data/{key}",
+            "templated": true
+          }
+        },
+        "id": "GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK",
+        "account_id": "GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK",
+        "sequence": "194952010129220590",
+        "sequence_ledger": 63009477,
+        "sequence_time": "1781343779",
+        "subentry_count": 94,
+        "inflation_destination": "GDCHDRSDOBRMSUDKRE2C4U4KDLNEATJPIHHR2ORFL5BSD56G4DQXL4VW",
+        "home_domain": "lobstr.co",
+        "last_modified_ledger": 65845007,
+        "last_modified_time": "2026-12-05T22:53:05Z",
+        "thresholds": {
+          "low_threshold": 0,
+          "med_threshold": 0,
+          "high_threshold": 0
+        },
+        "flags": {
+          "auth_required": false,
+          "auth_revocable": false,
+          "auth_immutable": false,
+          "auth_clawback_enabled": false
+        },
+        "balances": [
+          {
+            "balance": "0.0000000",
+            "liquidity_pool_id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+            "limit": "922337203685.4775807",
+            "last_modified_ledger": 47736886,
+            "is_authorized": false,
+            "is_authorized_to_maintain_liabilities": false,
+            "asset_type": "liquidity_pool_shares"
+          },
+          {
+            "balance": "14946038540.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "14946038432.7796005",
+            "last_modified_ledger": 59489125,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "ADIA",
+            "asset_issuer": "GBE2FDV3UC464LRSN3N7DVPAHM22OHGZ2HPMHQ3UMSL2KIAZP2NWB5X3"
+          },
+          {
+            "balance": "36653407.3738823",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "36653407.3651330",
+            "last_modified_ledger": 62799608,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "AIDOGE",
+            "asset_issuer": "GBO6DKJYFBG7UEUSAOI3MD2SF7FJWEZBRICUAILXWGJINVL7SKAKQ7X7"
+          },
+          {
+            "balance": "1407.3769335",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 63152213,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "AQUA",
+            "asset_issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+          },
+          {
+            "balance": "3611038045.6555338",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "3611038045.0000000",
+            "last_modified_ledger": 62740364,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "ATOMYZE",
+            "asset_issuer": "GAUCPLSPBJKOSN7WZK6SDD2BYPQMC3YSWMLX4XXY7S4JPQFLJXEINDUS"
+          },
+          {
+            "balance": "13910474.8118791",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60261099,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "BERKSHIRE",
+            "asset_issuer": "GDZPPQCAJORMGBPXD3LQ5GIQRVRTENZHX4RFAIN2JOFPBYA76STTKQUB"
+          },
+          {
+            "balance": "124100139.9893849",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "47594000.0000000",
+            "last_modified_ledger": 62740394,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "BUSH",
+            "asset_issuer": "GA23SU3SJ6KYWMK2XODSTIRIUWSSNDJNYTIE7KTCDIV27EVJNPRH5RR5"
+          },
+          {
+            "balance": "109012.3514193",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 61622675,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "CHPT",
+            "asset_issuer": "GCVGCPFRTZXKLKZYO4FUGBHNJQA3R6BEOGSZ7Z2ECYXXSU3ADS72YXOI"
+          },
+          {
+            "balance": "515370852.8405695",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "515370852.5000000",
+            "last_modified_ledger": 60168863,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "CHRM",
+            "asset_issuer": "GBROFYZQSRSMPZ7SP3BZHGCIUWM2SRMCTEGCGABTUNAFCZFA6CHBRGYV"
+          },
+          {
+            "balance": "61842864359.4561472",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60609911,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "CIRCLE",
+            "asset_issuer": "GBOGBKAHMXIGYHA5JRPOILGM37SJLQ52DISXCKJECAVKOZQ3OQ3J47RO"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 46429878,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Clinton",
+            "asset_issuer": "GATG3GE2GYPQP3XHGHT22IRUU52V4PFNYFVADYMJBQ6G4KZYP3KWZJ3W"
+          },
+          {
+            "balance": "3253468.3735748",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60028694,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "CNYGOLD",
+            "asset_issuer": "GC4VHUE63GIK35K74BLY5D5RLKWYYARJ7C4N6FLXFL2SKGM3PJF2T5G4"
+          },
+          {
+            "balance": "466121.3371649",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60027938,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "CNYPLATINUM",
+            "asset_issuer": "GD5TYHKQZ2W3Y4Y5A7ACWZVC7N6ODOJVFB5MRWSE2SO5VRGMBCWGESHT"
+          },
+          {
+            "balance": "593356646534.1740486",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "593356646500.0000000",
+            "last_modified_ledger": 62740439,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "COIN",
+            "asset_issuer": "GA7HA6FOLDRDZHOGC4VQWW4R3WYHHQIOCEXTM56FP6ENWMJ2C6ETLRGN"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 48042714,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "CQVTrust",
+            "asset_issuer": "GBFJ7TNN2SX34SD46DCNBOYM4O45KRERDHQ2NCN6GWCHMSQ3VKIPAWJB"
+          },
+          {
+            "balance": "160134431.5778395",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "50000000.0000000",
+            "last_modified_ledger": 64707607,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Dinar",
+            "asset_issuer": "GB5RQMXNZB6PMPPGKMQNUCKPZYF5RGCZRD4DGCJBZGLOT6U6HLSRU5KX"
+          },
+          {
+            "balance": "56.5124838",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60263223,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "dXRP",
+            "asset_issuer": "GCXHRMKFQU5JNPIMRJ27IL5VDM2VBN7Q74FNXEAR2ZJ7ZYZ5J6XE2KLU"
+          },
+          {
+            "balance": "1842.2719642",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60263865,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "ETX",
+            "asset_issuer": "GCEFMSNWXTALXQPRQFIXOMWJHZFDEQJBM26RGEDZUDFMU32JB6WJGRJX"
+          },
+          {
+            "balance": "337544674.0155548",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60507021,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "FLOKI",
+            "asset_issuer": "GCWX4SKPMUAOVUBXGZQABGDTHEPRMSHLWEUDKHSYZYUOXFPQVEBLCMTR"
+          },
+          {
+            "balance": "20352.6520406",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "20352.6520171",
+            "last_modified_ledger": 62740403,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "FQM",
+            "asset_issuer": "GCIQINMDAXVS5RUKXQYLRSV2X5HYF2FQG54GZYAC246BUH7FL62KGQMM"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 47426483,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Gates",
+            "asset_issuer": "GBYVYDMVHV2GWNOQ2ECMUJ2GT5YZTYKN5732TJG45ETWVCEL5TKLOOWU"
+          },
+          {
+            "balance": "11597587.6614260",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "11597587.6609923",
+            "last_modified_ledger": 62740416,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "GOLD",
+            "asset_issuer": "GCSLFXXITDWGIMNZTSYXFFVSXKUICACPIDWBB4LEBBG4JENMRT2ACGZB"
+          },
+          {
+            "balance": "350000.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 59623265,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "HUNAN",
+            "asset_issuer": "GCIGO4KSEMAD4FUT6AISHFHTV7MB4UIHHPXQ77O47HR2BFUIUUIVXSLE"
+          },
+          {
+            "balance": "200366654976.9055980",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60260181,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "IBM",
+            "asset_issuer": "GBOGBKAHMXIGYHA5JRPOILGM37SJLQ52DISXCKJECAVKOZQ3OQ3J47RO"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 49896935,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "JPM",
+            "asset_issuer": "GAZYMFD7VK67O7KIL2KSX3P73HBNEFZRDKC3AIHXNZDALZEPHBEBU3M4"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 49096919,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "LDEX",
+            "asset_issuer": "GCTAWY73CNMLONWUID7TMJT55NW4MS2MHMW26O222UGG2PRFE6ZXEH7N"
+          },
+          {
+            "balance": "1176436697.4104498",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "80947344.8571567",
+            "last_modified_ledger": 62740348,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Linux",
+            "asset_issuer": "GA47OTQIOTTBA6ZDOVSKJIGF5O437AMCT53RY7MFPE2PTV4G3RFWJT2F"
+          },
+          {
+            "balance": "64940394.1144013",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "60169447.3000000",
+            "last_modified_ledger": 60663170,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "OGC",
+            "asset_issuer": "GCPEXGL2NAMN47XAUSWN6KGVDRUCNHICZSJCL2UUHBUOBPOXWJUPABDC"
+          },
+          {
+            "balance": "399.1806105",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 47468709,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "OPH",
+            "asset_issuer": "GDMK6WEYN2HHGCRXAUJT5NVS7MHVWMKQ7K6YDHS4XMHI7DYTIMC25NCL"
+          },
+          {
+            "balance": "5492500074.9100000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 59240276,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "PIF",
+            "asset_issuer": "GBE2FDV3UC464LRSN3N7DVPAHM22OHGZ2HPMHQ3UMSL2KIAZP2NWB5X3"
+          },
+          {
+            "balance": "6594516.1313151",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 62208164,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "QGOLD",
+            "asset_issuer": "GAWWKFSO334JGPZ5IJJMEZMQDKHBQH77EEZR3LIE7D7AODSXDXQQVXBK"
+          },
+          {
+            "balance": "100000.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 59621095,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "RedCross",
+            "asset_issuer": "GBFF3DWA2AOGWKLVQML2IVH7T4ICZCEDEY5N2YQCY5IWMZU424PR3JON"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 46289141,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Rockefeller",
+            "asset_issuer": "GCNCGKD2LZKJM3ACZ74A6SAGAUKC6GMWH7VZ3VHOI4IN3WJFE7V3HGWT"
+          },
+          {
+            "balance": "3150000000.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "1500000000.0000000",
+            "last_modified_ledger": 60168844,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "SANTANDER",
+            "asset_issuer": "GCAFMPTDKO525DQ54S3B6FVIKYR6PFX5CHO6LPCEQEIHK6XFK2XEQMZ4"
+          },
+          {
+            "balance": "51.5133229",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 55278546,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "SGB",
+            "asset_issuer": "GAME5YNKHIPRSMN2BI3HLS3OYD4NE6FQ2WKUUJPYYM6GU4MRDUBPHN6B"
+          },
+          {
+            "balance": "229553889.6343722",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60027137,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "SHIB",
+            "asset_issuer": "GDWKS7O7RQY4ZRHPHLLMP63CGGNWCK72MP5J6FMVANA45ZI5WBJLQFHN"
+          },
+          {
+            "balance": "52025.2589566",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 64699628,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "SHX",
+            "asset_issuer": "GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH"
+          },
+          {
+            "balance": "36073.4602301",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60263362,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "SILK",
+            "asset_issuer": "GBDVFMLNWIWISLANXNWHW7BCDPKOYWMDA3MYGAFSJVBUO5JEVEJR4Q75"
+          },
+          {
+            "balance": "0.0024524",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 65317069,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Solntse",
+            "asset_issuer": "GBNAX5EQLYJROYPHKJSQF644FSOIFQCOFX6OD23PBGKRFINV6BBVRL5W"
+          },
+          {
+            "balance": "84164300.4262240",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 61035845,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Soros",
+            "asset_issuer": "GAMNTPLFSF2X4YHJR6DMQUTA6UHZUAODANQHK7373STPVIW4NCZJFTYQ"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 48113919,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "StGermain",
+            "asset_issuer": "GCSWSRT2EW4MAIPAKRQO5FLRA2APCXLRZYGFNT233VX5IQRM5TRPOKAH"
+          },
+          {
+            "balance": "194675677.8803260",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "127813283.2080201",
+            "last_modified_ledger": 62740389,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "UCRUSAL",
+            "asset_issuer": "GAEWTELPEVNYBLVEHKBKETZ66AQZZJOFUNW3BLRKTHXBHNUJFRDD24YX"
+          },
+          {
+            "balance": "245073135772.7577954",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "139586437055.0000000",
+            "last_modified_ledger": 59475903,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "UOB",
+            "asset_issuer": "GC7FR2TOQ6VWOY7NPBB7ANYW6FU4UAPAMR6YGIFXTCP7RLYVREMU73IY"
+          },
+          {
+            "balance": "2033325089.4979092",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "642574240.1595656",
+            "last_modified_ledger": 65649616,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "USACORP",
+            "asset_issuer": "GCWUNTCFKJFD366HAHUDLMR6XI3DEETVRVWM37ELN2KBKZJIXNETHLBQ"
+          },
+          {
+            "balance": "885822817386.8338077",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "588384552120.4888407",
+            "last_modified_ledger": 60264551,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "USD",
+            "asset_issuer": "GB3OE4IBQTYQFZZS5RXQHE4IPQL7ONOFOSAIS2NFRNMJKZEAI3AAUT2A"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60115664,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "USDC",
+            "asset_issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          {
+            "balance": "206814903.6724333",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 63248203,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "VAST",
+            "asset_issuer": "GCQ34ST4KBXVJTLXFDSKYACWBOPDO3W6E4JNG6RG7W3JTPFQL4UXE3C5"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 46498331,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "VATGOLD",
+            "asset_issuer": "GB2AHH4PLJIG6JHHXTZA2KDRRMNE67276DURMM46EMJ3EW4IUIEHIMWU"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 61027612,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "VELO",
+            "asset_issuer": "GDM4RQUQQUVSKQA7S6EM7XBZP3FCGH4Q7CL6TABQ7B2BEJ5ERARM2M5M"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 48042744,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "VND",
+            "asset_issuer": "GARJCEBOEEJOVFXKBPKKM7JMZ4D4WFJYW2IZIIM7CBGM2UEU6LPE3SKC"
+          },
+          {
+            "balance": "129553335.1318889",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "73856917.5750000",
+            "last_modified_ledger": 65020281,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "WISDOM",
+            "asset_issuer": "GAPPSD73YWKB63SN3PMQ3FAEJWHX37PBTV3LGKIXZNPDFFYXH2ZO5OAN"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 47273941,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "WSB",
+            "asset_issuer": "GDDTDOX6UQPZOQ77NGU7WEIEESGX2762RT6UW5SZMJQ54Q2VFKXZWAVT"
+          },
+          {
+            "balance": "120.9190029",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 59481073,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "WXT",
+            "asset_issuer": "GASBLVHS5FOABSDNW5SPPH3QRJYXY5JHA2AOA2QHH2FJLZBRXSG4SWXT"
+          },
+          {
+            "balance": "920328571959.9316709",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 61438433,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "XAU",
+            "asset_issuer": "GAME5YNKHIPRSMN2BI3HLS3OYD4NE6FQ2WKUUJPYYM6GU4MRDUBPHN6B"
+          },
+          {
+            "balance": "738.3393753",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 62733274,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "is_clawback_enabled": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "XAU",
+            "asset_issuer": "GB3OE4IBQTYQFZZS5RXQHE4IPQL7ONOFOSAIS2NFRNMJKZEAI3AAUT2A"
+          },
+          {
+            "balance": "0.0000000",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 62877289,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "XRP",
+            "asset_issuer": "GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5"
+          },
+          {
+            "balance": "2551.4982947",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "2551.4982939",
+            "last_modified_ledger": 65746465,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "XRP",
+            "asset_issuer": "GDWKS7O7RQY4ZRHPHLLMP63CGGNWCK72MP5J6FMVANA45ZI5WBJLQFHN"
+          },
+          {
+            "balance": "247769154.2657749",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60263419,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum4",
+            "asset_code": "ZBPL",
+            "asset_issuer": "GBGSVGHGD4WVLFOUJLYRHM5GF7GS5A3ZWNLVHIWI65DVPKEWMN7ETUVG"
+          },
+          {
+            "balance": "1004266.6839999",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "0.0000000",
+            "last_modified_ledger": 60026919,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "ZIJIN",
+            "asset_issuer": "GDDKP2D62YSGF7XJRMOSYSBRXWK2BUKHXZ25EFBGPSBXMFSJURTJT5FS"
+          },
+          {
+            "balance": "302318416.5147885",
+            "limit": "922337203685.4775807",
+            "buying_liabilities": "0.0000000",
+            "selling_liabilities": "215419839.1561177",
+            "last_modified_ledger": 62829671,
+            "is_authorized": true,
+            "is_authorized_to_maintain_liabilities": true,
+            "asset_type": "credit_alphanum12",
+            "asset_code": "Zvezda",
+            "asset_issuer": "GAXEEJUXW44S6U5OYLYLPYY5NU7VDHYQSHZQIVXRRVWBI7V4E2XNOHNB"
+          },
+          {
+            "balance": "4480.5750374",
+            "buying_liabilities": "39956.6492386",
+            "selling_liabilities": "0.0000000",
+            "asset_type": "native"
+          }
+        ],
+        "signers": [
+          {
+            "weight": 1,
+            "key": "GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK",
+            "type": "ed25519_public_key"
+          }
+        ],
+        "data": {},
+        "num_sponsoring": 0,
+        "num_sponsored": 0,
+        "paging_token": "GA23WICEKJ62KBGQYDMDDFYYQXACCF2OHBNEFBWXKZB5JBLKNT3FROFK"
+      }
+    ]
+  }
+}

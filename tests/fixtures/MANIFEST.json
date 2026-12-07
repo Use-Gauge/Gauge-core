@@ -1,0 +1,64 @@
+{
+  "files": {
+    "root.json": {
+      "url": "https://horizon.stellar.org/",
+      "captured_at": "2026-12-07T02:31:31Z",
+      "status": 200,
+      "sha256": "81da987b1b5770f9a51bd2e51c4fefbded431b2a64667b23ab41f90ff7945308"
+    },
+    "pools_page.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools?order=asc&limit=20",
+      "captured_at": "2026-12-07T02:31:31Z",
+      "status": 200,
+      "sha256": "5b0f7961cbdbdb44e04d567b77bc53c014e3f30cfe762d4ee5bb7af0061af58c"
+    },
+    "pool_busy.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools/a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088",
+      "captured_at": "2026-12-07T02:31:32Z",
+      "status": 200,
+      "sha256": "67cc8f3a396371eb3fa39c0822a34066a801b02c911abf5788f9d039c79338a0"
+    },
+    "trades_busy.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools/a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088/trades?order=desc&limit=20",
+      "captured_at": "2026-12-07T02:31:39Z",
+      "status": 200,
+      "sha256": "bce4b4571417ef42b22d7d621f180f80748673b50dedf0c7365e6dc9cb09f480"
+    },
+    "operations_busy.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools/a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088/operations?order=desc&limit=20",
+      "captured_at": "2026-12-07T02:31:39Z",
+      "status": 200,
+      "sha256": "e7dc32b8a52aff6a3d458327f86062f6448477db75aee91de9cf492a98021d33"
+    },
+    "effects_busy.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools/a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088/effects?order=desc&limit=20",
+      "captured_at": "2026-12-07T02:31:39Z",
+      "status": 200,
+      "sha256": "d71a1a5db4c5ca214e3765e14d4db413caa005cea3958d1a3bb4370d33617930"
+    },
+    "effects_deposit.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools/36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2/effects?order=asc&limit=20&cursor=282869612721782785-0",
+      "captured_at": "2026-12-07T02:31:40Z",
+      "status": 200,
+      "sha256": "86eb6ad099ca3c12b8bb37af849296907273ef43a17dd711681ff196456d99f3"
+    },
+    "effects_withdraw.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools/665b70e69a43cc8cbcef49888a8eab8455f5ab8995e8800a55418f1a2340b8af/effects?order=asc&limit=20&cursor=282862096528494593-0",
+      "captured_at": "2026-12-07T02:31:40Z",
+      "status": 200,
+      "sha256": "414f40736f43f7be1e492b507b0dd5979a0ef98b93c7f79ba42815539e24da8c"
+    },
+    "holders_page.json": {
+      "url": "https://horizon.stellar.org/accounts?liquidity_pool=36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2&order=asc&limit=3",
+      "captured_at": "2026-12-07T02:31:40Z",
+      "status": 200,
+      "sha256": "a374392577a12290f00089472612b05db7e037be90c5e297819e46b04389b978"
+    },
+    "trade_aggregations.json": {
+      "url": "https://horizon.stellar.org/trade_aggregations?base_asset_type=native&counter_asset_type=credit_alphanum4&counter_asset_code=USDC&counter_asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN&resolution=3600000&order=desc&limit=24",
+      "captured_at": "2026-12-07T02:31:41Z",
+      "status": 200,
+      "sha256": "d99977cc59dfb39553dec538c0196a1caf9aa6ce936471ea277e1022877e67c9"
+    }
+  }
+}

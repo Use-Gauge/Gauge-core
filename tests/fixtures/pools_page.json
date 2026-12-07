@@ -1,0 +1,677 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon.stellar.org/liquidity_pools?cursor=\u0026limit=20\u0026order=asc"
+    },
+    "next": {
+      "href": "https://horizon.stellar.org/liquidity_pools?cursor=0027db149e56e0f68faf2711cccae613c26addb799dbe25af37c5ab1aeb4fa22\u0026limit=20\u0026order=asc"
+    },
+    "prev": {
+      "href": "https://horizon.stellar.org/liquidity_pools?cursor=0000a8198b5e25994c1ca5b0556faeb27325ac746296944144e0a7406d501e8a\u0026limit=20\u0026order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0000a8198b5e25994c1ca5b0556faeb27325ac746296944144e0a7406d501e8a"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0000a8198b5e25994c1ca5b0556faeb27325ac746296944144e0a7406d501e8a/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0000a8198b5e25994c1ca5b0556faeb27325ac746296944144e0a7406d501e8a/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0000a8198b5e25994c1ca5b0556faeb27325ac746296944144e0a7406d501e8a",
+        "paging_token": "0000a8198b5e25994c1ca5b0556faeb27325ac746296944144e0a7406d501e8a",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "5494.2144063",
+        "reserves": [
+          {
+            "asset": "native",
+            "amount": "0.3274511"
+          },
+          {
+            "asset": "GOLDBANK001:GDEUQ2MX3YXMITFOTC3CO3GW5V3XE3IVG7JKLZZAOZ7WFYIN256INDUS",
+            "amount": "172097652.4493717"
+          }
+        ],
+        "last_modified_ledger": 65847959,
+        "last_modified_time": "2026-12-06T02:59:07Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00027e57b10c37b92854c439e2406c110a9b0a545c463aa1aefe4efe524090e0"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00027e57b10c37b92854c439e2406c110a9b0a545c463aa1aefe4efe524090e0/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00027e57b10c37b92854c439e2406c110a9b0a545c463aa1aefe4efe524090e0/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "00027e57b10c37b92854c439e2406c110a9b0a545c463aa1aefe4efe524090e0",
+        "paging_token": "00027e57b10c37b92854c439e2406c110a9b0a545c463aa1aefe4efe524090e0",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "2392.6143185",
+        "reserves": [
+          {
+            "asset": "native",
+            "amount": "0.0407069"
+          },
+          {
+            "asset": "OPAL:GCRNZGPSVIUDYJDQFQKP53GSJ77MPD36HQ7GKRMDKLSKJLD2AX3LDVOG",
+            "amount": "190828811.3566762"
+          }
+        ],
+        "last_modified_ledger": 65843246,
+        "last_modified_time": "2026-12-05T20:26:19Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0005fe1f8d2882e26afe7939d7a7ee13f3757f22b9c4bbf76a6f00b292e6854e"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0005fe1f8d2882e26afe7939d7a7ee13f3757f22b9c4bbf76a6f00b292e6854e/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0005fe1f8d2882e26afe7939d7a7ee13f3757f22b9c4bbf76a6f00b292e6854e/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0005fe1f8d2882e26afe7939d7a7ee13f3757f22b9c4bbf76a6f00b292e6854e",
+        "paging_token": "0005fe1f8d2882e26afe7939d7a7ee13f3757f22b9c4bbf76a6f00b292e6854e",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "4",
+        "total_shares": "64.5200706",
+        "reserves": [
+          {
+            "asset": "BLND:GDJEHTBE6ZHUXSWFI642DCGLUOECLHPF3KSXHPXTSTJ7E3JF6MQ5EZYY",
+            "amount": "0.0442240"
+          },
+          {
+            "asset": "QUBIC:GBQVV3OX6CMGSL7RGPBMBD3PCWRKI4TOLY3B2EIOVFEANFHVQUPAY76Z",
+            "amount": "117313.0395450"
+          }
+        ],
+        "last_modified_ledger": 65784368,
+        "last_modified_time": "2026-12-02T10:39:14Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00065ad985014e7378e380fd69ba48d7a3109dbd6e37f4b2aa1162adfb48f4cd"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00065ad985014e7378e380fd69ba48d7a3109dbd6e37f4b2aa1162adfb48f4cd/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00065ad985014e7378e380fd69ba48d7a3109dbd6e37f4b2aa1162adfb48f4cd/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "00065ad985014e7378e380fd69ba48d7a3109dbd6e37f4b2aa1162adfb48f4cd",
+        "paging_token": "00065ad985014e7378e380fd69ba48d7a3109dbd6e37f4b2aa1162adfb48f4cd",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "316227.7660168",
+        "reserves": [
+          {
+            "asset": "XRPBANK71:GAUCPLSPBJKOSN7WZK6SDD2BYPQMC3YSWMLX4XXY7S4JPQFLJXEINDUS",
+            "amount": "592592.8344581"
+          },
+          {
+            "asset": "XRPGOLD:GAUCPLSPBJKOSN7WZK6SDD2BYPQMC3YSWMLX4XXY7S4JPQFLJXEINDUS",
+            "amount": "192257.4570721"
+          }
+        ],
+        "last_modified_ledger": 65024824,
+        "last_modified_time": "2026-10-19T11:38:23Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000bdbfc61c385b47daf4a9ad14967bfec34272c3671bc1c05546562c568c04e"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000bdbfc61c385b47daf4a9ad14967bfec34272c3671bc1c05546562c568c04e/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000bdbfc61c385b47daf4a9ad14967bfec34272c3671bc1c05546562c568c04e/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "000bdbfc61c385b47daf4a9ad14967bfec34272c3671bc1c05546562c568c04e",
+        "paging_token": "000bdbfc61c385b47daf4a9ad14967bfec34272c3671bc1c05546562c568c04e",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "5335674.8322077",
+        "reserves": [
+          {
+            "asset": "BLA:GB3EGACGDTQX53JSGGFEJDXGNHSCPQMIZ2YZHILVPVGDUO3HXW4TA3KP",
+            "amount": "12181892.5573780"
+          },
+          {
+            "asset": "BOB:GCK72XUHQUBETMFG7WDEPOKVNXUGPHBYSSOWH5YXPAQ6LGMX4QH2A6D2",
+            "amount": "2395974.3440837"
+          }
+        ],
+        "last_modified_ledger": 65856787,
+        "last_modified_time": "2026-12-06T15:14:51Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000d1775703f2c1376060ecb7175a99137a228cb2f17ae7f08b96de0f7d45512"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000d1775703f2c1376060ecb7175a99137a228cb2f17ae7f08b96de0f7d45512/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000d1775703f2c1376060ecb7175a99137a228cb2f17ae7f08b96de0f7d45512/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "000d1775703f2c1376060ecb7175a99137a228cb2f17ae7f08b96de0f7d45512",
+        "paging_token": "000d1775703f2c1376060ecb7175a99137a228cb2f17ae7f08b96de0f7d45512",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "352745.0968563",
+        "reserves": [
+          {
+            "asset": "BOL:GCD6T6GKYMGIC6LD7NH3STYNUXDEGIQTZF25XHC2GA4SMYCF2NP3C6QN",
+            "amount": "343585337.7674363"
+          },
+          {
+            "asset": "WGUARDIAN:GBYBVWOOVC4EJVRIF4HMWG5B7POLCS7JRPY5KYR3BCLEK24IJQOGUARD",
+            "amount": "491.6048922"
+          }
+        ],
+        "last_modified_ledger": 65704040,
+        "last_modified_time": "2026-11-27T19:04:37Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000e446a81d601bfbbf12e525d33e34ae56758eade28c4109a8c2f9f6ab74ef7"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000e446a81d601bfbbf12e525d33e34ae56758eade28c4109a8c2f9f6ab74ef7/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000e446a81d601bfbbf12e525d33e34ae56758eade28c4109a8c2f9f6ab74ef7/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "000e446a81d601bfbbf12e525d33e34ae56758eade28c4109a8c2f9f6ab74ef7",
+        "paging_token": "000e446a81d601bfbbf12e525d33e34ae56758eade28c4109a8c2f9f6ab74ef7",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "31622.7766016",
+        "reserves": [
+          {
+            "asset": "native",
+            "amount": "0.0553135"
+          },
+          {
+            "asset": "1INCHX:GCJHJ5P7QF6ZO44ODVGLA5BIR2FY5BNABRZCMLWH43IMIIM6MHAZ7FVY",
+            "amount": "18384625108.3470245"
+          }
+        ],
+        "last_modified_ledger": 64000363,
+        "last_modified_time": "2026-08-17T20:14:39Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000f391329ad854a4d0fb88a44fb22015199b3ad761694b025289adced2e625c"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000f391329ad854a4d0fb88a44fb22015199b3ad761694b025289adced2e625c/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/000f391329ad854a4d0fb88a44fb22015199b3ad761694b025289adced2e625c/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "000f391329ad854a4d0fb88a44fb22015199b3ad761694b025289adced2e625c",
+        "paging_token": "000f391329ad854a4d0fb88a44fb22015199b3ad761694b025289adced2e625c",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "2222222.2166666",
+        "reserves": [
+          {
+            "asset": "LCX:GCPJO5DM7FTHIT5CGRXVLDL34RTS3G6RIXCHYO5DIXG6I75TWPAWQQMH",
+            "amount": "39723874.1021026"
+          },
+          {
+            "asset": "IPAYUSA:GBCSGTWRF52D2Y3S2U27J4MIVWN2L4RIXA2B7U6S6PSGID4GSXBULTRA",
+            "amount": "125274.9796327"
+          }
+        ],
+        "last_modified_ledger": 64612528,
+        "last_modified_time": "2026-09-25T15:00:19Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00151de420742e2e41718d22d308399958eb4dcf5bdccc5afb2666591cfa4843"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00151de420742e2e41718d22d308399958eb4dcf5bdccc5afb2666591cfa4843/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/00151de420742e2e41718d22d308399958eb4dcf5bdccc5afb2666591cfa4843/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "00151de420742e2e41718d22d308399958eb4dcf5bdccc5afb2666591cfa4843",
+        "paging_token": "00151de420742e2e41718d22d308399958eb4dcf5bdccc5afb2666591cfa4843",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "31622.7766016",
+        "reserves": [
+          {
+            "asset": "native",
+            "amount": "1.8480178"
+          },
+          {
+            "asset": "TWT:GA6UFYOPJ462NLISMGAOJMN6LIG43256LWDUM6TD4GCL6BHDVDGEF4LA",
+            "amount": "541871261.3102654"
+          }
+        ],
+        "last_modified_ledger": 54466632,
+        "last_modified_time": null
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0016ed5f76feb9f407a3676be3c96448c44e61298e8e5ba0f23011350212fc16"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0016ed5f76feb9f407a3676be3c96448c44e61298e8e5ba0f23011350212fc16/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0016ed5f76feb9f407a3676be3c96448c44e61298e8e5ba0f23011350212fc16/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0016ed5f76feb9f407a3676be3c96448c44e61298e8e5ba0f23011350212fc16",
+        "paging_token": "0016ed5f76feb9f407a3676be3c96448c44e61298e8e5ba0f23011350212fc16",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "2",
+        "total_shares": "36.6732945",
+        "reserves": [
+          {
+            "asset": "WHO:GBQZ2KO5W4UK2XOXDOV45U6DIXABMUTZVNSAACZ47NFNVVUJ42ZJ6NOQ",
+            "amount": "2491.2147087"
+          },
+          {
+            "asset": "yXLM:GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+            "amount": "0.8387957"
+          }
+        ],
+        "last_modified_ledger": 65854665,
+        "last_modified_time": "2026-12-06T12:18:00Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0017c08218cced05d1de6a2217a88114af6dcf59deeb844a8873bb6135711629"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0017c08218cced05d1de6a2217a88114af6dcf59deeb844a8873bb6135711629/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0017c08218cced05d1de6a2217a88114af6dcf59deeb844a8873bb6135711629/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0017c08218cced05d1de6a2217a88114af6dcf59deeb844a8873bb6135711629",
+        "paging_token": "0017c08218cced05d1de6a2217a88114af6dcf59deeb844a8873bb6135711629",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "2",
+        "total_shares": "233.5339031",
+        "reserves": [
+          {
+            "asset": "native",
+            "amount": "0.0000663"
+          },
+          {
+            "asset": "WLFI:GDAJSTKIF4RLXKDGTWQ7ZYIV7B7DJGO4DYGRJQTDGDTTXDEIFV6MKOH7",
+            "amount": "890089255.0501493"
+          }
+        ],
+        "last_modified_ledger": 65819340,
+        "last_modified_time": "2026-12-04T11:13:49Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0019f4f16d96945b20fea05da448bfbcc814373ad37a6a5ee95e08a97832dc94"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0019f4f16d96945b20fea05da448bfbcc814373ad37a6a5ee95e08a97832dc94/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0019f4f16d96945b20fea05da448bfbcc814373ad37a6a5ee95e08a97832dc94/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0019f4f16d96945b20fea05da448bfbcc814373ad37a6a5ee95e08a97832dc94",
+        "paging_token": "0019f4f16d96945b20fea05da448bfbcc814373ad37a6a5ee95e08a97832dc94",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "8129.8930189",
+        "reserves": [
+          {
+            "asset": "AEM:GDSGFZGQG5LPWUFAOCF7LUVS6WY275YWR76S74ACRZK5LMQKEGJSSFR7",
+            "amount": "110620415.7791850"
+          },
+          {
+            "asset": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+            "amount": "0.7616938"
+          }
+        ],
+        "last_modified_ledger": 65801121,
+        "last_modified_time": "2026-12-03T09:55:25Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001c5a5ea0a2b1a0ed55220b2f4955d8448aecccc831eb1666efde3cf079c76e"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001c5a5ea0a2b1a0ed55220b2f4955d8448aecccc831eb1666efde3cf079c76e/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001c5a5ea0a2b1a0ed55220b2f4955d8448aecccc831eb1666efde3cf079c76e/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "001c5a5ea0a2b1a0ed55220b2f4955d8448aecccc831eb1666efde3cf079c76e",
+        "paging_token": "001c5a5ea0a2b1a0ed55220b2f4955d8448aecccc831eb1666efde3cf079c76e",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "273997.7810220",
+        "reserves": [
+          {
+            "asset": "PI:GCM2PWNR7C6M5YQOVSOQ3FT5A6XQRMX7TS3AKTIN5SLVAPVNVR2QR3PI",
+            "amount": "36.3405429"
+          },
+          {
+            "asset": "XSHIB:GCN23IFNJOXUVS6WHGTSBALWXPMH7GSP5VEXA7V4PTPBR2ZFGTAYGDOG",
+            "amount": "2846753830.9105659"
+          }
+        ],
+        "last_modified_ledger": 65857363,
+        "last_modified_time": "2026-12-06T16:02:51Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001c7400aed45def3d5cddb06d58b1696091dd3a71a4607608a7685fbf2e8c25"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001c7400aed45def3d5cddb06d58b1696091dd3a71a4607608a7685fbf2e8c25/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001c7400aed45def3d5cddb06d58b1696091dd3a71a4607608a7685fbf2e8c25/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "001c7400aed45def3d5cddb06d58b1696091dd3a71a4607608a7685fbf2e8c25",
+        "paging_token": "001c7400aed45def3d5cddb06d58b1696091dd3a71a4607608a7685fbf2e8c25",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "95.8866949",
+        "reserves": [
+          {
+            "asset": "32XLM:GBVYKIM4QGW7NK3Q5S76GWMZMLAWYB6FB43JQ4J7ZOXHAA3LEZZGYHSD",
+            "amount": "3.0987468"
+          },
+          {
+            "asset": "Shitcoinz:GBVYKIM4QGW7NK3Q5S76GWMZMLAWYB6FB43JQ4J7ZOXHAA3LEZZGYHSD",
+            "amount": "3001.1240988"
+          }
+        ],
+        "last_modified_ledger": 65858998,
+        "last_modified_time": "2026-12-06T18:24:18Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001d59cb700006d00c6cc7c0915dd9fe4b8741325c786c0de40a42899e0a750d"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001d59cb700006d00c6cc7c0915dd9fe4b8741325c786c0de40a42899e0a750d/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001d59cb700006d00c6cc7c0915dd9fe4b8741325c786c0de40a42899e0a750d/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "001d59cb700006d00c6cc7c0915dd9fe4b8741325c786c0de40a42899e0a750d",
+        "paging_token": "001d59cb700006d00c6cc7c0915dd9fe4b8741325c786c0de40a42899e0a750d",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "44274.1459544",
+        "reserves": [
+          {
+            "asset": "yXLM:GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55",
+            "amount": "0.7322124"
+          },
+          {
+            "asset": "IBUSD:GD5DQJJLANQZLNZSIMLFPUSXJSAKWYZ544BKUKVB63ZCJTZNWYCLBH3B",
+            "amount": "2704850878.1363495"
+          }
+        ],
+        "last_modified_ledger": 63229533,
+        "last_modified_time": "2026-06-28T02:12:25Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001fb95cc7fddc019c2e5e0172787dc434fcd6f356115d19a26b9b2f5ebb3bab"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001fb95cc7fddc019c2e5e0172787dc434fcd6f356115d19a26b9b2f5ebb3bab/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/001fb95cc7fddc019c2e5e0172787dc434fcd6f356115d19a26b9b2f5ebb3bab/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "001fb95cc7fddc019c2e5e0172787dc434fcd6f356115d19a26b9b2f5ebb3bab",
+        "paging_token": "001fb95cc7fddc019c2e5e0172787dc434fcd6f356115d19a26b9b2f5ebb3bab",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "1666.6666500",
+        "reserves": [
+          {
+            "asset": "IWB:GAEDNYE7JFFD4MIQWFTKEB3BFDXIFF2J53XDG5VYX4GBAVBTJ2A4ZXPT",
+            "amount": "1574.5318632"
+          },
+          {
+            "asset": "MTUM:GAEDNYE7JFFD4MIQWFTKEB3BFDXIFF2J53XDG5VYX4GBAVBTJ2A4ZXPT",
+            "amount": "1765.6833492"
+          }
+        ],
+        "last_modified_ledger": 65837883,
+        "last_modified_time": "2026-12-05T12:59:17Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0020d7b2660388b8c922078379a64e5a62c5e56866a29e5e4b42af20134203a1"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0020d7b2660388b8c922078379a64e5a62c5e56866a29e5e4b42af20134203a1/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0020d7b2660388b8c922078379a64e5a62c5e56866a29e5e4b42af20134203a1/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0020d7b2660388b8c922078379a64e5a62c5e56866a29e5e4b42af20134203a1",
+        "paging_token": "0020d7b2660388b8c922078379a64e5a62c5e56866a29e5e4b42af20134203a1",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "372545.8536786",
+        "reserves": [
+          {
+            "asset": "MADN:GBB5KSRJTGJDZ4OOHM7C6FILWEDKLGYLRULTLXOTPVM24TLNEAFZRDGI",
+            "amount": "93046149.3489176"
+          },
+          {
+            "asset": "WGUARDIAN:GBYBVWOOVC4EJVRIF4HMWG5B7POLCS7JRPY5KYR3BCLEK24IJQOGUARD",
+            "amount": "2316.9641798"
+          }
+        ],
+        "last_modified_ledger": 65818171,
+        "last_modified_time": "2026-12-04T09:36:24Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0021a49af415ae93902b8e21ea13e8b567f155cc2533556b732049c292ad32ae"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0021a49af415ae93902b8e21ea13e8b567f155cc2533556b732049c292ad32ae/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0021a49af415ae93902b8e21ea13e8b567f155cc2533556b732049c292ad32ae/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0021a49af415ae93902b8e21ea13e8b567f155cc2533556b732049c292ad32ae",
+        "paging_token": "0021a49af415ae93902b8e21ea13e8b567f155cc2533556b732049c292ad32ae",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "33222.3340542",
+        "reserves": [
+          {
+            "asset": "KXLM:GBC7MXB7VQ633E2SLAL4NYZYRKNMVL4SQ25QOYL4URCZACNOKWS446O2",
+            "amount": "944108.3237961"
+          },
+          {
+            "asset": "LibreVault:GDID3VFXZ6BZXIBVCQXUYVUEOVPZHNBQUGDNZ43GIYD2F4QM2YBO4MF5",
+            "amount": "1276.6144658"
+          }
+        ],
+        "last_modified_ledger": 65857528,
+        "last_modified_time": "2026-12-06T16:16:36Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0021a648c04dd1a1ce27d77aa229b578bd548d4fef09bc8a63b5c8360457a3ef"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0021a648c04dd1a1ce27d77aa229b578bd548d4fef09bc8a63b5c8360457a3ef/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0021a648c04dd1a1ce27d77aa229b578bd548d4fef09bc8a63b5c8360457a3ef/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0021a648c04dd1a1ce27d77aa229b578bd548d4fef09bc8a63b5c8360457a3ef",
+        "paging_token": "0021a648c04dd1a1ce27d77aa229b578bd548d4fef09bc8a63b5c8360457a3ef",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "1",
+        "total_shares": "1.5724600",
+        "reserves": [
+          {
+            "asset": "USDF:GCRT6Q44Z7N3AMRFG4THOX755LX73CRZTXYPTT5JSI7NH4SOWQ6J2RNX",
+            "amount": "0.0145480"
+          },
+          {
+            "asset": "WGUARDIAN:GBYBVWOOVC4EJVRIF4HMWG5B7POLCS7JRPY5KYR3BCLEK24IJQOGUARD",
+            "amount": "222.2972744"
+          }
+        ],
+        "last_modified_ledger": 65620616,
+        "last_modified_time": "2026-11-22T23:12:06Z"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0027db149e56e0f68faf2711cccae613c26addb799dbe25af37c5ab1aeb4fa22"
+          },
+          "transactions": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0027db149e56e0f68faf2711cccae613c26addb799dbe25af37c5ab1aeb4fa22/transactions{?cursor,limit,order}",
+            "templated": true
+          },
+          "operations": {
+            "href": "https://horizon.stellar.org/liquidity_pools/0027db149e56e0f68faf2711cccae613c26addb799dbe25af37c5ab1aeb4fa22/operations{?cursor,limit,order}",
+            "templated": true
+          }
+        },
+        "id": "0027db149e56e0f68faf2711cccae613c26addb799dbe25af37c5ab1aeb4fa22",
+        "paging_token": "0027db149e56e0f68faf2711cccae613c26addb799dbe25af37c5ab1aeb4fa22",
+        "fee_bp": 30,
+        "type": "constant_product",
+        "total_trustlines": "4",
+        "total_shares": "13215.8777518",
+        "reserves": [
+          {
+            "asset": "LDEX:GCTAWY73CNMLONWUID7TMJT55NW4MS2MHMW26O222UGG2PRFE6ZXEH7N",
+            "amount": "37436157.2689816"
+          },
+          {
+            "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "amount": "26.1346169"
+          }
+        ],
+        "last_modified_ledger": 65864572,
+        "last_modified_time": "2026-12-07T02:20:11Z"
+      }
+    ]
+  }
+}
