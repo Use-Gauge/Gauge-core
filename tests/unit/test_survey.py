@@ -93,8 +93,13 @@ def test_a_missing_record_shows_as_a_break_in_the_state_series() -> None:
         }
 
     series = [row("1-1", 10, 10), row("2-1", 15, 5), row("3-1", 22, 7)]
-    assert survey.continuity(series) == []
-    assert len(survey.continuity([series[0], series[2]])) == 1
+    assert survey.continuity(series) == 0
+    assert survey.continuity([series[0], series[2]]) == 1
+
+    # Two effects of one operation carry the state after both of them.
+    both = [row("1-1", 10, 10), row("2-1", 22, 5), row("2-2", 22, 7)]
+    assert survey.continuity(both) == 0
+    assert survey.twice(both) == 1
 
 
 def test_a_changed_archive_file_is_refused(inputs: tuple[Path, Path]) -> None:

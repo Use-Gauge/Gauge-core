@@ -20,7 +20,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import ROUND_HALF_EVEN, Decimal
-from itertools import pairwise
+from itertools import groupby, pairwise
 from pathlib import Path
 from typing import Any
 
@@ -263,7 +263,13 @@ def pools_table(archived: list[Archived]) -> str:
 
 def coverage(archived: list[Archived], window: dict[str, Any]) -> str:
     return table(
-        ("pool", "pair", "trades", "effects", "operations (sample)"),
+        (
+            "pool",
+            "pair",
+            "trades",
+            "effect records read",
+            "operations (sample)",
+        ),
         [
             (
                 short(p.pool_id),
@@ -417,21 +423,36 @@ def holders(archived: list[Archived]) -> str:
     )
 
 
-def continuity(effects: list[Row]) -> list[tuple[Row, Row]]:
-    """Consecutive effects whose states do not follow from what moved."""
-    ordered = sorted(
-        effects,
-        key=lambda r: tuple(int(x) for x in r["paging_token"].split("-")),
-    )
-    return [
-        (before, after)
-        for before, after in pairwise(ordered)
-        if (
-            after["reserve_a"] != before["reserve_a"] + after["delta_a"]
-            or after["reserve_b"] != before["reserve_b"] + after["delta_b"]
-            or after["total_shares"] != before["total_shares"] + after["shares_delta"]
+def _token(row: Row) -> tuple[int, ...]:
+    return tuple(int(x) for x in row["paging_token"].split("-"))
+
+
+def by_operation(effects: list[Row]) -> list[list[Row]]:
+    ordered = sorted(effects, key=_token)
+    return [list(group) for _, group in groupby(ordered, lambda r: _token(r)[0])]
+
+
+def continuity(effects: list[Row]) -> int:
+    """Operations whose state does not follow from the one before.
+
+    Compared per operation: every effect of one operation carries the state
+    after all of it.
+    """
+    breaks = 0
+    for before, after in pairwise(by_operation(effects)):
+        last, now = before[-1], after[-1]
+        breaks += (
+            now["reserve_a"] != last["reserve_a"] + sum(r["delta_a"] for r in after)
+            or now["reserve_b"] != last["reserve_b"] + sum(r["delta_b"] for r in after)
+            or now["total_shares"]
+            != last["total_shares"] + sum(r["shares_delta"] for r in after)
         )
-    ]
+    return breaks
+
+
+def twice(effects: list[Row]) -> int:
+    """Operations with more than one effect on the pool."""
+    return sum(1 for group in by_operation(effects) if len(group) > 1)
 
 
 def final_state(pool: Archived, last_ledger: int) -> str:
@@ -442,10 +463,7 @@ def final_state(pool: Archived, last_ledger: int) -> str:
     if not pool.tables["effects"]:
         return "no effects in window"
     state = pool.tables["pools"][0]
-    last = max(
-        pool.tables["effects"],
-        key=lambda r: tuple(int(x) for x in r["paging_token"].split("-")),
-    )
+    last = max(pool.tables["effects"], key=_token)
     if state["last_modified_ledger"] > last_ledger:
         return "changed after window"
     keys = ("reserve_a", "reserve_b", "total_shares")
@@ -492,7 +510,8 @@ def quality(archived: list[Archived], window: dict[str, Any]) -> str:
             (
                 short(p.pool_id),
                 pair(p.assets),
-                len(continuity(p.tables["effects"])) if effects_ok else "UNKNOWN",
+                continuity(p.tables["effects"]) if effects_ok else "UNKNOWN",
+                twice(p.tables["effects"]) if effects_ok else "UNKNOWN",
                 final_state(p, window["last_ledger"]),
                 matched,
                 duplicates,
@@ -504,6 +523,7 @@ def quality(archived: list[Archived], window: dict[str, Any]) -> str:
             "pool",
             "pair",
             "breaks in the state series",
+            "operations hitting it twice",
             "final state v pool record",
             "trades v trade effects",
             "duplicate records",
