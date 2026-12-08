@@ -1,4 +1,4 @@
-"""One run: a set of pools, each with its trades, pool effects and holders.
+"""One run: a set of pools, each with its trades, effects, operations and holders.
 
 A stream that fails contributes no rows and is listed under ``failures``, so a
 short table is never mistaken for a quiet pool. Running out of the request
@@ -7,7 +7,7 @@ budget aborts the whole run, which then has no manifest.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,7 +15,7 @@ from typing import Any
 
 from gauge.horizon import models
 from gauge.horizon.client import BudgetExceeded, HorizonError
-from gauge.horizon.provider import Order, PoolSource, Record
+from gauge.horizon.provider import Order, Page, PoolSource, Record
 from gauge.ingest.cursor import Walk, walk
 from gauge.store import manifest, parquet
 from gauge.store.schema import SCHEMA_VERSION, SCHEMAS
@@ -136,13 +136,44 @@ def _holder_rows(run: _Run, pool_id: str, records: list[Record]) -> list[Row]:
     ]
 
 
+def _operation_rows(run: _Run, pool_id: str, records: list[Record]) -> list[Row]:
+    return [
+        {
+            "pool_id": pool_id,
+            "paging_token": operation.paging_token,
+            "created_at": operation.created_at,
+            "type": operation.type,
+        }
+        for operation in map(models.decode_operation, records)
+    ]
+
+
+STREAMS = ("trades", "effects", "operations", "holders")
+
+
+@dataclass(frozen=True)
+class Plan:
+    """What to read for each pool.
+
+    With ``window`` (first and last ledger, inclusive) the history streams walk
+    forward through exactly those ledgers; without it they read from one end in
+    ``order``. Holders are always the current set.
+    """
+
+    order: Order = "desc"
+    window: tuple[int, int] | None = None
+    max_pages: int = 1
+    # Streams to read, each with its own page limit where max_pages is wrong.
+    streams: Mapping[str, int | None] = field(
+        default_factory=lambda: dict.fromkeys(STREAMS)
+    )
+
+
 def _token_order(row: Row) -> tuple[int, ...]:
     return tuple(int(part) for part in row["paging_token"].split("-"))
 
 
-def _pool(
-    run: _Run, source: PoolSource, pool_id: str, order: Order, max_pages: int
-) -> None:
+def _pool(run: _Run, source: PoolSource, pool_id: str, plan: Plan) -> None:
     def attempt(stream: str, work: Callable[[], None]) -> None:
         try:
             work()
@@ -161,11 +192,26 @@ def _pool(
 
     def stream(
         name: str,
-        fetch: Callable[[str | None], Any],
+        fetch: Callable[[str | None, Order], Page],
         rows: Callable[[_Run, str, list[Record]], list[Row]],
     ) -> None:
+        if name not in plan.streams:
+            return
+
         def work() -> None:
-            walked: Walk = walk(fetch, max_pages=max_pages)
+            order: Order = "asc" if name == "holders" else plan.order
+            start = through = None
+            if plan.window is not None and name != "holders":
+                order, (first, through) = "asc", plan.window
+                # Operation cursors are a bare id; the others carry an index.
+                suffix = "" if name == "operations" else "-0"
+                start = f"{first << 32}{suffix}"
+            walked: Walk = walk(
+                lambda cursor: fetch(cursor, order),
+                start=start,
+                max_pages=plan.streams[name] or plan.max_pages,
+                through_ledger=through,
+            )
             run.tables[name] += rows(run, pool_id, walked.records)
             run.streams[f"{pool_id}/{name}"] = {
                 "records": len(walked.records),
@@ -173,15 +219,16 @@ def _pool(
                 "first": walked.first,
                 "last": walked.last,
                 "complete": walked.complete,
-                "order": "asc" if name == "holders" else order,
+                "order": order,
             }
 
         attempt(name, work)
 
     attempt("pool", pool_record)
-    stream("trades", lambda c: source.trades(pool_id, c, order), _trade_rows)
-    stream("effects", lambda c: source.effects(pool_id, c, order), _effect_rows)
-    stream("holders", lambda c: source.holders(pool_id, c), _holder_rows)
+    stream("trades", lambda c, o: source.trades(pool_id, c, o), _trade_rows)
+    stream("effects", lambda c, o: source.effects(pool_id, c, o), _effect_rows)
+    stream("operations", lambda c, o: source.operations(pool_id, c, o), _operation_rows)
+    stream("holders", lambda c, o: source.holders(pool_id, c), _holder_rows)
 
 
 def _server(source: PoolSource) -> models.ServerInfo:
@@ -194,19 +241,19 @@ def snapshot(
     pool_ids: Sequence[str],
     *,
     horizon_url: str,
-    order: Order = "desc",
-    max_pages: int = 1,
+    plan: Plan | None = None,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> dict[str, Any]:
     """Write a run into ``directory``, which must not already hold one."""
     directory.mkdir(parents=True, exist_ok=True)
     if (directory / manifest.NAME).exists():
         raise FileExistsError(f"{directory} already holds a run")
+    plan = plan or Plan()
     started = now()
     before = _server(source)
     run = _Run()
     for pool_id in pool_ids:
-        _pool(run, source, pool_id, order, max_pages)
+        _pool(run, source, pool_id, plan)
     after = _server(source)
 
     files = {}
@@ -232,7 +279,10 @@ def snapshot(
             "end": after.history_latest_ledger,
         },
         "pools_requested": list(pool_ids),
-        "max_pages_per_stream": max_pages,
+        "window_ledgers": list(plan.window) if plan.window else None,
+        "max_pages_per_stream": {
+            name: limit or plan.max_pages for name, limit in plan.streams.items()
+        },
         "streams": run.streams,
         "failures": run.failures,
         "foreign_pool_effects_discarded": run.foreign_effects,

@@ -8,8 +8,8 @@ import pytest
 
 from gauge.horizon.client import BudgetExceeded, HorizonError
 from gauge.horizon.provider import Order, Page, Record
-from gauge.ingest.cursor import walk
-from gauge.ingest.snapshot import snapshot
+from gauge.ingest.cursor import ledger_of, walk
+from gauge.ingest.snapshot import Plan, snapshot
 from gauge.store import manifest, parquet
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
@@ -59,7 +59,7 @@ class FromFixtures:
     def operations(
         self, pool_id: str, cursor: str | None = None, order: Order = "asc"
     ) -> Page:
-        raise NotImplementedError
+        return page_of(records("operations_busy"), cursor, self.size)
 
     def effects(
         self, pool_id: str, cursor: str | None = None, order: Order = "asc"
@@ -72,7 +72,11 @@ class FromFixtures:
 
 def run(source: FromFixtures, out: Path, max_pages: int = 10) -> dict[str, Any]:
     return snapshot(
-        source, out, [POOL], horizon_url="recorded", order="asc", max_pages=max_pages
+        source,
+        out,
+        [POOL],
+        horizon_url="recorded",
+        plan=Plan(order="asc", max_pages=max_pages),
     )
 
 
@@ -161,3 +165,64 @@ def test_a_finished_run_is_never_overwritten(tmp_path: Path) -> None:
     run(FromFixtures(), tmp_path)
     with pytest.raises(FileExistsError):
         run(FromFixtures(), tmp_path)
+
+
+@pytest.mark.parametrize("size", [1, 3, 7, 50])
+def test_a_walk_stops_exactly_at_the_last_ledger_of_the_window(size: int) -> None:
+    source = FromFixtures(size=size)
+    everything = source.effect_records
+    through = ledger_of(everything[9]["paging_token"])
+    walked = walk(
+        lambda c: source.effects(POOL, c), max_pages=100, through_ledger=through
+    )
+    expected = [r for r in everything if ledger_of(r["paging_token"]) <= through]
+    assert walked.records == expected
+    assert walked.complete
+    assert walked.last == expected[-1]["paging_token"]
+
+
+def test_a_window_starts_at_its_first_ledger_and_reads_forward(tmp_path: Path) -> None:
+    asked: list[tuple[str, str | None, Order]] = []
+
+    class Spy(FromFixtures):
+        def effects(
+            self, pool_id: str, cursor: str | None = None, order: Order = "asc"
+        ) -> Page:
+            asked.append(("effects", cursor, order))
+            return Page([], None)
+
+        def operations(
+            self, pool_id: str, cursor: str | None = None, order: Order = "asc"
+        ) -> Page:
+            asked.append(("operations", cursor, order))
+            return Page([], None)
+
+    record = snapshot(
+        Spy(),
+        tmp_path,
+        [POOL],
+        horizon_url="recorded",
+        plan=Plan(order="desc", window=(10, 20)),
+    )
+    assert asked == [
+        ("effects", f"{10 << 32}-0", "asc"),
+        ("operations", f"{10 << 32}", "asc"),
+    ]
+    assert record["window_ledgers"] == [10, 20]
+
+
+def test_operations_are_stored_with_their_type(tmp_path: Path) -> None:
+    run(FromFixtures(), tmp_path)
+    types = {r["type"] for r in parquet.read(tmp_path, "operations")}
+    assert types == {"path_payment_strict_receive", "path_payment_strict_send"}
+
+
+def test_streams_left_out_of_the_plan_are_not_read(tmp_path: Path) -> None:
+    record = snapshot(
+        FromFixtures(),
+        tmp_path,
+        [POOL],
+        horizon_url="recorded",
+        plan=Plan(streams={"holders": 5}),
+    )
+    assert list(record["streams"]) == [f"{POOL}/holders"]

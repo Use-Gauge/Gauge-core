@@ -25,6 +25,7 @@ _ACCOUNT = re.compile(r"G[A-Z2-7]{55}")
 _ASSET = re.compile(r"native|[A-Za-z0-9]{1,12}:G[A-Z2-7]{55}")
 _UINT = re.compile(r"[1-9][0-9]{0,18}|0")
 _TOKEN = re.compile(r"[0-9]+(-[0-9]+)?")
+_OPERATION_TYPE = re.compile(r"[a-z_]{1,64}")
 
 
 class DecodeError(ValueError):
@@ -88,6 +89,13 @@ class UnrecognisedPoolEffect:
     """A liquidity_pool_* effect of a type no fixture covers. Counted, not read."""
 
     paging_token: str
+    type: str
+
+
+@dataclass(frozen=True)
+class Operation:
+    paging_token: str
+    created_at: datetime
     type: str
 
 
@@ -276,6 +284,19 @@ def decode_effect(record: Record) -> PoolEffect | UnrecognisedPoolEffect | None:
     if not str(record.get("type", "")).startswith("liquidity_pool_"):
         return None
     return _decode("effect", record, _effect)
+
+
+def decode_operation(record: Record) -> Operation:
+    def build(r: Record) -> Operation:
+        if r["transaction_successful"] is not True:
+            raise DecodeError("operation from a transaction not marked successful")
+        return Operation(
+            paging_token=_text(r["paging_token"], _TOKEN, "paging_token"),
+            created_at=_time(r["created_at"]),
+            type=_text(r["type"], _OPERATION_TYPE, "type"),
+        )
+
+    return _decode("operation", record, build)
 
 
 def decode_holder(record: Record, pool_id: str) -> Holder:

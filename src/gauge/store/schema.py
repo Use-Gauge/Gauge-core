@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pyarrow as pa
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 
 _TIME = pa.timestamp("s", tz="UTC")
 
@@ -66,6 +66,13 @@ SCHEMAS = {
         ("total_shares", pa.int64()),
         ("total_trustlines", pa.int64()),
         *_RESERVES,
+    ),
+    # Successful operations that touched the pool, for the operation-type mix.
+    "operations": _schema(
+        ("pool_id", pa.string()),
+        ("paging_token", pa.string()),
+        ("created_at", _TIME),
+        ("type", pa.string()),
     ),
     "holders": _schema(
         ("pool_id", pa.string()),
