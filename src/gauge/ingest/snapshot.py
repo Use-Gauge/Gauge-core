@@ -34,7 +34,7 @@ class _Run:
     unrecognised_effects: list[dict[str, str]] = field(default_factory=list)
 
 
-def _pool_row(pool: models.Pool) -> Row:
+def pool_row(pool: models.Pool) -> Row:
     state = pool.state
     return {
         "pool_id": state.pool_id,
@@ -188,7 +188,7 @@ def _pool(run: _Run, source: PoolSource, pool_id: str, plan: Plan) -> None:
         pool = models.decode_pool(source.pool(pool_id))
         if pool.state.pool_id != pool_id:
             raise models.DecodeError("asked for one pool and was given another")
-        run.tables["pools"].append(_pool_row(pool))
+        run.tables["pools"].append(pool_row(pool))
 
     def stream(
         name: str,
