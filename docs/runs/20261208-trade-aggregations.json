@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-08T12:41:50+00:00",
+  "requests": 126,
+  "hours": [
+    {
+      "hour": "2026-12-02T12",
+      "aggregation_trades": 830,
+      "aggregation_xlm_stroops": 1175118077151,
+      "pool_trades": 10,
+      "pool_xlm_stroops": 8070394068,
+      "orderbook_trades": 820,
+      "orderbook_xlm_stroops": 1167047683083
+    },
+    {
+      "hour": "2026-12-04T00",
+      "aggregation_trades": 2106,
+      "aggregation_xlm_stroops": 6398586348634,
+      "pool_trades": 69,
+      "pool_xlm_stroops": 357473981900,
+      "orderbook_trades": 2037,
+      "orderbook_xlm_stroops": 6041112366734
+    }
+  ]
+}
