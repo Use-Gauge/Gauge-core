@@ -389,6 +389,36 @@ def dust_by_pool(archived: list[Archived]) -> str:
     )
 
 
+# A leg of N stroops is a whole number, so the price a trade implies can be off
+# by about one part in N whatever the pool is worth.
+RESOLUTIONS = ((100, "1%"), (1_000, "0.1%"), (10_000, "0.01%"))
+
+
+def resolution(archived: list[Archived]) -> str:
+    rows = []
+    everything: list[int] = []
+
+    def cells(legs: list[int]) -> list[str]:
+        return [
+            percent(sum(1 for a in legs if a < limit), len(legs), "0.01")
+            for limit, _ in RESOLUTIONS
+        ]
+
+    for p in archived:
+        legs = [min(t["base_amount"], t["counter_amount"]) for t in p.tables["trades"]]
+        if legs:
+            everything += legs
+            rows.append(
+                (short(p.pool_id), pair(p.assets), f"{len(legs):,}", *cells(legs))
+            )
+    rows.append(("all", "", f"{len(everything):,}", *cells(everything)))
+    header = [
+        f"smaller leg under {limit:,} stroops (coarser than {name})"
+        for limit, name in RESOLUTIONS
+    ]
+    return table(("pool", "pair", "trades", *header), rows)
+
+
 def holders(archived: list[Archived]) -> str:
     rows = []
     for p in archived:
@@ -581,6 +611,7 @@ def tables(census: Path, archive: Path, window: dict[str, Any]) -> dict[str, str
         "operation_mix": operation_mix(archived),
         "decades": decades(archived),
         "dust_by_pool": dust_by_pool(archived),
+        "resolution": resolution(archived),
         "holders": holders(archived),
         "quality": quality(archived, window),
         "failures": failures(archived),
