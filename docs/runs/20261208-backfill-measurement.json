@@ -1,0 +1,606 @@
+{
+  "measured_at": "2026-12-08T09:46:59+00:00",
+  "latest_ledger": 65886319,
+  "requests": 95,
+  "retry_causes": {
+    "HTTP 503": 7
+  },
+  "results": [
+    {
+      "pool_id": "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 2081,
+      "milliseconds": 5296
+    },
+    {
+      "pool_id": "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 488,
+      "milliseconds": 1217
+    },
+    {
+      "pool_id": "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 2081,
+      "milliseconds": 487
+    },
+    {
+      "pool_id": "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 1105,
+      "milliseconds": 5804
+    },
+    {
+      "pool_id": "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 883,
+      "milliseconds": 230
+    },
+    {
+      "pool_id": "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 1105,
+      "milliseconds": 1335
+    },
+    {
+      "pool_id": "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 303401,
+      "milliseconds": 1076
+    },
+    {
+      "pool_id": "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 295709,
+      "milliseconds": 3811
+    },
+    {
+      "pool_id": "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 303401,
+      "milliseconds": 1182
+    },
+    {
+      "pool_id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 8572,
+      "milliseconds": 1752
+    },
+    {
+      "pool_id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 3870,
+      "milliseconds": 299
+    },
+    {
+      "pool_id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 7177,
+      "milliseconds": 9075
+    },
+    {
+      "pool_id": "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 1881,
+      "milliseconds": 2625
+    },
+    {
+      "pool_id": "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 188,
+      "milliseconds": 227
+    },
+    {
+      "pool_id": "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 1881,
+      "milliseconds": 3175
+    },
+    {
+      "pool_id": "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 6335,
+      "milliseconds": 11129
+    },
+    {
+      "pool_id": "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 215,
+      "milliseconds": 1741
+    },
+    {
+      "pool_id": "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 6332,
+      "milliseconds": 1340
+    },
+    {
+      "pool_id": "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 855,
+      "milliseconds": 8601
+    },
+    {
+      "pool_id": "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 694,
+      "milliseconds": 657
+    },
+    {
+      "pool_id": "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 855,
+      "milliseconds": 1015
+    },
+    {
+      "pool_id": "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 8379,
+      "milliseconds": 2484
+    },
+    {
+      "pool_id": "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 988,
+      "milliseconds": 458
+    },
+    {
+      "pool_id": "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 8379,
+      "milliseconds": 23786
+    },
+    {
+      "pool_id": "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 3608,
+      "milliseconds": 3777
+    },
+    {
+      "pool_id": "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 878,
+      "milliseconds": 252
+    },
+    {
+      "pool_id": "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 3608,
+      "milliseconds": 19312
+    },
+    {
+      "pool_id": "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 1722,
+      "milliseconds": 2030
+    },
+    {
+      "pool_id": "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 354,
+      "milliseconds": 252
+    },
+    {
+      "pool_id": "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 1722,
+      "milliseconds": 982
+    },
+    {
+      "pool_id": "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 126,
+      "milliseconds": 4212
+    },
+    {
+      "pool_id": "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 10,
+      "milliseconds": 282
+    },
+    {
+      "pool_id": "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 126,
+      "milliseconds": 365
+    },
+    {
+      "pool_id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 844,
+      "milliseconds": 4867
+    },
+    {
+      "pool_id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 309,
+      "milliseconds": 518
+    },
+    {
+      "pool_id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 844,
+      "milliseconds": 679
+    },
+    {
+      "pool_id": "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 38332,
+      "milliseconds": 1460
+    },
+    {
+      "pool_id": "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 7082,
+      "milliseconds": 847
+    },
+    {
+      "pool_id": "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 38332,
+      "milliseconds": 3059
+    },
+    {
+      "pool_id": "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 7235,
+      "milliseconds": 1782
+    },
+    {
+      "pool_id": "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 2132,
+      "milliseconds": 355
+    },
+    {
+      "pool_id": "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 7235,
+      "milliseconds": 8089
+    },
+    {
+      "pool_id": "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 12041,
+      "milliseconds": 2757
+    },
+    {
+      "pool_id": "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 2854,
+      "milliseconds": 272
+    },
+    {
+      "pool_id": "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 12041,
+      "milliseconds": 7456
+    },
+    {
+      "pool_id": "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 11350,
+      "milliseconds": 1234
+    },
+    {
+      "pool_id": "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 2132,
+      "milliseconds": 2235
+    },
+    {
+      "pool_id": "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 11350,
+      "milliseconds": 2572
+    },
+    {
+      "pool_id": "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed",
+      "stream": "trades",
+      "records": 17,
+      "ledgers_back": 6144484,
+      "milliseconds": 292
+    },
+    {
+      "pool_id": "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed",
+      "stream": "effects",
+      "error": "gave up on /liquidity_pools/02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed/effects after 6 attempts: HTTP 503",
+      "milliseconds": 141051
+    },
+    {
+      "pool_id": "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed",
+      "stream": "operations",
+      "records": 22,
+      "ledgers_back": 6144484,
+      "milliseconds": 1726
+    },
+    {
+      "pool_id": "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 15490,
+      "milliseconds": 823
+    },
+    {
+      "pool_id": "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 12047,
+      "milliseconds": 325
+    },
+    {
+      "pool_id": "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 15490,
+      "milliseconds": 1206
+    },
+    {
+      "pool_id": "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 47041,
+      "milliseconds": 814
+    },
+    {
+      "pool_id": "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 10443,
+      "milliseconds": 470
+    },
+    {
+      "pool_id": "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 47041,
+      "milliseconds": 1299
+    },
+    {
+      "pool_id": "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 206243,
+      "milliseconds": 436
+    },
+    {
+      "pool_id": "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 33136,
+      "milliseconds": 1022
+    },
+    {
+      "pool_id": "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 206243,
+      "milliseconds": 1336
+    },
+    {
+      "pool_id": "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 41409,
+      "milliseconds": 755
+    },
+    {
+      "pool_id": "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 8425,
+      "milliseconds": 372
+    },
+    {
+      "pool_id": "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 41409,
+      "milliseconds": 1617
+    },
+    {
+      "pool_id": "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 464794,
+      "milliseconds": 330
+    },
+    {
+      "pool_id": "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 39290,
+      "milliseconds": 1661
+    },
+    {
+      "pool_id": "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 464794,
+      "milliseconds": 994
+    },
+    {
+      "pool_id": "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 23715,
+      "milliseconds": 627
+    },
+    {
+      "pool_id": "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 6356,
+      "milliseconds": 386
+    },
+    {
+      "pool_id": "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 23715,
+      "milliseconds": 1628
+    },
+    {
+      "pool_id": "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 10154,
+      "milliseconds": 1340
+    },
+    {
+      "pool_id": "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 2280,
+      "milliseconds": 554
+    },
+    {
+      "pool_id": "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 10154,
+      "milliseconds": 6048
+    },
+    {
+      "pool_id": "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949",
+      "stream": "trades",
+      "records": 200,
+      "ledgers_back": 9866,
+      "milliseconds": 4041
+    },
+    {
+      "pool_id": "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949",
+      "stream": "effects",
+      "records": 200,
+      "ledgers_back": 5466,
+      "milliseconds": 2661
+    },
+    {
+      "pool_id": "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949",
+      "stream": "operations",
+      "records": 200,
+      "ledgers_back": 9866,
+      "milliseconds": 10900
+    },
+    {
+      "pool_id": "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+      "stream": "trades",
+      "error": "HTTP 404 from /liquidity_pools/507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306/trades",
+      "milliseconds": 519
+    },
+    {
+      "pool_id": "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+      "stream": "effects",
+      "records": 0,
+      "milliseconds": 2977
+    },
+    {
+      "pool_id": "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+      "stream": "operations",
+      "error": "HTTP 404 from /liquidity_pools/507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306/operations",
+      "milliseconds": 289
+    },
+    {
+      "pool_id": "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79",
+      "stream": "trades",
+      "error": "HTTP 404 from /liquidity_pools/e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79/trades",
+      "milliseconds": 1901
+    },
+    {
+      "pool_id": "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79",
+      "stream": "effects",
+      "records": 0,
+      "milliseconds": 2251
+    },
+    {
+      "pool_id": "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79",
+      "stream": "operations",
+      "error": "HTTP 404 from /liquidity_pools/e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79/operations",
+      "milliseconds": 806
+    },
+    {
+      "pool_id": "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8",
+      "stream": "trades",
+      "error": "HTTP 404 from /liquidity_pools/912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8/trades",
+      "milliseconds": 3552
+    },
+    {
+      "pool_id": "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8",
+      "stream": "effects",
+      "records": 0,
+      "milliseconds": 5055
+    },
+    {
+      "pool_id": "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8",
+      "stream": "operations",
+      "error": "HTTP 404 from /liquidity_pools/912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8/operations",
+      "milliseconds": 401
+    },
+    {
+      "pool_id": "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a",
+      "stream": "trades",
+      "error": "HTTP 404 from /liquidity_pools/9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a/trades",
+      "milliseconds": 3488
+    },
+    {
+      "pool_id": "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a",
+      "stream": "effects",
+      "records": 0,
+      "milliseconds": 3890
+    },
+    {
+      "pool_id": "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a",
+      "stream": "operations",
+      "error": "HTTP 404 from /liquidity_pools/9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a/operations",
+      "milliseconds": 787
+    }
+  ]
+}
