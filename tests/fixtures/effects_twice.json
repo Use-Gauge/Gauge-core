@@ -1,0 +1,669 @@
+{
+  "_links": {
+    "self": {
+      "href": "https://horizon.stellar.org/liquidity_pools/4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/effects?cursor=282631190498164737-0\u0026limit=20\u0026order=asc"
+    },
+    "next": {
+      "href": "https://horizon.stellar.org/liquidity_pools/4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/effects?cursor=282631190498942977-3\u0026limit=20\u0026order=asc"
+    },
+    "prev": {
+      "href": "https://horizon.stellar.org/liquidity_pools/4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/effects?cursor=282631190498164737-1\u0026limit=20\u0026order=desc"
+    }
+  },
+  "_embedded": {
+    "records": [
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-1"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-1"
+          }
+        },
+        "id": "0282631190498164737-0000000001",
+        "paging_token": "282631190498164737-1",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "account_credited",
+        "type_i": 2,
+        "created_at": "2026-12-03T15:35:33Z",
+        "asset_type": "native",
+        "amount": "911.9498851"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-2"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-2"
+          }
+        },
+        "id": "0282631190498164737-0000000002",
+        "paging_token": "282631190498164737-2",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "account_debited",
+        "type_i": 3,
+        "created_at": "2026-12-03T15:35:33Z",
+        "asset_type": "native",
+        "amount": "908.0954793"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-3"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-3"
+          }
+        },
+        "id": "0282631190498164737-0000000003",
+        "paging_token": "282631190498164737-3",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "5",
+          "total_shares": "48018.2384190",
+          "reserves": [
+            {
+              "asset": "native",
+              "amount": "183354.3168899"
+            },
+            {
+              "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+              "amount": "19871.4497812"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+          "amount": "97.6325857"
+        },
+        "bought": {
+          "asset": "native",
+          "amount": "908.0954793"
+        }
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-4"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-4"
+          }
+        },
+        "id": "0282631190498164737-0000000004",
+        "paging_token": "282631190498164737-4",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "3f82380ac929dfb12081d0e04ec099823e296d83c34e473fd2f7aa59111e8728",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "3",
+          "total_shares": "35176.3138341",
+          "reserves": [
+            {
+              "asset": "USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+              "amount": "39112.7985354"
+            },
+            {
+              "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+              "amount": "32534.8377438"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+          "amount": "117.3722454"
+        },
+        "bought": {
+          "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+          "amount": "97.6325857"
+        }
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-5"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-5"
+          }
+        },
+        "id": "0282631190498164737-0000000005",
+        "paging_token": "282631190498164737-5",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "a9a81f0eea80cfd8e5026e2c777f7a851822750aa544ae2ae7145d1cbfd08f0e",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "3",
+          "total_shares": "1005296.5601279",
+          "reserves": [
+            {
+              "asset": "USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+              "amount": "25194.2620427"
+            },
+            {
+              "asset": "SATSMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+              "amount": "42278363.6872484"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "SATSMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+          "amount": "197289.9988143"
+        },
+        "bought": {
+          "asset": "USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+          "amount": "117.3722454"
+        }
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-6"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-6"
+          }
+        },
+        "id": "0282631190498164737-0000000006",
+        "paging_token": "282631190498164737-6",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "trade",
+        "type_i": 33,
+        "created_at": "2026-12-03T15:35:33Z",
+        "seller": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "offer_id": "1257625681",
+        "sold_amount": "197289.9988143",
+        "sold_asset_type": "credit_alphanum12",
+        "sold_asset_code": "SATSMTL",
+        "sold_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "bought_amount": "0.0019728",
+        "bought_asset_type": "credit_alphanum12",
+        "bought_asset_code": "BTCMTL",
+        "bought_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-7"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-7"
+          }
+        },
+        "id": "0282631190498164737-0000000007",
+        "paging_token": "282631190498164737-7",
+        "account": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "type": "trade",
+        "type_i": 33,
+        "created_at": "2026-12-03T15:35:33Z",
+        "seller": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "offer_id": "1257625681",
+        "sold_amount": "0.0019728",
+        "sold_asset_type": "credit_alphanum12",
+        "sold_asset_code": "BTCMTL",
+        "sold_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "bought_amount": "197289.9988143",
+        "bought_asset_type": "credit_alphanum12",
+        "bought_asset_code": "SATSMTL",
+        "bought_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-8"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-8"
+          }
+        },
+        "id": "0282631190498164737-0000000008",
+        "paging_token": "282631190498164737-8",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "trade",
+        "type_i": 33,
+        "created_at": "2026-12-03T15:35:33Z",
+        "seller": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+        "offer_id": "1868564400",
+        "sold_amount": "0.0019728",
+        "sold_asset_type": "credit_alphanum12",
+        "sold_asset_code": "BTCMTL",
+        "sold_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "bought_amount": "98.6400000",
+        "bought_asset_type": "credit_alphanum12",
+        "bought_asset_code": "EURMTL",
+        "bought_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-9"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-9"
+          }
+        },
+        "id": "0282631190498164737-0000000009",
+        "paging_token": "282631190498164737-9",
+        "account": "GDSQXAXL73522TU4AUQJ2JLW4BJKLAKLPTIKXWSSFDGTHUK5Y5WCMIDV",
+        "type": "trade",
+        "type_i": 33,
+        "created_at": "2026-12-03T15:35:33Z",
+        "seller": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "offer_id": "1868564400",
+        "sold_amount": "98.6400000",
+        "sold_asset_type": "credit_alphanum12",
+        "sold_asset_code": "EURMTL",
+        "sold_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+        "bought_amount": "0.0019728",
+        "bought_asset_type": "credit_alphanum12",
+        "bought_asset_code": "BTCMTL",
+        "bought_asset_issuer": "GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498164737"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498164737-10"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498164737-10"
+          }
+        },
+        "id": "0282631190498164737-0000000010",
+        "paging_token": "282631190498164737-10",
+        "account": "GC2IXXCFV5LN7YF732GZ353J22F3G2BZWUM4U4BCSF2WYGTW4QIX2X7M",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "5",
+          "total_shares": "48018.2384190",
+          "reserves": [
+            {
+              "asset": "native",
+              "amount": "183354.3168899"
+            },
+            {
+              "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+              "amount": "19871.4497812"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "native",
+          "amount": "911.9498851"
+        },
+        "bought": {
+          "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+          "amount": "98.6400000"
+        }
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498267137"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498267137-1"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498267137-1"
+          }
+        },
+        "id": "0282631190498267137-0000000001",
+        "paging_token": "282631190498267137-1",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "account_credited",
+        "type_i": 2,
+        "created_at": "2026-12-03T15:35:33Z",
+        "asset_type": "native",
+        "amount": "57.1449064"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498267137"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498267137-2"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498267137-2"
+          }
+        },
+        "id": "0282631190498267137-0000000002",
+        "paging_token": "282631190498267137-2",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "account_debited",
+        "type_i": 3,
+        "created_at": "2026-12-03T15:35:33Z",
+        "asset_type": "native",
+        "amount": "57.0812493"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498267137"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498267137-3"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498267137-3"
+          }
+        },
+        "id": "0282631190498267137-0000000003",
+        "paging_token": "282631190498267137-3",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "5",
+          "total_shares": "48018.2384190",
+          "reserves": [
+            {
+              "asset": "native",
+              "amount": "183411.3981392"
+            },
+            {
+              "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+              "amount": "19865.2839410"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+          "amount": "6.1658402"
+        },
+        "bought": {
+          "asset": "native",
+          "amount": "57.0812493"
+        }
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498267137"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498267137-4"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498267137-4"
+          }
+        },
+        "id": "0282631190498267137-0000000004",
+        "paging_token": "282631190498267137-4",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "c14d23dd8d5780ab2b624799eb7c2ecbff9e802e335791cd4cad62c5e72f28df",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "1",
+          "total_shares": "955250.8947455",
+          "reserves": [
+            {
+              "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+              "amount": "867747.7982813"
+            },
+            {
+              "asset": "USDMPOOL:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+              "amount": "1054164.3515403"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "USDMPOOL:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+          "amount": "7.4680172"
+        },
+        "bought": {
+          "asset": "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+          "amount": "6.1658402"
+        }
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498267137"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498267137-5"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498267137-5"
+          }
+        },
+        "id": "0282631190498267137-0000000005",
+        "paging_token": "282631190498267137-5",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "trade",
+        "type_i": 33,
+        "created_at": "2026-12-03T15:35:33Z",
+        "seller": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+        "offer_id": "1709991932",
+        "sold_amount": "7.4680172",
+        "sold_asset_type": "credit_alphanum12",
+        "sold_asset_code": "USDMPOOL",
+        "sold_asset_issuer": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+        "bought_amount": "7.4680172",
+        "bought_asset_type": "credit_alphanum4",
+        "bought_asset_code": "USDM",
+        "bought_asset_issuer": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498267137"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498267137-6"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498267137-6"
+          }
+        },
+        "id": "0282631190498267137-0000000006",
+        "paging_token": "282631190498267137-6",
+        "account": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+        "type": "trade",
+        "type_i": 33,
+        "created_at": "2026-12-03T15:35:33Z",
+        "seller": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "offer_id": "1709991932",
+        "sold_amount": "7.4680172",
+        "sold_asset_type": "credit_alphanum4",
+        "sold_asset_code": "USDM",
+        "sold_asset_issuer": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+        "bought_amount": "7.4680172",
+        "bought_asset_type": "credit_alphanum12",
+        "bought_asset_code": "USDMPOOL",
+        "bought_asset_issuer": "GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498267137"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498267137-7"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498267137-7"
+          }
+        },
+        "id": "0282631190498267137-0000000007",
+        "paging_token": "282631190498267137-7",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "49a48dd6aa8b247a553a07acd2957efa85fc0233a40af5bb75cf5d27624d42d9",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "4",
+          "total_shares": "62338.0063384",
+          "reserves": [
+            {
+              "asset": "native",
+              "amount": "194958.6968013"
+            },
+            {
+              "asset": "USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+              "amount": "25409.3301270"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "native",
+          "amount": "57.1449064"
+        },
+        "bought": {
+          "asset": "USDM:GDHDC4GBNPMENZAOBB4NCQ25TGZPDRK6ZGWUGSI22TVFATOLRPSUUSDM",
+          "amount": "7.4680172"
+        }
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498942977"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498942977-1"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498942977-1"
+          }
+        },
+        "id": "0282631190498942977-0000000001",
+        "paging_token": "282631190498942977-1",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "account_credited",
+        "type_i": 2,
+        "created_at": "2026-12-03T15:35:33Z",
+        "asset_type": "native",
+        "amount": "15.1998816"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498942977"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498942977-2"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498942977-2"
+          }
+        },
+        "id": "0282631190498942977-0000000002",
+        "paging_token": "282631190498942977-2",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "account_debited",
+        "type_i": 3,
+        "created_at": "2026-12-03T15:35:33Z",
+        "asset_type": "native",
+        "amount": "15.1813894"
+      },
+      {
+        "_links": {
+          "operation": {
+            "href": "https://horizon.stellar.org/operations/282631190498942977"
+          },
+          "succeeds": {
+            "href": "https://horizon.stellar.org/effects?order=desc\u0026cursor=282631190498942977-3"
+          },
+          "precedes": {
+            "href": "https://horizon.stellar.org/effects?order=asc\u0026cursor=282631190498942977-3"
+          }
+        },
+        "id": "0282631190498942977-0000000003",
+        "paging_token": "282631190498942977-3",
+        "account": "GCZDKVXXY5J4PG4VE2QNQWAZT5K2ZQ4B7AU3LITAAZXM4AIX4URAX2YA",
+        "type": "liquidity_pool_trade",
+        "type_i": 92,
+        "created_at": "2026-12-03T15:35:33Z",
+        "liquidity_pool": {
+          "id": "59b55402677971a6d473cea16d18d5b7f8b61150a9ceee6294b930f525dd1ac6",
+          "fee_bp": 30,
+          "type": "constant_product",
+          "total_trustlines": "2",
+          "total_shares": "49082.2674863",
+          "reserves": [
+            {
+              "asset": "native",
+              "amount": "3513.5843418"
+            },
+            {
+              "asset": "SATSMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+              "amount": "765052.3422828"
+            }
+          ]
+        },
+        "sold": {
+          "asset": "SATSMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V",
+          "amount": "3310.0000000"
+        },
+        "bought": {
+          "asset": "native",
+          "amount": "15.1813894"
+        }
+      }
+    ]
+  }
+}

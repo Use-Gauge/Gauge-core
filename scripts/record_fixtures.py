@@ -1,6 +1,7 @@
 """Record the Horizon responses the offline tests run on.
 
-    uv run python scripts/record_fixtures.py
+    uv run python scripts/record_fixtures.py            # everything
+    uv run python scripts/record_fixtures.py NAME ...   # only these files
 
 Saves the exact response bytes under tests/fixtures/ and writes MANIFEST.json
 with the URL, capture time, status and sha256 of each. The set is small and
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -29,6 +31,10 @@ DEPOSIT_CURSOR = "282869612721782785-0"
 # A pool and a cursor just before a known withdrawal (2026-12-06T18:21:28Z).
 WITHDRAW_POOL = "665b70e69a43cc8cbcef49888a8eab8455f5ab8995e8800a55418f1a2340b8af"
 WITHDRAW_CURSOR = "282862096528494593-0"
+
+# A pool and a cursor just before an operation that traded against it twice.
+TWICE_POOL = "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059"
+TWICE_CURSOR = "282631190498164737-0"
 
 USDC_ISSUER = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
 
@@ -66,6 +72,7 @@ def main() -> None:
         "effects_busy.json": lambda: client.effects(BUSY, order="desc"),
         "effects_deposit.json": lambda: client.effects(DEPOSIT_POOL, DEPOSIT_CURSOR),
         "effects_withdraw.json": lambda: client.effects(WITHDRAW_POOL, WITHDRAW_CURSOR),
+        "effects_twice.json": lambda: client.effects(TWICE_POOL, TWICE_CURSOR),
         "holders_page.json": lambda: few.holders(DEPOSIT_POOL),
         "trade_aggregations.json": lambda: client.get_object(
             "/trade_aggregations",
@@ -81,9 +88,13 @@ def main() -> None:
         ),
     }
     FIXTURES.mkdir(parents=True, exist_ok=True)
+    wanted = sys.argv[1:] or list(captures)
+    # Recording a few files leaves the others and their manifest entries alone.
     files = {}
-    for name, capture in captures.items():
-        capture()
+    if sys.argv[1:]:
+        files = json.loads((FIXTURES / "MANIFEST.json").read_text())["files"]
+    for name in wanted:
+        captures[name]()
         assert recorder.last is not None
         url, body = recorder.last
         (FIXTURES / name).write_bytes(body)

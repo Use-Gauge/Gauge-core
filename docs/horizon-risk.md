@@ -20,7 +20,7 @@ been re-checked against current Stellar RPC documentation.
 
 ## Checked behaviour
 
-Observed on `horizon.stellar.org`, version 30.0.1, on 2026-12-06 and 2026-12-07.
+Observed on `horizon.stellar.org`, version 30.0.1, from 2026-12-06 to 2026-12-08.
 These describe what was seen, not a documented contract. "Test" names a test
 that runs offline over recorded responses (`tests/fixtures/`).
 
@@ -28,11 +28,12 @@ that runs offline over recorded responses (`tests/fixtures/`).
 |---|---|---|
 | Which side of a trade the pool is on (G4) | Either: of 2,400 recent trades from the 12 busiest pools, 1,294 had `base_liquidity_pool_id` and 1,106 `counter_liquidity_pool_id` | `test_the_pool_can_be_on_either_side_of_a_trade`; the 2,400 figure is from a one-off probe that was not kept |
 | Deposit and withdrawal records (G9) | Effects carry `reserves_deposited` and `shares_received`, or `reserves_received` and `shares_redeemed` | `test_a_recorded_deposit_and_withdrawal_decode` |
-| Reserve series from effects (G10) | The embedded pool state is the state after the effect; consecutive states differ by exactly what the effect moved | `test_reserves_follow_from_the_effects`; also 136 of 136 consecutive pairs in a live run on 2026-12-07 |
+| Reserve series from effects (G10) | The embedded pool state is the state after the whole **operation**. An operation that trades against a pool twice gives both effects the same state, so reserves reconcile per operation, not per effect | `test_an_operation_that_trades_twice_embeds_one_state_for_both`, `test_reserves_follow_from_the_effects`; no break across 259,763 operations in [the 2026-12-08 archive](data-survey.md) |
 | A pool's effect feed | Includes other pools' effects: 1,422 discarded against 880 kept in [a two-pool run](runs/20261207T220528Z-python-manifest.json) | `test_other_pools_effects_are_not_stored` |
 | `last_modified_time` | `null` on a pool last modified before the retained history | `test_a_pool_untouched_since_before_retention_has_no_modified_time` |
 | Holder pages | 200 accounts of native/USDC exceeded 10 MB, because each carries every balance; the client asks for fewer | `test_an_oversized_holder_page_is_asked_for_again_in_smaller_pieces` |
 | Rate limit (G15) | No `X-Ratelimit-*` or `Retry-After` header seen. About 1,550 sequential requests in 1,675 s drew no observed limiting ([manifest](runs/20261206T205128Z-manifest.json)). **The limit itself is unknown** and was not probed by bursting | none |
+| History of a quiet pool | A pool with nothing in retained history answers `404` for trades and operations, and an empty page for effects | [the backfill measurement](runs/20261208-backfill-measurement.json) |
 | Errors under load | Intermittent HTTP 503, mostly on pool-scoped history | the run manifest's `retry_causes` |
 
 ## Not yet checked
@@ -42,5 +43,6 @@ that runs offline over recorded responses (`tests/fixtures/`).
   their content is not read. A reserve series over a window containing one is
   not known to be complete.
 - Whether the effects feed is complete: the reconciliation above would show a
-  missed change inside a page, not records missing from either end.
+  missed change between two records, not records missing from either end of a
+  window.
 - `trade_aggregations` is recorded but nothing decodes it yet.

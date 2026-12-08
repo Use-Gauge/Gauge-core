@@ -59,6 +59,12 @@
       "captured_at": "2026-12-07T02:31:41Z",
       "status": 200,
       "sha256": "d99977cc59dfb39553dec538c0196a1caf9aa6ce936471ea277e1022877e67c9"
+    },
+    "effects_twice.json": {
+      "url": "https://horizon.stellar.org/liquidity_pools/4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/effects?order=asc&limit=20&cursor=282631190498164737-0",
+      "captured_at": "2026-12-08T12:38:23Z",
+      "status": 200,
+      "sha256": "e6abace9d7a84d13f3ebe9476df5e78d4c9e9fdfa3add312f060b9c0975ee739"
     }
   }
 }

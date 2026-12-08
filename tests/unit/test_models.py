@@ -15,6 +15,7 @@ FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
 BUSY = "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088"
 DEPOSIT = "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2"
 WITHDRAW = "665b70e69a43cc8cbcef49888a8eab8455f5ab8995e8800a55418f1a2340b8af"
+TWICE = "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059"
 
 
 def load(name: str) -> Any:
@@ -79,8 +80,8 @@ def test_a_pools_effect_feed_contains_other_pools() -> None:
 def test_reserves_follow_from_the_effects(name: str, pool_id: str) -> None:
     """Each embedded state is the previous one plus what the effect moved.
 
-    This is what lets a reserve series be rebuilt from effects: the state is the
-    one after the effect, and nothing else changed it in between.
+    This is what lets a reserve series be rebuilt from effects. It holds here
+    because no operation in these pages touched the pool twice.
     """
     series = effects(name, pool_id)
     assert len(series) > 1
@@ -94,6 +95,24 @@ def test_reserves_follow_from_the_effects(name: str, pool_id: str) -> None:
         assert after.pool.total_shares == (
             before.pool.total_shares + after.shares_delta
         )
+
+
+def test_an_operation_that_trades_twice_embeds_one_state_for_both() -> None:
+    """So reserves reconcile per operation, not per effect."""
+    series = effects("effects_twice", TWICE)
+    operation = series[0].paging_token.split("-")[0]
+    first, second = (e for e in series if e.paging_token.startswith(operation))
+    assert first.pool == second.pool
+
+    after_operation = next(
+        e for e in series if not e.paging_token.startswith(operation)
+    )
+    expected = {a.asset: a.stroops for a in second.pool.reserves}
+    for moved in after_operation.into_pool:
+        expected[moved.asset] += moved.stroops
+    for moved in after_operation.out_of_pool:
+        expected[moved.asset] -= moved.stroops
+    assert {a.asset: a.stroops for a in after_operation.pool.reserves} == expected
 
 
 def test_holders_and_server_info_decode() -> None:

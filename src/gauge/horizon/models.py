@@ -78,7 +78,9 @@ class PoolEffect:
     created_at: datetime
     kind: EffectKind
     account: str
-    pool: PoolState  # the state after this effect
+    # The state after the whole operation, not after this effect: an operation
+    # that trades against a pool twice gives both effects the same state.
+    pool: PoolState
     into_pool: tuple[AssetAmount, ...]
     out_of_pool: tuple[AssetAmount, ...]
     shares_delta: int  # positive when shares were issued
