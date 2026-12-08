@@ -20,10 +20,6 @@ from .run import Run, load
 from .series import max_drawdown, realised_volatility
 from .unknown import Unknown
 
-# Horizon's retention boundary on horizon.stellar.org, observed 2026-09-06.
-# A position that last changed before this has no recoverable entry basis.
-HISTORY_ELDER_LEDGER = 57993841
-
 # In-scope threshold from docs/data-survey.md: enough value that the answer
 # means something. A judgement, not a finding, and stated as one.
 MIN_XLM = Decimal("1000")
@@ -107,11 +103,20 @@ def main(argv: list[str] | None = None) -> int:
             "figures carry\n          that skew. Re-run ingest to get "
             "contemporaneous state."
         )
-    print(
-        f"note:     entry basis is unrecoverable for positions last changed "
-        f"before\n          ledger {HISTORY_ELDER_LEDGER:,}; those show '-' for "
-        "IL, fee yield and P&L."
-    )
+    # Horizon's retention boundary moves, so it comes from the run itself. A
+    # run that did not record it gets no classification rather than a stale one.
+    elder = run.manifest.get("history_elder_ledger")
+    if elder:
+        print(
+            f"note:     entry basis is unrecoverable for positions last changed "
+            f"before\n          ledger {elder:,}, the oldest this run's Horizon held."
+        )
+    else:
+        print(
+            "note:     this run did not record Horizon's retention boundary, so "
+            "which\n          positions could still have an entry basis is unknown."
+        )
+    print("          IL, fee yield and P&L show '-': no entry basis is ingested yet.")
     tstats = run.manifest.get("trades")
     if tstats:
         print(
@@ -181,11 +186,11 @@ def main(argv: list[str] | None = None) -> int:
             # inside Horizon's retention window. Even then the establishing
             # deposit may predate it, so this is an upper bound and the effects
             # walk in Phase 2's next step is what confirms it.
-            recoverable = pos.last_modified_ledger >= HISTORY_ELDER_LEDGER
-            if recoverable:
-                stats["with_entry"] += 1
-            else:
-                stats["no_entry"] += 1
+            if elder:
+                if pos.last_modified_ledger >= elder:
+                    stats["with_entry"] += 1
+                else:
+                    stats["no_entry"] += 1
 
             result = net_pnl(
                 shares=pos.shares,

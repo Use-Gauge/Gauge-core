@@ -7,24 +7,17 @@ wanted and, more unusually, what contributions are not.
 
 ## Getting set up
 
-You need Go 1.22 or newer for ingestion, and Python 3.11 or newer for the
-metrics layer.
+Python 3.13 and [uv](https://docs.astral.sh/uv/); Go 1.22 or newer while the
+port is under way ([ADR 0004](docs/adr/0004-python-first.md)).
 
 ```sh
-make build     # binaries into bin/
-make test      # the Go suite
-make race      # the Go suite under the race detector, as CI runs it
-make vet       # go vet
-make fmt       # gofmt
-make py-test   # the metrics layer suite
-make py-lint   # ruff check and format check
-make all       # everything CI runs
+make setup   # locked toolchain
+make ci      # everything CI runs except the audit and the no-network sandbox
+make help    # all targets
 ```
 
-The metrics layer has **no third-party runtime dependencies**. Polars, NumPy,
-SciPy and statsmodels were all considered and none is used — see the comment in
-[`pkg/metrics/pyproject.toml`](pkg/metrics/pyproject.toml) for why. Adding one
-means making that case.
+New code goes in `src/gauge/`. The Go packages take fixes only. A third-party
+dependency is added in the commit that first imports it, with the reason.
 
 ## What is maintainer-owned
 
@@ -71,21 +64,15 @@ issue, and only the maintainer edits statuses.
 
 **Exact arithmetic in the accounting path.** Every monetary value, reserve,
 share balance and position figure is `decimal.Decimal` (Go: `shopspring/decimal`;
-Python: the stdlib `decimal`) from the first line of ingestion. This is not a
+Python: integer stroops or the stdlib `decimal`) from the first line of ingestion. This is not a
 stylistic preference: the census of 2026-09-06 measured that **4,610 of 119,499
 monetary values (3.86%) do not survive a `float64` round trip**.
 
-The rule has exactly one exemption, and it is named rather than described:
-[`pkg/metrics/gauge_metrics/series.py`](pkg/metrics/gauge_metrics/series.py),
-the statistical layer, where a logarithm has no exact decimal form and the input
-is already a sample. Everything else is exact, including drawdown — it is a
-ratio of two observed values and needs no transcendental function, so it does
-not get a float.
-
-Two CI jobs enforce this: a grep over Go's `pkg/` and `cmd/`, and a grep over the
-Python package that treats `series.py` as the sole exception. `exact.dec()`
-raises `TypeError` on a float rather than accepting a value whose precision is
-already gone.
+The exemptions are named, not described: today
+[`pkg/metrics/gauge_metrics/series.py`](pkg/metrics/gauge_metrics/series.py), and
+after the port `src/gauge/metrics/volatility.py`, where a logarithm has no exact
+decimal form. CI greps the Go and metrics code, and
+`tests/unit/test_no_floats.py` parses everything in `src/gauge/`.
 
 The rule has no other exemptions, and the reason is on the record. When the
 no-floats job first fired it caught the maintainer's own display-percentage
@@ -102,15 +89,9 @@ recorded real responses, not hand-written ones.
 
 ## Dependencies
 
-Each third-party dependency must be justified — in the commit message that adds
-it, or in a document — with a reason a reader can disagree with. "It is popular"
-is not a reason. At the time of writing the entire dependency set is
-`github.com/shopspring/decimal`, because the float ban makes an exact decimal
-type non-optional and this is the one proven elsewhere in this portfolio.
-
-Horizon is JSON over HTTP; `net/http` and `encoding/json` cover it. The Stellar
-Go SDK was considered and declined: it is a large dependency tree for two
-endpoints.
+Each third-party dependency must be justified, in the commit that adds it, with
+a reason a reader can disagree with. Versions are locked in `uv.lock` with
+hashes and audited in CI.
 
 ## Commit messages
 

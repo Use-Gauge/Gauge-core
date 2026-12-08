@@ -1,0 +1,55 @@
+{
+  "tool": "cmd/ingest",
+  "horizon_url": "https://horizon.stellar.org",
+  "started_at": "2026-12-06T20:51:28.765376373Z",
+  "finished_at": "2026-12-06T21:19:24.684392519Z",
+  "duration_seconds": 1675,
+  "pools": 39651,
+  "pages": 199,
+  "requests": 200,
+  "max_pages": 0,
+  "ledger_high": 65860712,
+  "ledger_low": 38115941,
+  "holders": {
+    "gate": "total_trustlines \u003e 1 AND a native leg holding at least 1000 XLM",
+    "pools_eligible": 210,
+    "pools_attributed": 210,
+    "pools_skipped": 39441,
+    "pools_failed": [],
+    "positions": 43629,
+    "accounts": 10414,
+    "requests": 735,
+    "pools_reread": 210
+  },
+  "trades": {
+    "max_pages_per_pool": 3,
+    "pools": 207,
+    "trades": 115281,
+    "requests": 617,
+    "pools_failed": [
+      "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+      "52d16f5b19fdb20244baeb338521e6574596caf0fd0c5fcee675122865598726",
+      "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79"
+    ],
+    "earliest_close_time": "2025-10-26T04:34:24Z",
+    "latest_close_time": "2026-12-06T21:19:02Z"
+  },
+  "files": {
+    "pools.jsonl": {
+      "sha256": "a7892c0d2b1de6697b747bc583210541fc86fbd3406da034b251caa2d2cff996",
+      "rows": 39651
+    },
+    "pools_at_attribution.jsonl": {
+      "sha256": "02be847222c8d310856a102c595572026ae371b427085a60bfc87ad5b67b7886",
+      "rows": 210
+    },
+    "positions.jsonl": {
+      "sha256": "4acd94e8ab8427a184f2bb1315c1f477da89a2cb6ae2f40083c6e3015086b260",
+      "rows": 43629
+    },
+    "trades.jsonl": {
+      "sha256": "543fd9492df7e3e104fe8e517fefcb673ba5cd607fbab2326dc5626d21df1a67",
+      "rows": 115281
+    }
+  }
+}

@@ -10,15 +10,22 @@ survey's filter.
 import json
 from decimal import Decimal as D
 
-from gauge_metrics.cli import HISTORY_ELDER_LEDGER, fmt, in_scope, main
+from gauge_metrics.cli import fmt, in_scope, main
 from gauge_metrics.run import load
 from gauge_metrics.series import max_drawdown
 
+ELDER = 59553361  # what horizon.stellar.org reported on 2026-12-06
 
-def write_run(tmp_path, *, pools, positions, at_attribution=None, trades=None):
+
+def write_run(
+    tmp_path, *, pools, positions, at_attribution=None, trades=None, elder=None
+):
     d = tmp_path / "run"
     d.mkdir(parents=True)
-    (d / "manifest.json").write_text(json.dumps({"tool": "test", "pools": len(pools)}))
+    manifest = {"tool": "test", "pools": len(pools)}
+    if elder:
+        manifest["history_elder_ledger"] = elder
+    (d / "manifest.json").write_text(json.dumps(manifest))
     (d / "pools.jsonl").write_text("".join(json.dumps(p) + "\n" for p in pools))
     (d / "positions.jsonl").write_text("".join(json.dumps(p) + "\n" for p in positions))
     if at_attribution:
@@ -122,14 +129,30 @@ def test_positions_predating_retention_report_no_entry_basis(tmp_path, capsys):
         tmp_path,
         pools=pools,
         positions=[
-            position("p", "OLD", "600", ledger=HISTORY_ELDER_LEDGER - 1),
-            position("p", "NEW", "400", ledger=HISTORY_ELDER_LEDGER + 1),
+            position("p", "OLD", "600", ledger=ELDER - 1),
+            position("p", "NEW", "400", ledger=ELDER + 1),
         ],
         at_attribution=pools,
+        elder=ELDER,
     )
     main([str(d), "--limit", "5"])
     out = capsys.readouterr().out
     assert "1 of 2 positions moved inside the retention window" in out
+    assert "59,553,361" in out
+
+
+def test_a_run_without_the_boundary_classifies_nothing(tmp_path, capsys):
+    pools = [pool("p", trustlines=2)]
+    d = write_run(
+        tmp_path,
+        pools=pools,
+        positions=[position("p", "A", "600"), position("p", "B", "400")],
+        at_attribution=pools,
+    )
+    main([str(d), "--limit", "5"])
+    out = capsys.readouterr().out
+    assert "did not record Horizon's retention boundary" in out
+    assert "moved inside the retention window" not in out
 
 
 def test_hhi_appears_only_with_a_complete_holder_set(tmp_path, capsys):

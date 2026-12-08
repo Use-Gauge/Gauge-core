@@ -1,6 +1,6 @@
 # ADR 0001: keep the `pkg/` layout; metrics stay in `pkg/metrics`
 
-**Status:** accepted, 2026-12-02. **Owner:** maintainer.
+**Status:** superseded by [ADR 0004](0004-python-first.md), 2026-12-06. **Owner:** maintainer.
 
 ## Context
 

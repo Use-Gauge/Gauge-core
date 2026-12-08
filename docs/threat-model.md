@@ -1,9 +1,9 @@
 # Threat model
 
-Status of this document: **draft (M1 stage)**, written against the repository as it is
-today (Go ingestion, Python metrics, no API, no archive manifest hashes).
-Statuses are the honest present ones; most are open. Last verified against
-commit 813e646 on 2026-12-02.
+Status of this document: **draft (M1 stage)**. It describes the repository as
+it is: two ingestion paths (Go, and Python replacing it, ADR 0004), Python
+metrics that read only Go runs, and no API. Last verified against commit
+5fd02b3 on 2026-12-07.
 
 ## 1. Scope and what is protected
 
@@ -32,14 +32,16 @@ the project's name.
 ## 3. Data flow and trust boundaries
 
 ```
-Horizon (UNTRUSTED, assumed honest only for shape) --TLS--> pkg/horizon decoders
-   --> pkg/census writes data/runs/<id>/*.jsonl + manifest.json   [no hashes yet]
-   --> pkg/metrics (Python) reads the run files [TRUSTED as written, not verified]
-   --> CLI table / docs.   (future: API, Parquet snapshots)
+Horizon (UNTRUSTED) --TLS--> gauge.horizon client + strict models
+   --> gauge.ingest writes Parquet + manifest.json (sha256, rows)
+Horizon (UNTRUSTED) --TLS--> pkg/horizon decoders
+   --> pkg/census writes data/runs/<id>/*.jsonl + manifest.json   [hashed since 2026-12-02]
+   --> pkg/metrics (Python) reads those files [TRUSTED as written, not verified]
+   --> CLI table / docs.   (future: API)
 ```
-Assumed honest without verification: the run files on disk (no hash check);
-the pool-implied price (manipulable, no cross-check); Horizon's `liquidity_pool`
-semantics; the host's clock.
+Assumed honest without verification: the run files on disk (the metrics reader does not check their hashes);
+the pool-implied price (manipulable, no cross-check); that Horizon omits no
+record; the host's clock.
 
 ## 4. Threats
 
@@ -50,19 +52,19 @@ Statuses: mitigated | partially-mitigated | accepted | open | out-of-scope.
 |---|---|---|---|---|---|---|
 | T-G1 | Trade against a thin pool to move price/vol/IL for the window | Trader | High impact (wrong number, believable); likely on thin pools, cheap | None. No thin-pool flag, no independent price cross-check | none | open |
 | T-G2 | Dust flood distorts price series and activity | Dust bot | Medium; observed in real data | Dust threshold 0.00001 excludes dust from drawdown (a fixed constant, derived by inspection, not a documented method) | test_a_single_dust_trade_does_not_destroy_the_drawdown, test_the_thirteen_twelfths_family_is_excluded | partially-mitigated (volatility and volume not covered; threshold hard-coded) |
-| T-G3 | Horizon deprecation, outage, retention loss | Upstream | High; certain over time | Manifests record ledger bounds; docs/architecture.md names the risk | none for gap statuses | partially-mitigated (no provider interface, no off-machine archive, no GAP_IN_SERIES) |
-| T-G4 | Wrong formula / float in money path / overflow | Self, contributor | High | decimal throughout; float ban CI jobs (no-floats, python-float-boundary); hand-checked cases | test_matches_published_values, test_four_x_is_exactly_minus_one_fifth, test_dec_refuses_floats, TestAmountsRoundTripExactly, test_independent.py, test_known_wrong_il_variants_are_caught | partially-mitigated (fee retention checked on 9 trades of one pool, deposits and withdrawals untested) |
+| T-G3 | Horizon deprecation, outage, retention loss | Upstream | High; certain over time | `PoolSource` protocol; manifests record the retention boundary at both ends; [horizon-risk.md](horizon-risk.md) | test_a_run_records_what_it_read_and_where_it_stopped | partially-mitigated (one implementation, no off-machine archive, no GAP_IN_SERIES) |
+| T-G4 | Wrong formula / float in money path / overflow | Self, contributor | High | integer stroops in `src/gauge`, decimal elsewhere; float bans; int64 bounds on decode; hand-checked cases | test_no_floats.py, test_the_largest_amount_survives_a_round_trip, test_matches_published_values, test_four_x_is_exactly_minus_one_fifth, test_independent.py, test_known_wrong_il_variants_are_caught, test_reserves_follow_from_the_effects | partially-mitigated (metrics not yet ported to stroops; fee retention checked on 9 trades of one pool) |
 | T-G5 | UNKNOWN collapsed to zero | Self, consumer | High | metrics return Unknown(reason), which refuses a truth value; CLI prints a dash (the reason is not yet shown in the table) | test_no_entry_basis_yields_unknown_not_zero, test_unknown_cannot_be_used_as_a_truth_value, test_unavailable_prints_a_dash_not_zero, test_single_holder_is_unknown_not_one | partially-mitigated (typed Unknown with reason in the metrics layer; no API/Parquet layer yet to test the rest of the path) |
-| T-G6a | Unparseable amount / wrong pool shape | Horizon | Medium | strict decode | TestUnparseableAmountIsAnError, TestPoolShapeIsNotGuessed | mitigated for those cases only |
-| T-G6b | Followed pagination link leaves configured host | Horizon | High (SSRF-like) | Client.rebase | TestNextLinksAreRebasedOntoConfiguredHost, TestPageWalkNeverLeavesTheConfiguredHost | mitigated |
-| T-G6c | Oversized or truncated body, duplicate or out-of-order records, other-pool effects | Horizon | Medium | Request timeout only (30 s); no body size limit found in client.go; no dedupe; effects not ingested yet. Measured: 10 of 20 trade effects returned for one pool belonged to other pools (spike-fee-retention) | none | open |
-| T-G7 | Run files tampered, truncated or replaced | Contributor, host | High | census.Verify checks sha256 and row count per file against manifest.json; survey -verify exposes it; old runs report unverified (exit 3), not valid | TestVerifyRejectsATruncatedFile, TestVerifyRejectsAnEditedFileOfTheSameLength, TestVerifyRejectsAnUnlistedDataFile, TestVerifyReportsAnOldManifestAsUnhashedNotValid | partially-mitigated (the manifest itself is not signed; the committed 2026-09-06 runs predate hashes; no published head hash) |
+| T-G6a | Unparseable amount / wrong pool shape | Horizon | Medium | strict decoders in `gauge.horizon.models` and in Go; nothing defaulted | test_a_wrong_pool_field_is_refused, test_one_replaced_or_removed_field_never_escapes_as_another_error, test_refuses_anything_else, TestUnparseableAmountIsAnError, TestPoolShapeIsNotGuessed | mitigated for those cases only |
+| T-G6b | Server-supplied link or redirect leaves the configured host | Horizon | High (SSRF-like) | Python builds every URL from a cursor and follows no link or redirect; Go rebases links; pool ids are validated before entering a path | test_client.py, TestNextLinksAreRebasedOntoConfiguredHost, TestPageWalkNeverLeavesTheConfiguredHost | mitigated |
+| T-G6c | Oversized body, runaway paging, duplicate or out-of-order records, other-pool effects | Horizon | Medium | Python: response size cap, request budget, stuck-cursor check, other-pool effects discarded and counted. Go: none of these | test_an_oversized_holder_page_is_asked_for_again_in_smaller_pieces, test_a_single_oversized_holder_is_still_refused, test_other_pools_effects_are_not_stored, test_running_out_of_budget_leaves_no_manifest, test_client.py | partially-mitigated (no duplicate or ordering check, no detection of omitted records; Go path unchanged) |
+| T-G7 | Run files tampered, truncated or replaced | Contributor, host | High | sha256 and row count per file in both manifest formats; Go `survey -verify`, Python `manifest.verify`; a finished Python run is not overwritten | test_a_changed_file_fails_verification, test_a_finished_run_is_never_overwritten, TestVerifyRejectsATruncatedFile, TestVerifyRejectsAnEditedFileOfTheSameLength | partially-mitigated (manifests are unsigned; no reader verifies before use; the 2026-09-06 runs predate hashes) |
 | T-G8 | API injection, leakage, DoS | Reader | n/a today | no API exists | none | out-of-scope until M4; must be revisited then |
 | T-G9 | Past P&L read as forecast or as safe | Consumer | High | README and non-goals state it; no score field exists | docs only | partially-mitigated (no test possible for prose) |
-| T-G10a | Fork PR gets secrets / elevated token | Contributor | High | ci.yml triggers on pull_request (not _target); permissions: contents: read; no secrets referenced | grep of ci.yml (no test) | mitigated by absence |
-| T-G10b | Compromised or moved third-party action tag | Supply chain | High | none: actions pinned by tag (checkout@v5, setup-go@v6, setup-python@v5) | none | open |
-| T-G10c | Dependency poisoning | Supply chain | Medium | Go: go.sum with one dependency (shopspring/decimal); Python: no runtime deps | go.sum | partially-mitigated (no govulncheck job; dev deps unpinned) |
-| T-G11 | Consumer misreads a changed schema | Consumer | Medium | none: no schema version, no golden | none | open |
+| T-G10a | Fork PR gets secrets or an elevated token | Contributor | High | `.github/workflows/ci.yml` triggers on pull_request, `permissions: contents: read`, no secrets referenced | test_no_privileged_trigger_and_no_secrets, test_the_token_can_only_read | mitigated |
+| T-G10b | Compromised or moved third-party action tag | Supply chain | High | every action in ci.yml is pinned to a 40-hex commit | test_every_action_is_pinned_to_a_commit, test_the_pin_check_notices | mitigated |
+| T-G10c | Dependency poisoning | Supply chain | Medium | `uv.lock` with hashes and `uv sync --locked`; runtime dependencies are httpx and pyarrow, pinned; one Go dependency in go.sum | CI job `audit` (pip-audit over the locked set); `--locked` fails on a stale lock | partially-mitigated (Go dependencies and toolchain are not audited; govulncheck is not run) |
+| T-G11 | Consumer misreads a changed schema | Consumer | Medium | Parquet files carry a schema version and the reader refuses another; rows with wrong columns are refused | test_a_file_from_another_schema_version_is_refused, test_a_row_with_the_wrong_columns_is_refused | partially-mitigated (no golden file catches a change made without bumping the version; Go NDJSON has no version) |
 | T-G12 | Contributor metric looks right, is wrong | Contributor | High | docs/adding-a-metric.md contract; docs/maintainer-owned-areas.md | none; no CODEOWNERS | partially-mitigated |
 | T-G13 | Overclaiming scope or misdescribing LedgerLens | Self | Medium | docs/non-goals.md, docs/positioning.md | none (prose) | partially-mitigated |
 | T-G14 | Repudiation: a published figure silently edited | Maintainer, contributor | Medium | git history; docs/wrong-published-figure.md says to add dated corrections | none | partially-mitigated |
@@ -71,8 +73,8 @@ Statuses: mitigated | partially-mitigated | accepted | open | out-of-scope.
 ## 5. Abuse cases as tests
 
 Exist: those listed under Evidence. **Missing, to be written (backlog):**
-thin-pool single-trade fixture; dust-flood bound on volume metrics; oversized
-body rejected; duplicate trade id counted once; hash-mismatch run rejected;
+thin-pool single-trade fixture; dust-flood bound on volume metrics; duplicate
+trade id counted once; a reader that rejects a hash-mismatch run;
 UNKNOWN-with-reason round trip; known-wrong IL variants rejected.
 
 ## 6. Non-threats and rejected
@@ -86,8 +88,7 @@ UNKNOWN-with-reason round trip; known-wrong IL variants rejected.
 ## 7. Assumptions
 
 Horizon is honest about shape; TLS is intact; the maintainer account is not
-compromised; actions at the pinned tags are not rewritten (weak: tags, not SHAs;
-see T-G10b).
+compromised; the commits the actions are pinned to do not disappear.
 
 ## 8. Residual risk and misuse
 
@@ -110,7 +111,7 @@ change, Horizon behaviour change. Re-stamp the commit hash at the top on each ch
 
 ## Counts
 
-open: 5 (T-G1, T-G6c, T-G10b, T-G11, T-G15)
-partially-mitigated: 10 · mitigated: 3 (T-G6a, T-G6b, T-G10a) · out-of-scope: 1 (T-G8). Total 19 rows.
+open: 2 (T-G1, T-G15)
+partially-mitigated: 12 · mitigated: 4 (T-G6a, T-G6b, T-G10a, T-G10b) · out-of-scope: 1 (T-G8). Total 19 rows.
 Three weakest points: the committed runs and manifests are unsigned; pool price has no
 independent cross-check; pool-asset-only units with no fiat reference.

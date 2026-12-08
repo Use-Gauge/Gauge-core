@@ -1,22 +1,39 @@
-# Steps only the maintainer can take
+# Steps for the maintainer
 
-Nothing here has been done. The agent does not push, open issues, or change
-GitHub settings.
+These touch GitHub settings or are decisions only the maintainer can make.
 
-1. **Review and push** the local commits; confirm CI is green on `main`.
-2. **Branch protection:** require the `ci-ok` check, require review for
-   CODEOWNERS paths, forbid force-push to `main`.
-3. **Security channel:** enable GitHub private vulnerability reporting
-   (SECURITY.md assumes it) or give an email; also give a conduct contact.
-4. **Decide ADR 0002** (Go ingestion vs the Python-first PRD).
-5. **Open issues** from [backlog-proposal.md](backlog-proposal.md) at the pace
-   you can merge them. Not all at once.
-6. **Archive off-machine.** Horizon drops history older than about a year, so a
-   run on one laptop is not durable. Decide where recorded runs live (release
-   assets with checksums) and who may publish them.
-7. **Repos:** gauge-ai, gauge-frontend, gauge-contracts and the umbrella repo
-   stay private or empty until their triggers in `docs/handoff/` are met.
-   Create the org `.github` repo only when a second repo has real work.
-8. **Wave:** apply with gauge-core only, after several weeks of commits spread
-   over separate days, CI green, and enough scoped issues open and mergeable.
-9. **Tags** are cut by you (v0.1.0 after the survey is reviewed).
+## Now
+
+1. **Review `python-first` and merge it into `main`.** The M0 work is there. CI
+   runs on the branch; `main` is at `4718774`.
+2. **Remove `python-first` from the push trigger** in `ci.yml` after the merge.
+3. **Name the branch for the next sitting** (M1).
+
+## Repository settings
+
+4. Branch protection on `main`: require the `ci-ok` check, require review for
+   CODEOWNERS paths, forbid force-push.
+5. Enable GitHub private vulnerability reporting, which SECURITY.md assumes, or
+   publish an email address instead. A conduct contact is also needed.
+
+## Decisions waiting
+
+6. Where recorded runs are published (release assets with checksums) and who may
+   publish them. Horizon drops history older than about a year, so a run that
+   exists on one laptop is not durable.
+7. Whether ingestion runs on a schedule. A missed week is a permanent gap.
+8. Whether the other Gauge repositories stay private or are removed until their
+   starting conditions in [handoff/](handoff/) are met. Create the organisation
+   `.github` repository only when a second repository has real work.
+9. Thirteen commits made on 2026-09-06 and already on `main` carry a
+   `Co-Authored-By` line. Removing it means rewriting published history, which
+   the project's rules forbid; leaving it is the recommendation.
+
+## Later
+
+10. Open issues from [backlog-proposal.md](backlog-proposal.md) at the pace they
+    can be merged.
+11. Tag `v0.1.0` once the data survey is reviewed.
+12. Apply to Drips Wave with this repository only after at least three weeks of
+    real commits, a merged survey and verification document, green CI and about
+    fifteen open, scoped issues.

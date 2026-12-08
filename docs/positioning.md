@@ -9,6 +9,25 @@ records the evidence rather than the intuition.
 
 ---
 
+## Re-check, 2026-12-06: could not be repeated
+
+The findings below were read from LedgerLens's source on 2026-09-06 and have
+**not** been re-verified.
+
+```sh
+gh api orgs/Ledger-Lenz/repos --jq '.[].full_name'
+curl -s -o /dev/null -w '%{http_code}' https://github.com/Ledger-Lenz/Ledgerlens-core
+```
+
+The first command lists six public repositories (`.github`, `Ledgerlens-core`,
+`Ledgerlens-contract`, `Ledgerlens-data`, `Ledegerlens-api`,
+`Ledgerlens-dashboard`), where the 2026-09-06 reading below counted four. The
+second printed `404`, and so did the core repository's README and the two files
+this document cites. The reason is not known. Treat every statement here about
+their code as true of 2026-09-06 only.
+
+---
+
 ## What LedgerLens is, from its own source
 
 LedgerLens is real, active, and substantially built. Four public repositories,

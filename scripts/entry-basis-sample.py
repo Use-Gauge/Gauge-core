@@ -61,7 +61,10 @@ def in_scope_pools(run_dir: str) -> set[str]:
             if pool["total_trustlines"] <= 1:
                 continue
             for reserve in pool["reserves"]:
-                if reserve["asset"] == "native" and Decimal(reserve["amount"]) >= MIN_XLM:
+                if (
+                    reserve["asset"] == "native"
+                    and Decimal(reserve["amount"]) >= MIN_XLM
+                ):
                     scope.add(pool["id"])
                     break
     return scope
@@ -85,10 +88,7 @@ def candidates(run_dir: str, scope: set[str]) -> list[dict]:
 
 def net_in_window(account: str, pool_id: str) -> tuple[Decimal, int]:
     """Net shares deposited minus redeemed for this pool, within the window."""
-    url = (
-        f"https://horizon.stellar.org/accounts/{account}"
-        f"/effects?limit=200&order=desc"
-    )
+    url = f"https://horizon.stellar.org/accounts/{account}/effects?limit=200&order=desc"
     net = Decimal(0)
     events = 0
     for _ in range(MAX_PAGES):
@@ -145,7 +145,8 @@ def main(argv: list[str]) -> int:
         else:
             partial += 1
             verdict = f"partial (net {net} vs balance {balance})"
-        print(f"  {index:>3}. {account[:10]}… {pool_id[:10]}… events={events:<3} {verdict}")
+        who = f"{account[:10]}… {pool_id[:10]}…"
+        print(f"  {index:>3}. {who} events={events:<3} {verdict}")
 
     total = len(sample)
     print(f"\n=== result over {total} sampled in-window positions ===")

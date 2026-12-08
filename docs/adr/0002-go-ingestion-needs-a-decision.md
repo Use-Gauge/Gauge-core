@@ -1,6 +1,6 @@
 # ADR 0002: Go ingestion against the PRD's Python-only default
 
-**Status:** proposed. **Needs a maintainer decision; not decided by this document.**
+**Status:** superseded by [ADR 0004](0004-python-first.md), 2026-12-06: the maintainer chose Python.
 
 ## Context
 

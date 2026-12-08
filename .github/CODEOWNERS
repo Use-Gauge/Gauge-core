@@ -1,10 +1,19 @@
 # Maintainer-owned areas: see docs/maintainer-owned-areas.md.
-# Blast radius, not gatekeeping: a change here alters what a published number means.
-/pkg/metrics/gauge_metrics/     @Fury03
-/docs/metrics.md                @Fury03
-/docs/metrics-verification.md   @Fury03
-/docs/data-survey.md            @Fury03
-/docs/threat-model.md           @Fury03
-/docs/api/                      @Fury03
-/pkg/census/run.go              @Fury03
-/.github/                       @Fury03
+# Blast radius, not gatekeeping: a change here alters what a published number
+# means, or the shape other work is written against.
+/src/gauge/amounts.py            @Fury03
+/src/gauge/metrics/              @Fury03
+/src/gauge/store/                @Fury03
+/pkg/metrics/gauge_metrics/      @Fury03
+/pkg/census/                     @Fury03
+/scripts/verify_metrics.py       @Fury03
+/tests/fixtures/MANIFEST.json    @Fury03
+/pkg/horizon/testdata/           @Fury03
+/docs/metrics.md                 @Fury03
+/docs/metrics-verification.md    @Fury03
+/docs/data-survey.md             @Fury03
+/docs/threat-model.md            @Fury03
+/docs/api/                       @Fury03
+/pyproject.toml                  @Fury03
+/uv.lock                         @Fury03
+/.github/                        @Fury03
