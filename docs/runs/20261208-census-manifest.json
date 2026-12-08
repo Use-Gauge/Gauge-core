@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "files": {
+    "pools.parquet": {
+      "rows": 39683,
+      "sha256": "9e76b9cc5fbf8bdcef5f9c9ff4891aac86beb587e5a692dc785c0a33bddf9ade"
+    }
+  },
+  "finished_at": "2026-12-08T09:39:04+00:00",
+  "history_elder_ledger": {
+    "end": 59578561,
+    "start": 59578561
+  },
+  "history_latest_ledger": {
+    "end": 65886299,
+    "start": 65886282
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+    "bytes": 55521397,
+    "requests": 202,
+    "retries": 0,
+    "retry_causes": {}
+  },
+  "pages": 200,
+  "records_listed": 39683,
+  "records_repeated": 0,
+  "rejected": [],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:37:39+00:00",
+  "types_and_fees": {
+    "constant_product/30": 39683
+  }
+}

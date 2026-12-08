@@ -32,12 +32,13 @@ metrics, in `pkg/metrics/`, still read only the runs written by the Go ingestion
 
 The weakest points:
 
-- **Most per-position figures are UNKNOWN.** The survey found 81.91% of in-scope
+- **Most per-position figures are UNKNOWN.** An earlier survey found 81.91% of in-scope
   positions last changed before Horizon's retention boundary, so their entry
-  cost cannot be recovered ([survey](docs/data-survey.md)).
+  cost cannot be recovered ([survey of 2026-09-06](docs/data-survey-2026-09-06.md)).
 - **A pool's price is whatever its last trades made it.** There is no
   independent price cross-check yet.
-- **One census.** The survey describes one day; nothing in it is longitudinal.
+- **One week.** The archive covers seven days of 29 pools; nothing in it shows
+  how a figure varies over time.
 
 What can go wrong and what is tested: [threat model](docs/threat-model.md).
 
@@ -71,12 +72,13 @@ prints how many streams it stopped early. Raise `--max-pages` to read more.
 
 ## The survey
 
-Findings, each reproducible from [docs/data-survey.md](docs/data-survey.md):
+From [docs/data-survey.md](docs/data-survey.md), which is awaiting review:
 
-- **39,833** AMM pools on mainnet on 2026-09-06; one holds **54.37%** of all
-  pooled XLM.
-- Pools with more than one holder and at least 1,000 XLM: **208**.
-- **3.86%** of monetary values do not survive a `float64` round trip.
+- **39,683** classic pools on 2026-12-08, all constant-product with a 0.3% fee;
+  **86.3%** have a single trustline.
+- In **17 of 29** surveyed pools one account holds more than half the shares.
+- An effect's pool state is the state after its whole operation, not after the
+  effect.
 
 ## Other Gauge repositories
 

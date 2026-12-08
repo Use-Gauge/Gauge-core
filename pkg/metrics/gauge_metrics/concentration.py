@@ -10,7 +10,7 @@ What the data supports, and what it does not
 --------------------------------------------
 This is genuine account-level attribution, not a coarser proxy, but it is
 available only where the *complete* holder set was fetched. Three limits, all
-measured in the census of 2026-09-06 and recorded in ``docs/data-survey.md``:
+measured in the census of 2026-09-06 and recorded in ``docs/data-survey-2026-09-06.md``:
 
 1. **It is degenerate for most of the network.** 34,402 of 39,833 pools (86.37%)
    have a single trustline, where HHI is 1.0 by construction. Reporting that as

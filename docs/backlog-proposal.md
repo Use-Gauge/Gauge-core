@@ -177,7 +177,7 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 
 **Size:** S
 
-- **Context:** The survey says one pool holds 54.37% of pooled XLM; it has no profile page.
+- **Context:** The 2026-09-06 survey says one pool holds 54.37% of pooled XLM; it has no profile page.
 - **Acceptance:** docs/pools/<id>.md: reserves, holders, trade span, UNKNOWNs with reasons, command to reproduce. One pool only.
 - **Touch:** docs/pools/*
 - **Do not touch:** docs/data-survey.md

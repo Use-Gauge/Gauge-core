@@ -14,7 +14,7 @@
 | **Realised volatility** | Sample standard deviation of log returns of a pool's observed trade prices. A float, labelled as statistics. |
 | **Max drawdown** | Largest peak-to-trough fall of a value series, tracking the running peak forward in time. |
 | **Dust trade** | A trade whose amounts are so small the ledger cannot express its price at useful precision. Filtered before drawdown. |
-| **In scope** | A pool with more than one holder and a native leg of at least 1,000 XLM. See the [survey](data-survey.md). |
+| **In scope** | A pool with more than one holder and a native leg of at least 1,000 XLM. See the [survey of 2026-09-06](data-survey-2026-09-06.md). |
 | **UNKNOWN** | The result when an input is missing or unrecoverable. Carries a reason code. Never zero, never a default. |
 | **Layer** | 1 observed fact, 2 deterministic calculation, 3 probabilistic inference, 4 verifiable output. A layer is never more certain than the one beneath. |
 | **Run** | One ingestion, written under `data/runs/<UTC timestamp>/` with a manifest. |

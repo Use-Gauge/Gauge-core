@@ -15,7 +15,7 @@ Keep the existing layout. Do not rename.
 
 ## Why
 
-- Moving would rewrite the paths cited by `docs/data-survey.md`,
+- Moving would rewrite the paths cited by `docs/data-survey-2026-09-06.md`,
   `docs/metrics-verification.md`, CI and the README, to gain no behaviour.
 - Nothing is imported from outside this module, so `internal/` protects nothing
   yet. Revisit if a second Go consumer appears.

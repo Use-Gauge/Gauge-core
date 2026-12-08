@@ -1,5 +1,5 @@
 // Command survey reads an ingest run and reports the population characteristics
-// that docs/data-survey.md is written from.
+// that docs/data-survey-2026-09-06.md is written from.
 //
 // It computes nothing that resembles a risk metric. Its job is to describe what
 // is in the data — how many pools, how concentrated, how much is empty, what is

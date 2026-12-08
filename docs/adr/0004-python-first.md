@@ -38,4 +38,4 @@ Gradually, so that no published figure loses its reproduction path:
   rebasing off a foreign host, trade price direction, dust prices, pool state
   re-read at attribution time.
 - Until step 4 the repository holds two implementations of ingestion. The Go one
-  produced every figure in `docs/data-survey.md`.
+  produced every figure in `docs/data-survey-2026-09-06.md`.

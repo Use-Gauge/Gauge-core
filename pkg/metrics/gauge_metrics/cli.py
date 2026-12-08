@@ -20,7 +20,7 @@ from .run import Run, load
 from .series import max_drawdown, realised_volatility
 from .unknown import Unknown
 
-# In-scope threshold from docs/data-survey.md: enough value that the answer
+# In-scope threshold from docs/data-survey-2026-09-06.md: enough value that the answer
 # means something. A judgement, not a finding, and stated as one.
 MIN_XLM = Decimal("1000")
 

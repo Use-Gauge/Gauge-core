@@ -1,0 +1,2712 @@
+{
+ "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 1501,
+    "sha256": "05e36026b4d9dae3c300f57f14f34801aa0288780fd67fc32fe239c29e6297ec"
+   },
+   "holders.parquet": {
+    "rows": 43,
+    "sha256": "5eb4cfef55db04e9226ab81c2885c68f35f421f30c74498696ca92b7f17d6b94"
+   },
+   "operations.parquet": {
+    "rows": 1501,
+    "sha256": "7ed1b85b431167dfdf6145ea17a8116005964e0673ced1d15f5aaa51d7e962bc"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "3f78f17c94c6fff64ea741ce1de6cf11aa02c2ad50aa5e16e0ec4fcd21ec35eb"
+   },
+   "trades.parquet": {
+    "rows": 1501,
+    "sha256": "5bdaae8e998ce1603ed016c58d5e100d198ec8db226dcd6f8466c509265d6921"
+   }
+  },
+  "finished_at": "2026-12-08T09:57:07+00:00",
+  "foreign_pool_effects_discarded": 2798,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886515,
+   "start": 65886508
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 20444932,
+   "requests": 73,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:56:28+00:00",
+  "streams": {
+   "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c/effects": {
+    "complete": true,
+    "first": "282468694704746497-1",
+    "last": "282978876689965057-6",
+    "order": "asc",
+    "pages": 50,
+    "records": 9791
+   },
+   "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c/holders": {
+    "complete": true,
+    "first": "GA44L3XFW5ZGHZBGK36HRHZBMPHBNMOIYTKYVF74LPM6BR2LVFL6J4UK",
+    "last": "GDZUYHYSDJU2PUPHYBWLOMI6K6GH5EQ7UOMZXRCY4QP2DQRHUGSQHXSQ",
+    "order": "asc",
+    "pages": 2,
+    "records": 43
+   },
+   "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c/operations": {
+    "complete": true,
+    "first": "282468694704746497",
+    "last": "282978876689965057",
+    "order": "asc",
+    "pages": 9,
+    "records": 1501
+   },
+   "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c/trades": {
+    "complete": true,
+    "first": "282468694704746497-5",
+    "last": "282978876689965057-2",
+    "order": "asc",
+    "pages": 9,
+    "records": 1501
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 3127,
+    "sha256": "58ed1b54f6085b3d15c84a29f1d9c36b945b32d1558b0b1ee544adf999ce771c"
+   },
+   "holders.parquet": {
+    "rows": 8,
+    "sha256": "c9973b2cfb5230500a8402249fd9d465b1d9916498423a5df63f4e0d208c54e2"
+   },
+   "operations.parquet": {
+    "rows": 3127,
+    "sha256": "8ab8518eb75f3b46c230bd5102719aabd1ee9fef82d2e6f9a1990e1b1b738156"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "80f0eccf96960d48495db7c54e43169beca1d04393061dc6b927aace34da0747"
+   },
+   "trades.parquet": {
+    "rows": 3125,
+    "sha256": "d79d29d5cedb9907a769cd52e87ca136bee3681ddd47b0970f786ae69c7333fc"
+   }
+  },
+  "finished_at": "2026-12-08T09:56:27+00:00",
+  "foreign_pool_effects_discarded": 1921,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59578561
+  },
+  "history_latest_ledger": {
+   "end": 65886508,
+   "start": 65886462
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 34756301,
+   "requests": 140,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:52:35+00:00",
+  "streams": {
+   "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42/effects": {
+    "complete": true,
+    "first": "282464923723440129-1",
+    "last": "282978301164183553-8",
+    "order": "asc",
+    "pages": 101,
+    "records": 19854
+   },
+   "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42/holders": {
+    "complete": true,
+    "first": "GAJBXUZC6OF7WGE2INGBTUGGJTUFBX4HNO6ZNF32RNSAR4LBLE7VTB73",
+    "last": "GDHWUESYNWZT7DECR3LZXNBUBMSS4I6L7XPRNKDDRRL7XZAINL5QVHNJ",
+    "order": "asc",
+    "pages": 2,
+    "records": 8
+   },
+   "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42/operations": {
+    "complete": true,
+    "first": "282464923723440129",
+    "last": "282978301164183553",
+    "order": "asc",
+    "pages": 17,
+    "records": 3127
+   },
+   "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42/trades": {
+    "complete": true,
+    "first": "282464923723440129-2",
+    "last": "282978301164183553-0",
+    "order": "asc",
+    "pages": 17,
+    "records": 3125
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 0,
+    "sha256": "01da4840c9da45168146341aa6d62b7b59ffd84a0b770a307421b1c3c7708932"
+   },
+   "holders.parquet": {
+    "rows": 3,
+    "sha256": "acc75a93302bfde61aa1373868578d10316fd57566d408e6b5dcaa355987c2fa"
+   },
+   "operations.parquet": {
+    "rows": 0,
+    "sha256": "87424b0ab6919403ee80e435385fd0c69488803abe323ab52bdd6b57070858fa"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "81a31ef84f2a622c9f6956de7e8acbbdc49cec87eb49e5292dca8da971977d2a"
+   },
+   "trades.parquet": {
+    "rows": 0,
+    "sha256": "b1da9c840f18c609cca941d32947b037bb49af8a0a44e34887eea89ca47e8efe"
+   }
+  },
+  "finished_at": "2026-12-08T10:04:47+00:00",
+  "foreign_pool_effects_discarded": 0,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886607,
+   "start": 65886606
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 35921,
+   "requests": 8,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T10:04:35+00:00",
+  "streams": {
+   "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed/effects": {
+    "complete": true,
+    "first": null,
+    "last": "282464541470621696-0",
+    "order": "asc",
+    "pages": 1,
+    "records": 0
+   },
+   "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed/holders": {
+    "complete": true,
+    "first": "GALTQRWNPSD6BH7JX32XX7FQM55YLWD6QFVCY5AMY7YCAOMKCR6NFEPP",
+    "last": "GCRJXUNAXBO2XQ342JPS7OPQ7PDF62SB3OHADTGSP4CSBZHHFJTBW3VE",
+    "order": "asc",
+    "pages": 2,
+    "records": 3
+   },
+   "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed/operations": {
+    "complete": true,
+    "first": null,
+    "last": "282464541470621696",
+    "order": "asc",
+    "pages": 1,
+    "records": 0
+   },
+   "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed/trades": {
+    "complete": true,
+    "first": null,
+    "last": "282464541470621696-0",
+    "order": "asc",
+    "pages": 1,
+    "records": 0
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 677,
+    "sha256": "dc012804732988df9c11046a2bf18978a0813fe1e7f1b47de0ad742ee00a2aed"
+   },
+   "holders.parquet": {
+    "rows": 5,
+    "sha256": "c27f34676735474453ddf54400563e16cb2cf118b2f03716c5d75742b7a07a83"
+   },
+   "operations.parquet": {
+    "rows": 677,
+    "sha256": "dca496a37595419f9f476c81833bac5721cccf985f87acb8bb5ed92ef4929ec8"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "fb813675c2851a94e48911e46c1529b3fd1de0fee9b07be5ada5b587af2858c3"
+   },
+   "trades.parquet": {
+    "rows": 677,
+    "sha256": "ad3e3eaf73c9209ed84abe7cc0f2621dd21f1250dea598f0cfa7f52b07af9a04"
+   }
+  },
+  "finished_at": "2026-12-08T10:04:35+00:00",
+  "foreign_pool_effects_discarded": 1805,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886605,
+   "start": 65886526
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 9746204,
+   "requests": 44,
+   "retries": 7,
+   "retry_causes": {
+    "ConnectError": 6,
+    "RemoteProtocolError": 1
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:57:53+00:00",
+  "streams": {
+   "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88/effects": {
+    "complete": true,
+    "first": "282474050528620545-1",
+    "last": "282978709185904641-5",
+    "order": "asc",
+    "pages": 22,
+    "records": 4182
+   },
+   "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88/holders": {
+    "complete": true,
+    "first": "GA6L3V7QLIWFUCRBJ642F34IUAA5EOBYJE6ANU3SRIKKTETI5Q337QLT",
+    "last": "GD2BVZCMJA4ACBRKWX7XPKL37QPVTN5PKAUID4C2T54RZ535FHR5XYC4",
+    "order": "asc",
+    "pages": 2,
+    "records": 5
+   },
+   "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88/operations": {
+    "complete": true,
+    "first": "282474050528620545",
+    "last": "282978709185904641",
+    "order": "asc",
+    "pages": 5,
+    "records": 677
+   },
+   "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88/trades": {
+    "complete": true,
+    "first": "282474050528620545-5",
+    "last": "282978709185904641-2",
+    "order": "asc",
+    "pages": 5,
+    "records": 677
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 136,
+    "sha256": "cb0f9c50704a81da1f24ce68340c1844be9ebdc2a6911225b9a53612560eb1cc"
+   },
+   "holders.parquet": {
+    "rows": 3,
+    "sha256": "12c77afc8daaf86e202d85068e35411e7976c1c3d8559ad3fbf59b5c6d696133"
+   },
+   "operations.parquet": {
+    "rows": 136,
+    "sha256": "532af3f54305b793d757c78d0af3044e0c2184825749ea2da9096e4bfccae0a8"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "d0a44ce4cb816eb0ea49e37bfbeb7e2eeb9bd23a7ac7a10a04500048e8b6ff2a"
+   },
+   "trades.parquet": {
+    "rows": 136,
+    "sha256": "df4156dea1f862246745ae85418093c6302f70f430caa604a3eab0e48f23d0a2"
+   }
+  },
+  "finished_at": "2026-12-08T09:57:42+00:00",
+  "foreign_pool_effects_discarded": 368,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886523,
+   "start": 65886522
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 1703859,
+   "requests": 15,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:57:37+00:00",
+  "streams": {
+   "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e/effects": {
+    "complete": true,
+    "first": "282472951017070593-1",
+    "last": "282961537907470337-7",
+    "order": "asc",
+    "pages": 6,
+    "records": 928
+   },
+   "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e/holders": {
+    "complete": true,
+    "first": "GAVY2GZ3LRQF6EUMPSXNOARKHAU2WAQSZIRRGRUCU53F7M5QEZC6H2II",
+    "last": "GD5XC3PXVG7L7IKR2KPVK3UXMWGJJMNCKODYSTA7VCJQ23S4Q5MVN5YS",
+    "order": "asc",
+    "pages": 2,
+    "records": 3
+   },
+   "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e/operations": {
+    "complete": true,
+    "first": "282472951017070593",
+    "last": "282961537907470337",
+    "order": "asc",
+    "pages": 2,
+    "records": 136
+   },
+   "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e/trades": {
+    "complete": true,
+    "first": "282472951017070593-4",
+    "last": "282961537907470337-3",
+    "order": "asc",
+    "pages": 2,
+    "records": 136
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 795,
+    "sha256": "9d8dbe931d3863e9727a6786ce3258165a16cfa366f3b03ada374af5082d94c1"
+   },
+   "holders.parquet": {
+    "rows": 2,
+    "sha256": "cdce5b0917bfef386a33692f0b693921477a9c2bbfb4352bbc62c1b4de328bdc"
+   },
+   "operations.parquet": {
+    "rows": 795,
+    "sha256": "e8d59c62c4ebb3874fd4259c37899b58375c577a242510e2f511ac10d9d2792c"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "7d13c9df318552710d9b082b73ef2dc915aab26011fa2c15039228702364a50d"
+   },
+   "trades.parquet": {
+    "rows": 795,
+    "sha256": "8cd14a308cb0b5e2c23e5e6e989461d287b4dd76520eec59dcc59811f793265f"
+   }
+  },
+  "finished_at": "2026-12-08T09:57:37+00:00",
+  "foreign_pool_effects_discarded": 1766,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886522,
+   "start": 65886517
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 9565766,
+   "requests": 43,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:57:14+00:00",
+  "streams": {
+   "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812/effects": {
+    "complete": true,
+    "first": "282469862935158785-1",
+    "last": "282976196629712897-5",
+    "order": "asc",
+    "pages": 28,
+    "records": 5263
+   },
+   "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812/holders": {
+    "complete": true,
+    "first": "GAEVNWXDV3S66R6GXEXPB5UUII5Q5OAIVJZNRWP7X2QZEURNX4F4ZQ7V",
+    "last": "GD2N57QSNY4PTPVR72VXIBSZJC5HOFXABJ4Q256NXM6GWD2WI37XRJA2",
+    "order": "asc",
+    "pages": 2,
+    "records": 2
+   },
+   "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812/operations": {
+    "complete": true,
+    "first": "282469862935158785",
+    "last": "282976196629712897",
+    "order": "asc",
+    "pages": 5,
+    "records": 795
+   },
+   "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812/trades": {
+    "complete": true,
+    "first": "282469862935158785-2",
+    "last": "282976196629712897-2",
+    "order": "asc",
+    "pages": 5,
+    "records": 795
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 299,
+    "sha256": "575a5734168ebf981a031f1af004e057627d15d056b1f7f1929bce7405685927"
+   },
+   "holders.parquet": {
+    "rows": 3,
+    "sha256": "a06c54350bc9edb5bfbc646011757a6656c17fef68ce75577d8188b1297237bf"
+   },
+   "operations.parquet": {
+    "rows": 299,
+    "sha256": "ea8347573777bb180b109bf3b7e612ea29de8a5a36c79928e3542f8ceb6a48c3"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "a3a6d0bc5f11cd9fe233131eaecfcf191610c62237410a250f1b9d1992b111f4"
+   },
+   "trades.parquet": {
+    "rows": 299,
+    "sha256": "099b1f713bc4d3f7bce2acdc2733686705e1621727bf4ff08235aed083d31783"
+   }
+  },
+  "finished_at": "2026-12-08T09:57:53+00:00",
+  "foreign_pool_effects_discarded": 741,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886525,
+   "start": 65886523
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 4058688,
+   "requests": 22,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:57:42+00:00",
+  "streams": {
+   "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2/effects": {
+    "complete": true,
+    "first": "282483920363831297-1",
+    "last": "282956139132665857-6",
+    "order": "asc",
+    "pages": 11,
+    "records": 1940
+   },
+   "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2/holders": {
+    "complete": true,
+    "first": "GBJ7TNM37TWO7Z4EA2LBQTKJEGVZJ4TC7JZSEE7TVJQF56QXXKQ5KEOH",
+    "last": "GDXPAPJQMLSQPLGVFMAN53F2IL7WFNRXLCYB37MQXDZNQRKNKDZ56OGE",
+    "order": "asc",
+    "pages": 2,
+    "records": 3
+   },
+   "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2/operations": {
+    "complete": true,
+    "first": "282483920363831297",
+    "last": "282956139132665857",
+    "order": "asc",
+    "pages": 3,
+    "records": 299
+   },
+   "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2/trades": {
+    "complete": true,
+    "first": "282483920363831297-2",
+    "last": "282956139132665857-1",
+    "order": "asc",
+    "pages": 3,
+    "records": 299
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 76,
+    "sha256": "719a1686ef6ece61b5f403ecc75f0d15b1e3856d286cf440220b4fd0c07a5d53"
+   },
+   "holders.parquet": {
+    "rows": 2,
+    "sha256": "00ac6c7a3bc35b268738930f668b73606b1508a909cecec20f9ba575fa01a601"
+   },
+   "operations.parquet": {
+    "rows": 76,
+    "sha256": "585f9e7032fe00b541566b0deed816f2b42d75bd760da69e7794f785dc8eb0a7"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "a9570390c37809db63895009e9a435086b23d68b8483b20233253dcb6b506e7f"
+   },
+   "trades.parquet": {
+    "rows": 76,
+    "sha256": "734b13f7a4b2ce1247bd6b7903ae257cc6e495e389f4ac2b9ea722755a6bd432"
+   }
+  },
+  "finished_at": "2026-12-08T09:57:14+00:00",
+  "foreign_pool_effects_discarded": 178,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886517,
+   "start": 65886516
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 1060511,
+   "requests": 13,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:57:08+00:00",
+  "streams": {
+   "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf/effects": {
+    "complete": true,
+    "first": "282476240962097153-1",
+    "last": "282975651170156545-7",
+    "order": "asc",
+    "pages": 4,
+    "records": 582
+   },
+   "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf/holders": {
+    "complete": true,
+    "first": "GA2SX6FQGMPHR7B5MRLQQBT5UCZBPVDHV2D37FIILKY63XOEJQ2EJAWN",
+    "last": "GA4OJPEPVSUSBPE2D6MGIFC5XTCPPGQDXIYS3IGOJ5OV3VXIIB7C4GFU",
+    "order": "asc",
+    "pages": 2,
+    "records": 2
+   },
+   "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf/operations": {
+    "complete": true,
+    "first": "282476240962097153",
+    "last": "282975651170156545",
+    "order": "asc",
+    "pages": 2,
+    "records": 76
+   },
+   "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf/trades": {
+    "complete": true,
+    "first": "282476240962097153-3",
+    "last": "282975651170156545-0",
+    "order": "asc",
+    "pages": 2,
+    "records": 76
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 2804,
+    "sha256": "93d6d34af77e18cb2a485dcad3ebd69f44d0153b0de2f6ceb9299dc6b616a8c8"
+   },
+   "holders.parquet": {
+    "rows": 104,
+    "sha256": "b18aa551df871406377f44ba21b278dfe6821830c41a2b313e32b99ea6eee4c3"
+   },
+   "operations.parquet": {
+    "rows": 2804,
+    "sha256": "09f48995251a41bcdf20305789685e35184e1fadc7cd3bf0f7ed78dadc6c7e10"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "329b841ff5ef7cddc20d314df162c1275f28a98003577f67e1e11493a909bc71"
+   },
+   "trades.parquet": {
+    "rows": 2804,
+    "sha256": "f39455768a64be2fe245ec4de97b2522a04059f55ff96505d1009daa6b1f44dc"
+   }
+  },
+  "finished_at": "2026-12-08T09:52:34+00:00",
+  "foreign_pool_effects_discarded": 7370,
+  "history_elder_ledger": {
+   "end": 59578561,
+   "start": 59578561
+  },
+  "history_latest_ledger": {
+   "end": 65886458,
+   "start": 65886424
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 47539512,
+   "requests": 138,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:49:29+00:00",
+  "streams": {
+   "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949/effects": {
+    "complete": true,
+    "first": "282468170717990913-1",
+    "last": "282976269644488705-5",
+    "order": "asc",
+    "pages": 99,
+    "records": 19568
+   },
+   "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949/holders": {
+    "complete": true,
+    "first": "GA2UDXJBWHGGINKFZDDA23AMWHZ32PJSBKMS555UZNZXFNDSFNYI3UFZ",
+    "last": "GDYCZFAX2B2I2HBA5R7A55XP6DWG4MLRV67LWC56YOTJYATQ5S4EO3H5",
+    "order": "asc",
+    "pages": 3,
+    "records": 104
+   },
+   "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949/operations": {
+    "complete": true,
+    "first": "282468170717990913",
+    "last": "282976269644488705",
+    "order": "asc",
+    "pages": 16,
+    "records": 2804
+   },
+   "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949/trades": {
+    "complete": true,
+    "first": "282468170717990913-4",
+    "last": "282976269644488705-2",
+    "order": "asc",
+    "pages": 16,
+    "records": 2804
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 3027,
+    "sha256": "3eae078764d5facabba9e00de0ab57dfd682035fb973696990f553dea54541a2"
+   },
+   "holders.parquet": {
+    "rows": 1018,
+    "sha256": "9c110457060bb77c2c1fe084dd2599dd6aec4181f084d94a30bf0096ffbfb50b"
+   },
+   "operations.parquet": {
+    "rows": 3027,
+    "sha256": "7c2ef8b8f66bf3ee1bd646d7739c8fd35ed7c14a2367e7a758d18c0c500be6c6"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "2b36f997ceb3e0314e3993d20eae5e6ab4de9b01f11ede5261449e46aa488c8e"
+   },
+   "trades.parquet": {
+    "rows": 3027,
+    "sha256": "cf6fc784985de4044deb17a0ea3982cd362f59f4a85b6cd70f1068354a76c5a3"
+   }
+  },
+  "finished_at": "2026-12-08T10:28:17+00:00",
+  "foreign_pool_effects_discarded": 6298,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886888,
+   "start": 65886655
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 48495801,
+   "requests": 163,
+   "retries": 10,
+   "retry_causes": {
+    "ConnectError": 7,
+    "HTTP 503": 2,
+    "RemoteProtocolError": 1
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T10:08:38+00:00",
+  "streams": {
+   "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312/effects": {
+    "complete": true,
+    "first": "282464829233565697-1",
+    "last": "282978872394567681-10",
+    "order": "asc",
+    "pages": 110,
+    "records": 21639
+   },
+   "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312/holders": {
+    "complete": true,
+    "first": "GA2DTDQD2IM2YMX6MMAO7TJUFK7QE5ILXY4M5M3GFJCCM7IDHXJPS3HV",
+    "last": "GDZZJTNLCZF63ZIEBTRM5XO7HDYNZ32YCJ44H6IFHYNU2YSULYYK2ACV",
+    "order": "asc",
+    "pages": 7,
+    "records": 1018
+   },
+   "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312/operations": {
+    "complete": true,
+    "first": "282464829233565697",
+    "last": "282978872394567681",
+    "order": "asc",
+    "pages": 16,
+    "records": 3027
+   },
+   "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312/trades": {
+    "complete": true,
+    "first": "282464829233565697-0",
+    "last": "282978872394567681-2",
+    "order": "asc",
+    "pages": 17,
+    "records": 3027
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 6787,
+    "sha256": "42d7ae93fa1be2c937b330c7f9cfdc5c3be9b3c5290975ae6a94953292e96fc7"
+   },
+   "holders.parquet": {
+    "rows": 1566,
+    "sha256": "fa3788165e16a130e4e4ef15b5185a8ab5b2e15b3ad6a98d063fefe9f5a029ee"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "96aa5018f5c2952d117f7f9cc61d152291f4bc2003567809ae21b530ee7332e0"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "c6fc65edf37fda7474b1c682aa2d463c653153204dd4df30aa3f73eb44321c57"
+   },
+   "trades.parquet": {
+    "rows": 5767,
+    "sha256": "3e329779fe13ae483bb8d92fe3ecc9d34750be4035a26d09465bbb2f89678fd6"
+   }
+  },
+  "finished_at": "2026-12-08T12:19:29+00:00",
+  "foreign_pool_effects_discarded": 13340,
+  "history_elder_ledger": {
+   "end": 59580721,
+   "start": 59580721
+  },
+  "history_latest_ledger": {
+   "end": 65888224,
+   "start": 65888158
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 257671693,
+   "requests": 313,
+   "retries": 3,
+   "retry_causes": {
+    "HTTP 503": 3
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T12:13:57+00:00",
+  "streams": {
+   "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2/effects": {
+    "complete": true,
+    "first": "282464743336038401-1",
+    "last": "282979606833844225-7",
+    "order": "asc",
+    "pages": 189,
+    "records": 37701
+   },
+   "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2/holders": {
+    "complete": true,
+    "first": "GA224HASMOYV67OYRKBOWSTIYHZKNRI4YVUHE4VOHJBFBBZ6PMDYIQ23",
+    "last": "GDZZQB7YWBWEZNNLQSSVFKCHDYXE2XDNK4OHCP2I4PJQJWUHCPJZZ6UZ",
+    "order": "asc",
+    "pages": 33,
+    "records": 1566
+   },
+   "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2/operations": {
+    "complete": false,
+    "first": "282464743336038401",
+    "last": "282849821512286209",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2/trades": {
+    "complete": true,
+    "first": "282464743336038401-0",
+    "last": "282979606833844225-0",
+    "order": "asc",
+    "pages": 29,
+    "records": 5767
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 22049,
+    "sha256": "069fb3cea5e187567f54c2bf62071bea316047f4e873cd23ff425f5029f38e67"
+   },
+   "holders.parquet": {
+    "rows": 233,
+    "sha256": "f59a99231fc53322469043bfc4b82f8c10cfdc88e51eaeddbece55435e5db114"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "2379acf1577938febcc06b562fe1bb330fbd52478bef237a0cf0ac810cd38308"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "a1262105715a9904552db9f01054738a59c006c98614f61fa32b44213ab5be28"
+   },
+   "trades.parquet": {
+    "rows": 22043,
+    "sha256": "ede3bfce39ada2e09b707c922b510033a6eb20f50d4b8c9f900f0b443c18ad05"
+   }
+  },
+  "finished_at": "2026-12-08T11:55:45+00:00",
+  "foreign_pool_effects_discarded": 39139,
+  "history_elder_ledger": {
+   "end": 59580721,
+   "start": 59580001
+  },
+  "history_latest_ledger": {
+   "end": 65887938,
+   "start": 65887846
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 230243105,
+   "requests": 848,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T11:48:00+00:00",
+  "streams": {
+   "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110/effects": {
+    "complete": true,
+    "first": "282464567240429569-1",
+    "last": "282979666963427329-7",
+    "order": "asc",
+    "pages": 701,
+    "records": 140070
+   },
+   "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110/holders": {
+    "complete": true,
+    "first": "GA27GUBPFOMDTBBQJ54YGP4UV3TXWED53HFYQSR43YDPBOZQVU4G3SJT",
+    "last": "GDZIG5H7G5LBL3WGAE6FTQ3LCAWUXNJUPVBD46MU6L4SWMLDYAR5K5GG",
+    "order": "asc",
+    "pages": 5,
+    "records": 233
+   },
+   "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110/operations": {
+    "complete": false,
+    "first": "282464567240429569",
+    "last": "282650165662511107",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110/trades": {
+    "complete": true,
+    "first": "282464567240429569-2",
+    "last": "282979666963427329-0",
+    "order": "asc",
+    "pages": 111,
+    "records": 22043
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 16713,
+    "sha256": "8072b827aaca919264f3d948315dc220f88469f02711a226331e884ff06e97e9"
+   },
+   "holders.parquet": {
+    "rows": 45,
+    "sha256": "0a6af6c60987bf0a3d88bfffe2c83e85cfa419deb47947940675c74f598d4bd1"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "eb2bac70eff416cc831fa7257e9ee576d2ed797184d2da67f68e550dbe3dab22"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "ff3c1bb480e64c0e593ad858c36884a6e287b1e61371eea7ba55e7722301dd2a"
+   },
+   "trades.parquet": {
+    "rows": 16713,
+    "sha256": "dd2badd323870a47251bb618e762ebfbe9d7ab2e96966a9744763464d88e1724"
+   }
+  },
+  "finished_at": "2026-12-08T12:13:56+00:00",
+  "foreign_pool_effects_discarded": 38810,
+  "history_elder_ledger": {
+   "end": 59580721,
+   "start": 59580721
+  },
+  "history_latest_ledger": {
+   "end": 65888156,
+   "start": 65888075
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 191242460,
+   "requests": 714,
+   "retries": 2,
+   "retry_causes": {
+    "HTTP 503": 2
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T12:07:02+00:00",
+  "streams": {
+   "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8/effects": {
+    "complete": true,
+    "first": "282464545765670913-1",
+    "last": "282979671258206209-8",
+    "order": "asc",
+    "pages": 598,
+    "records": 119447
+   },
+   "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8/holders": {
+    "complete": true,
+    "first": "GA335IDT25RPUPMQ7OPITPYAC6OO236EWIR2QRWMH4S4EN7ZSE4SVX4Z",
+    "last": "GDV4ECJDPBBGNOKDJSF7U7B7B5F7SNLYTLU7DOIT672PTKCS3YT4YFXY",
+    "order": "asc",
+    "pages": 2,
+    "records": 45
+   },
+   "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8/operations": {
+    "complete": false,
+    "first": "282464545765670913",
+    "last": "282696723108368385",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8/trades": {
+    "complete": true,
+    "first": "282464545765670913-1",
+    "last": "282979671258206209-4",
+    "order": "asc",
+    "pages": 84,
+    "records": 16713
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 32086,
+    "sha256": "3831ccf62dc81755cdd7c88f6e6cddf473fbf5b76e46b08b6b5ab77b4746ec3a"
+   },
+   "holders.parquet": {
+    "rows": 5,
+    "sha256": "0051aaa4f53404157dd73a57d79a67f0a14c8daa18dce4f77df75ea16cb9e8fb"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "939c147918a5c7f6fcc72561ff6f3fee0de7aebbdb8b60459f9f4fc78b67b5e6"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "e3f966fb5c3846cf3c3e0116f7303b6db524e7eb204140164f8fd25c7a5a39d1"
+   },
+   "trades.parquet": {
+    "rows": 32086,
+    "sha256": "1b03dba31bf8b5ef33cc582d3820f99ba930bb1848bfe3a151916e1adcd3c5f8"
+   }
+  },
+  "finished_at": "2026-12-08T10:53:29+00:00",
+  "foreign_pool_effects_discarded": 90362,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65887192,
+   "start": 65886960
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 340221759,
+   "requests": 1274,
+   "retries": 8,
+   "retry_causes": {
+    "ConnectError": 7,
+    "RemoteProtocolError": 1
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T10:34:06+00:00",
+  "streams": {
+   "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/effects": {
+    "complete": true,
+    "first": "282464541470658561-1",
+    "last": "282979572474548225-8",
+    "order": "asc",
+    "pages": 1075,
+    "records": 214872
+   },
+   "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/holders": {
+    "complete": true,
+    "first": "GABQDX3HW6MNULPWGECOO3YUTE66M65DG34UQSVPAWC2RME2WOQQRVUG",
+    "last": "GCXXI74IL3JH3K4MD2WHTWMQ5FT3CKRLDJORDIK57S7WKIZHWZ567OGT",
+    "order": "asc",
+    "pages": 2,
+    "records": 5
+   },
+   "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/operations": {
+    "complete": false,
+    "first": "282464541470658561",
+    "last": "282534880150585350",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059/trades": {
+    "complete": true,
+    "first": "282464541470658561-0",
+    "last": "282979572474548225-0",
+    "order": "asc",
+    "pages": 161,
+    "records": 32086
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306": {
+  "failures": [
+   {
+    "error": "HTTP 404 from /liquidity_pools/507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306/trades",
+    "pool_id": "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+    "stream": "trades"
+   },
+   {
+    "error": "HTTP 404 from /liquidity_pools/507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306/operations",
+    "pool_id": "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+    "stream": "operations"
+   }
+  ],
+  "files": {
+   "effects.parquet": {
+    "rows": 0,
+    "sha256": "01da4840c9da45168146341aa6d62b7b59ffd84a0b770a307421b1c3c7708932"
+   },
+   "holders.parquet": {
+    "rows": 2,
+    "sha256": "589bb01285df36036e34a75d3e3862213ec6901aed782e47f0da30c924e4dba5"
+   },
+   "operations.parquet": {
+    "rows": 0,
+    "sha256": "87424b0ab6919403ee80e435385fd0c69488803abe323ab52bdd6b57070858fa"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "1e9e02968b9fbabb4df21de9186e424f4746eb491e3048962ab13837e3100fd8"
+   },
+   "trades.parquet": {
+    "rows": 0,
+    "sha256": "b1da9c840f18c609cca941d32947b037bb49af8a0a44e34887eea89ca47e8efe"
+   }
+  },
+  "finished_at": "2026-12-08T09:49:29+00:00",
+  "foreign_pool_effects_discarded": 0,
+  "history_elder_ledger": {
+   "end": 59578561,
+   "start": 59578561
+  },
+  "history_latest_ledger": {
+   "end": 65886424,
+   "start": 65886423
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 19912,
+   "requests": 8,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:49:25+00:00",
+  "streams": {
+   "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306/effects": {
+    "complete": true,
+    "first": null,
+    "last": "282464541470621696-0",
+    "order": "asc",
+    "pages": 1,
+    "records": 0
+   },
+   "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306/holders": {
+    "complete": true,
+    "first": "GA5MAZIWN5SUURJLMWVNMRBRO3KELZ6JVFMLYSQXFUCYVWSVP5RZK5AB",
+    "last": "GB3QF2RXI26NUTZD6U2B2DTPGYZ527SQLJOOUDCRWPPFIIHCIRBLKAMR",
+    "order": "asc",
+    "pages": 2,
+    "records": 2
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 28526,
+    "sha256": "1db960750e5cda88c732518d0af00fc2552df52a43684d18f81185e84253a4e0"
+   },
+   "holders.parquet": {
+    "rows": 2400,
+    "sha256": "aae3976ac22e2f799d1fb44691147e2f1fb9b959bb85f38e9d518cd32cdbaae8"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "eb26e0a2d70a06d6850e1eb3f47962424c5d6fa4b5922a134eccafead7ff57af"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "273bff61032c1eb84320e8d55d2cd93df8eaa3ea4ae2b912de2b9f7beea910c9"
+   },
+   "trades.parquet": {
+    "rows": 28515,
+    "sha256": "53ca008e1bcb94dfccb4d69b287ac9f6c6149106c3ff70e78fba99d37d3c6f81"
+   }
+  },
+  "finished_at": "2026-12-08T12:07:00+00:00",
+  "foreign_pool_effects_discarded": 51992,
+  "history_elder_ledger": {
+   "end": 59580721,
+   "start": 59580721
+  },
+  "history_latest_ledger": {
+   "end": 65888073,
+   "start": 65887940
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 373943379,
+   "requests": 993,
+   "retries": 1,
+   "retry_causes": {
+    "HTTP 503": 1
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T11:55:46+00:00",
+  "streams": {
+   "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e/effects": {
+    "complete": true,
+    "first": "282464588715339777-1",
+    "last": "282979572473970689-5",
+    "order": "asc",
+    "pages": 759,
+    "records": 151787
+   },
+   "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e/holders": {
+    "complete": true,
+    "first": "GA22SUFEZQ2STDOS27LSKD33KDPUVPFRE4CMEYI5RSCSVIYV4VZWPWKY",
+    "last": "GDZY2RF5DLIRLV7LNKIRJYLUKQTNRUG2KKLWCPG2T3CQFECDWSVEL34Z",
+    "order": "asc",
+    "pages": 34,
+    "records": 2400
+   },
+   "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e/operations": {
+    "complete": false,
+    "first": "282464588715339777",
+    "last": "282607181629550667",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e/trades": {
+    "complete": true,
+    "first": "282464588715339777-3",
+    "last": "282979572473970689-0",
+    "order": "asc",
+    "pages": 143,
+    "records": 28515
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 14601,
+    "sha256": "15b03f3637eba627eeed41894921ec2caf7d8ff449b83d8f0550641b1e91e0b0"
+   },
+   "holders.parquet": {
+    "rows": 7,
+    "sha256": "00c622ba134cdb68a09099e432641c49df7d2446d27419cffc216d4ddba1d339"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "e5e6435de08bdb6217e8ddbe4322553d80f31f2244bdbe45a96847b5b104349f"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "e246c3e7a78728fa8635336c64f668cdcda430e820dda8d51925225b4f03c6ac"
+   },
+   "trades.parquet": {
+    "rows": 14601,
+    "sha256": "6ef17dc8b9cc2de81ee37a9c93f2c5f0993c80eae184d56dd792aaee17031120"
+   }
+  },
+  "finished_at": "2026-12-08T11:37:33+00:00",
+  "foreign_pool_effects_discarded": 39512,
+  "history_elder_ledger": {
+   "end": 59580001,
+   "start": 59580001
+  },
+  "history_latest_ledger": {
+   "end": 65887720,
+   "start": 65887659
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 163411890,
+   "requests": 617,
+   "retries": 4,
+   "retry_causes": {
+    "HTTP 503": 4
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T11:32:21+00:00",
+  "streams": {
+   "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77/effects": {
+    "complete": true,
+    "first": "282464541470658561-1",
+    "last": "282979611129143297-8",
+    "order": "asc",
+    "pages": 509,
+    "records": 101759
+   },
+   "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77/holders": {
+    "complete": true,
+    "first": "GB2ZUCM6YWQET4HHLJKMQP7FGUES4TF32VCUYHVNICGNVISAXBSARGUN",
+    "last": "GDLTH4KKMA4R2JGKA7XKI5DLHJBUT42D5RHVK6SS6YHZZLHVLCWJAYXI",
+    "order": "asc",
+    "pages": 2,
+    "records": 7
+   },
+   "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77/operations": {
+    "complete": false,
+    "first": "282464541470658561",
+    "last": "282544659791196161",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77/trades": {
+    "complete": true,
+    "first": "282464541470658561-4",
+    "last": "282979611129143297-0",
+    "order": "asc",
+    "pages": 74,
+    "records": 14601
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 6619,
+    "sha256": "cd1f1704046770ddf17ac510af7fcfaf4f76b1a5b599184f843ea856f1086aff"
+   },
+   "holders.parquet": {
+    "rows": 70,
+    "sha256": "27263e08cc8d3e2783a463cd1833c75802c44d5037c2471621819cdee0eae3d2"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "71522f2ffa665af65e68f5c8ec9658c859f479c674340f8bede9181f204de6ca"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "c6b13c79c5a6aa9c079266b966d04f9522e3382e628adb1e1f9b01a30eac5eaf"
+   },
+   "trades.parquet": {
+    "rows": 6618,
+    "sha256": "b78d9aa22f72422dabdbe3abba3c4b66fd554b1ec5d841e51e8efd10118fb56d"
+   }
+  },
+  "finished_at": "2026-12-08T11:48:00+00:00",
+  "foreign_pool_effects_discarded": 7213,
+  "history_elder_ledger": {
+   "end": 59580001,
+   "start": 59580001
+  },
+  "history_latest_ledger": {
+   "end": 65887846,
+   "start": 65887815
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 77813827,
+   "requests": 285,
+   "retries": 2,
+   "retry_causes": {
+    "HTTP 503": 2
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T11:45:23+00:00",
+  "streams": {
+   "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f/effects": {
+    "complete": true,
+    "first": "282465653867638785-1",
+    "last": "282978842329624577-3",
+    "order": "asc",
+    "pages": 219,
+    "records": 43619
+   },
+   "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f/holders": {
+    "complete": true,
+    "first": "GA2QR3IF6ZIIDYXED7QCL7HSCHXBOWZ2OVYRRS3FYDI2SRGNQVM5ZKIC",
+    "last": "GDXMLJVCD25AXLZPM6VMQXXYN24BLRCF43PP6NTT2M4FDTQEFZOFN2LX",
+    "order": "asc",
+    "pages": 2,
+    "records": 70
+   },
+   "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f/operations": {
+    "complete": false,
+    "first": "282465653867638785",
+    "last": "282849538044096513",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f/trades": {
+    "complete": true,
+    "first": "282465653867638785-3",
+    "last": "282978842329624577-0",
+    "order": "asc",
+    "pages": 34,
+    "records": 6618
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8": {
+  "failures": [
+   {
+    "error": "HTTP 404 from /liquidity_pools/912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8/trades",
+    "pool_id": "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8",
+    "stream": "trades"
+   },
+   {
+    "error": "HTTP 404 from /liquidity_pools/912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8/operations",
+    "pool_id": "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8",
+    "stream": "operations"
+   }
+  ],
+  "files": {
+   "effects.parquet": {
+    "rows": 0,
+    "sha256": "01da4840c9da45168146341aa6d62b7b59ffd84a0b770a307421b1c3c7708932"
+   },
+   "holders.parquet": {
+    "rows": 2,
+    "sha256": "7b29ba188750e0294b7a6817af7db58c7a871b1080e345592cf59c6e7a7663f8"
+   },
+   "operations.parquet": {
+    "rows": 0,
+    "sha256": "87424b0ab6919403ee80e435385fd0c69488803abe323ab52bdd6b57070858fa"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "a8bfc0273e15d46dfe6bdc9a89e3c03a108ed61afaa16e4175442f5b7e00e772"
+   },
+   "trades.parquet": {
+    "rows": 0,
+    "sha256": "b1da9c840f18c609cca941d32947b037bb49af8a0a44e34887eea89ca47e8efe"
+   }
+  },
+  "finished_at": "2026-12-08T09:49:18+00:00",
+  "foreign_pool_effects_discarded": 0,
+  "history_elder_ledger": {
+   "end": 59578561,
+   "start": 59578561
+  },
+  "history_latest_ledger": {
+   "end": 65886422,
+   "start": 65886421
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 831939,
+   "requests": 8,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:49:12+00:00",
+  "streams": {
+   "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8/effects": {
+    "complete": true,
+    "first": null,
+    "last": "282464541470621696-0",
+    "order": "asc",
+    "pages": 1,
+    "records": 0
+   },
+   "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8/holders": {
+    "complete": true,
+    "first": "GDGZTDBXYCXQUBCVAB4RL4MOEU66MARWOMD5WUI2MQKN5PN73XJL4C5S",
+    "last": "GDSAOPLQT6JPQJ2HE25EZZMLBV6OG5GUNN54C4XF6EWSICQ64V6XHDUO",
+    "order": "asc",
+    "pages": 2,
+    "records": 2
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 54876,
+    "sha256": "e75495b7ce9751dce327fc0a3e40c490235708a312840c194cbdb0d1f34a9aab"
+   },
+   "holders.parquet": {
+    "rows": 72,
+    "sha256": "f164c0cb82b7454612eb463d7a51156dd7a7804a1b777ee024859c727320ed69"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "7bb7225aadbb7563d98b42816838f5b58d86871defe81ef57c504d0e87952b0b"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "abb6ca1a91f570cdb9ed7f4f9231146c2aff1a0ff01777b9372a0b95c2b47a2e"
+   },
+   "trades.parquet": {
+    "rows": 103575,
+    "sha256": "9b4c84716e59df377667e6a4b2125a7e4f9f3b928f7d81fa1071c9a92e78f7b4"
+   }
+  },
+  "finished_at": "2026-12-08T11:32:21+00:00",
+  "foreign_pool_effects_discarded": 90413,
+  "history_elder_ledger": {
+   "end": 59580001,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65887657,
+   "start": 65887192
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 534427796,
+   "requests": 2058,
+   "retries": 10,
+   "retry_causes": {
+    "ConnectError": 3,
+    "ConnectTimeout": 4,
+    "HTTP 503": 2,
+    "ReadTimeout": 1
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T10:53:30+00:00",
+  "streams": {
+   "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a/effects": {
+    "complete": false,
+    "first": "282464597305348097-1",
+    "last": "282919211003867211-1",
+    "order": "asc",
+    "pages": 1500,
+    "records": 300000
+   },
+   "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a/holders": {
+    "complete": true,
+    "first": "GA2HZTJFPLYZTKI3VM5BRC34KPIHZ54QXQDXSL6O27NKVSPJP6CVYZLJ",
+    "last": "GDZIBRCZC357WL5E6SBMSFS6OGQZGBVIH457AIH4Y4AEJWBJOGI5RKOU",
+    "order": "asc",
+    "pages": 2,
+    "records": 72
+   },
+   "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a/operations": {
+    "complete": false,
+    "first": "282464597305348097",
+    "last": "282541640428687361",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a/trades": {
+    "complete": true,
+    "first": "282464597305348097-5",
+    "last": "282979933251293185-1",
+    "order": "asc",
+    "pages": 518,
+    "records": 103575
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a": {
+  "failures": [
+   {
+    "error": "HTTP 404 from /liquidity_pools/9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a/trades",
+    "pool_id": "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a",
+    "stream": "trades"
+   },
+   {
+    "error": "HTTP 404 from /liquidity_pools/9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a/operations",
+    "pool_id": "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a",
+    "stream": "operations"
+   }
+  ],
+  "files": {
+   "effects.parquet": {
+    "rows": 0,
+    "sha256": "01da4840c9da45168146341aa6d62b7b59ffd84a0b770a307421b1c3c7708932"
+   },
+   "holders.parquet": {
+    "rows": 2,
+    "sha256": "16657e4060a88049ac73973abb58b9bbd4de4160e23890cd51bc8805cc30c83d"
+   },
+   "operations.parquet": {
+    "rows": 0,
+    "sha256": "87424b0ab6919403ee80e435385fd0c69488803abe323ab52bdd6b57070858fa"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "c4227ee51d3724a954a31e8ca87c66edcd2e7f03a149abedfa8dee2ca5b85217"
+   },
+   "trades.parquet": {
+    "rows": 0,
+    "sha256": "b1da9c840f18c609cca941d32947b037bb49af8a0a44e34887eea89ca47e8efe"
+   }
+  },
+  "finished_at": "2026-12-08T09:49:12+00:00",
+  "foreign_pool_effects_discarded": 0,
+  "history_elder_ledger": {
+   "end": 59578561,
+   "start": 59578561
+  },
+  "history_latest_ledger": {
+   "end": 65886421,
+   "start": 65886420
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 813540,
+   "requests": 8,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:49:07+00:00",
+  "streams": {
+   "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a/effects": {
+    "complete": true,
+    "first": null,
+    "last": "282464541470621696-0",
+    "order": "asc",
+    "pages": 1,
+    "records": 0
+   },
+   "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a/holders": {
+    "complete": true,
+    "first": "GA7Z2JM5V4MKFP6F3J7SDHVYGZV5YAKFX75SVTRELBG6PACAIPYF6FVW",
+    "last": "GDSAOPLQT6JPQJ2HE25EZZMLBV6OG5GUNN54C4XF6EWSICQ64V6XHDUO",
+    "order": "asc",
+    "pages": 2,
+    "records": 2
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 2796,
+    "sha256": "70717f5bfe7588a9710368e2a6278fd87343886bd2fa7f598473892999890dcc"
+   },
+   "holders.parquet": {
+    "rows": 1014,
+    "sha256": "53d4c3244a8b91cbaa1808126dd2e1330c73aca1c39970035833a902de200dc5"
+   },
+   "operations.parquet": {
+    "rows": 2796,
+    "sha256": "e29cee52677580d0e60f2717ac07b995c40f3e3f3381c49857e34a19d26ab68f"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "ed802c4e41d78fdbb5bad2b856195803863ae4bfb89bd085464dd8e7dcb4a7d2"
+   },
+   "trades.parquet": {
+    "rows": 2796,
+    "sha256": "544255784c197b83c70ad0f9e0a1ab5ad222cf7490041d003ec4c484fd0e7fda"
+   }
+  },
+  "finished_at": "2026-12-08T10:08:37+00:00",
+  "foreign_pool_effects_discarded": 4907,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886654,
+   "start": 65886608
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 46916045,
+   "requests": 153,
+   "retries": 1,
+   "retry_causes": {
+    "HTTP 503": 1
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T10:04:48+00:00",
+  "streams": {
+   "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288/effects": {
+    "complete": true,
+    "first": "282464820644564993-1",
+    "last": "282978618991890433-9",
+    "order": "asc",
+    "pages": 112,
+    "records": 22003
+   },
+   "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288/holders": {
+    "complete": true,
+    "first": "GA2CPVD37PNF42DRT2KIGCO7BHKZAAMA5XJRGMJRGRT6COEHJHJLUKO3",
+    "last": "GDZZJTNLCZF63ZIEBTRM5XO7HDYNZ32YCJ44H6IFHYNU2YSULYYK2ACV",
+    "order": "asc",
+    "pages": 7,
+    "records": 1014
+   },
+   "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288/operations": {
+    "complete": true,
+    "first": "282464820644564993",
+    "last": "282978618991890433",
+    "order": "asc",
+    "pages": 15,
+    "records": 2796
+   },
+   "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288/trades": {
+    "complete": true,
+    "first": "282464820644564993-1",
+    "last": "282978618991890433-3",
+    "order": "asc",
+    "pages": 15,
+    "records": 2796
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 23827,
+    "sha256": "49a0b825bfb0cad5d9038f5565da13c360a848b33334c36261f766acd9fca4bb"
+   },
+   "holders.parquet": {
+    "rows": 831,
+    "sha256": "5cb8fbd07f6027360641201b9c5e33d4fe906827b19c9ed8b670f2490273aa84"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "2316f3d192dff49be77589217bc2f9ba92cf95ab29b2797bb360d7aef6f6c2c0"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "ce3cb2cbf38fb91f704a59ff2a56eea08e355cffabdd002e70fed6571c0ab080"
+   },
+   "trades.parquet": {
+    "rows": 23797,
+    "sha256": "233c6d7f5928ec7e9fffed3bf2ebd9038baf9a06495c5b808952b8c9f8ed41c8"
+   }
+  },
+  "finished_at": "2026-12-08T12:36:46+00:00",
+  "foreign_pool_effects_discarded": 28041,
+  "history_elder_ledger": {
+   "end": 59580721,
+   "start": 59580721
+  },
+  "history_latest_ledger": {
+   "end": 65888431,
+   "start": 65888340
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 223705689,
+   "requests": 736,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T12:29:07+00:00",
+  "streams": {
+   "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088/effects": {
+    "complete": true,
+    "first": "282466285227528193-1",
+    "last": "282979207401832507-5",
+    "order": "asc",
+    "pages": 569,
+    "records": 113612
+   },
+   "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088/holders": {
+    "complete": true,
+    "first": "GA2OWF453G57QILHC5BYRXO3CRSTEDQNAAJPYDZVDH3E2X2NCUNVYIOO",
+    "last": "GDZUYUDTAHZBE24RAOZOGQ52YHVPP6676USWSYC5ITFJ5WFGJQH3J3WP",
+    "order": "asc",
+    "pages": 12,
+    "records": 831
+   },
+   "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088/operations": {
+    "complete": false,
+    "first": "282466285227528193",
+    "last": "282620977064927233",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088/trades": {
+    "complete": true,
+    "first": "282466285227528193-1",
+    "last": "282979207401832507-2",
+    "order": "asc",
+    "pages": 119,
+    "records": 23797
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 3889,
+    "sha256": "fdd2042769b2bcae42eff7d11dc9b437a356e6cd92624df5e3f6b6e1a7fe582b"
+   },
+   "holders.parquet": {
+    "rows": 1029,
+    "sha256": "daa1bebd8431c6bc6cb3d57664138fab134dbb795c49a7cdbe3c2881a241edd3"
+   },
+   "operations.parquet": {
+    "rows": 3889,
+    "sha256": "5afc90d9e18b801e83439af3eeaf64e13fcb47c2f2e70982ab644307e7c66e4d"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "7c9f9307481984db14c429822b3e5bb15d402c9e259ac1baad452cce54e58181"
+   },
+   "trades.parquet": {
+    "rows": 3889,
+    "sha256": "0795ac592264fe7a666b217bae6bafe43b26e53f8ffec6ae1b57f68bcac08a2a"
+   }
+  },
+  "finished_at": "2026-12-08T10:32:34+00:00",
+  "foreign_pool_effects_discarded": 7131,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886941,
+   "start": 65886891
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 58541107,
+   "requests": 195,
+   "retries": 2,
+   "retry_causes": {
+    "HTTP 503": 2
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T10:28:22+00:00",
+  "streams": {
+   "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be/effects": {
+    "complete": true,
+    "first": "282464807758614529-1",
+    "last": "282979666963398657-7",
+    "order": "asc",
+    "pages": 141,
+    "records": 27984
+   },
+   "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be/holders": {
+    "complete": true,
+    "first": "GA2DTDQD2IM2YMX6MMAO7TJUFK7QE5ILXY4M5M3GFJCCM7IDHXJPS3HV",
+    "last": "GDZZJTNLCZF63ZIEBTRM5XO7HDYNZ32YCJ44H6IFHYNU2YSULYYK2ACV",
+    "order": "asc",
+    "pages": 7,
+    "records": 1029
+   },
+   "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be/operations": {
+    "complete": true,
+    "first": "282464807758614529",
+    "last": "282979666963398657",
+    "order": "asc",
+    "pages": 21,
+    "records": 3889
+   },
+   "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be/trades": {
+    "complete": true,
+    "first": "282464807758614529-1",
+    "last": "282979666963398657-1",
+    "order": "asc",
+    "pages": 21,
+    "records": 3889
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 19938,
+    "sha256": "30a1c9f4c1d45c9a0bfb9aaa3c71f853af1b815ac79f161c45fe2103cd369d1c"
+   },
+   "holders.parquet": {
+    "rows": 700,
+    "sha256": "fd242d77dcf406d9e67df47eadcef3f2eb8a2f7c9991f7eed8981fed9d17e59d"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "d8b3280b483ace657156215a0b5394ac2a8a6a45b3be7759bc0adbb02ee93509"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "e4307c1677a20247aafa827ae6e3f890b9b7b0222e1c9922aecae6c931e6076e"
+   },
+   "trades.parquet": {
+    "rows": 19925,
+    "sha256": "ee075d6bdeb81e0c5dddf959f47ec3132fe52d167be56a00899f8673d9b1f88c"
+   }
+  },
+  "finished_at": "2026-12-08T12:29:05+00:00",
+  "foreign_pool_effects_discarded": 39072,
+  "history_elder_ledger": {
+   "end": 59580721,
+   "start": 59580721
+  },
+  "history_latest_ledger": {
+   "end": 65888338,
+   "start": 65888236
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 259124300,
+   "requests": 812,
+   "retries": 3,
+   "retry_causes": {
+    "HTTP 503": 3
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T12:20:27+00:00",
+  "streams": {
+   "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97/effects": {
+    "complete": true,
+    "first": "282464648844988417-1",
+    "last": "282978618991591425-3",
+    "order": "asc",
+    "pages": 655,
+    "records": 130852
+   },
+   "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97/holders": {
+    "complete": true,
+    "first": "GA27GUBPFOMDTBBQJ54YGP4UV3TXWED53HFYQSR43YDPBOZQVU4G3SJT",
+    "last": "GDZUYUDTAHZBE24RAOZOGQ52YHVPP6676USWSYC5ITFJ5WFGJQH3J3WP",
+    "order": "asc",
+    "pages": 14,
+    "records": 700
+   },
+   "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97/operations": {
+    "complete": false,
+    "first": "282464648844988417",
+    "last": "282652111282921473",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97/trades": {
+    "complete": true,
+    "first": "282464648844988417-4",
+    "last": "282978618991591425-0",
+    "order": "asc",
+    "pages": 100,
+    "records": 19925
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 694,
+    "sha256": "18ff7f7d8e6ae372771063b9b82c50ce14893d33f9f62d2841389721ba292577"
+   },
+   "holders.parquet": {
+    "rows": 1039,
+    "sha256": "fcc5747001950773caff9ed6ccbd48bc7ad206f2d63cc9cc59dde56aa2021e84"
+   },
+   "operations.parquet": {
+    "rows": 694,
+    "sha256": "64db3e5a0ea877ab82d2cf913eeb322e7435a340c64a7c2d195a36c44c847236"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "5c998b76513a0af2b85608fcd70e8cc6b6944775a4150ecbd94a9d651e86bc8b"
+   },
+   "trades.parquet": {
+    "rows": 694,
+    "sha256": "871b3a696924c60f7508d29534eb2d9a2fddc2bd9b3e2486f1e31e685742209f"
+   }
+  },
+  "finished_at": "2026-12-08T10:34:06+00:00",
+  "foreign_pool_effects_discarded": 1660,
+  "history_elder_ledger": {
+   "end": 59579281,
+   "start": 59579281
+  },
+  "history_latest_ledger": {
+   "end": 65886959,
+   "start": 65886941
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 20934813,
+   "requests": 47,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T10:32:34+00:00",
+  "streams": {
+   "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3/effects": {
+    "complete": true,
+    "first": "282464919428673537-1",
+    "last": "282977863077609473-7",
+    "order": "asc",
+    "pages": 27,
+    "records": 5192
+   },
+   "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3/holders": {
+    "complete": true,
+    "first": "GA2CPVD37PNF42DRT2KIGCO7BHKZAAMA5XJRGMJRGRT6COEHJHJLUKO3",
+    "last": "GDZZJTNLCZF63ZIEBTRM5XO7HDYNZ32YCJ44H6IFHYNU2YSULYYK2ACV",
+    "order": "asc",
+    "pages": 7,
+    "records": 1039
+   },
+   "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3/operations": {
+    "complete": true,
+    "first": "282464919428673537",
+    "last": "282977863077609473",
+    "order": "asc",
+    "pages": 5,
+    "records": 694
+   },
+   "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3/trades": {
+    "complete": true,
+    "first": "282464919428673537-2",
+    "last": "282977863077609473-0",
+    "order": "asc",
+    "pages": 5,
+    "records": 694
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79": {
+  "failures": [
+   {
+    "error": "HTTP 404 from /liquidity_pools/e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79/trades",
+    "pool_id": "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79",
+    "stream": "trades"
+   },
+   {
+    "error": "HTTP 404 from /liquidity_pools/e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79/operations",
+    "pool_id": "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79",
+    "stream": "operations"
+   }
+  ],
+  "files": {
+   "effects.parquet": {
+    "rows": 0,
+    "sha256": "01da4840c9da45168146341aa6d62b7b59ffd84a0b770a307421b1c3c7708932"
+   },
+   "holders.parquet": {
+    "rows": 3,
+    "sha256": "9d242297a372136d73b680bdbb96166caa9b215d1a5898a590d46a740a5ce169"
+   },
+   "operations.parquet": {
+    "rows": 0,
+    "sha256": "87424b0ab6919403ee80e435385fd0c69488803abe323ab52bdd6b57070858fa"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "c2ebd9c0d77eda1907ad0524a5f8d489881fd4e4f20442ce3dcdccbb7b47c595"
+   },
+   "trades.parquet": {
+    "rows": 0,
+    "sha256": "b1da9c840f18c609cca941d32947b037bb49af8a0a44e34887eea89ca47e8efe"
+   }
+  },
+  "finished_at": "2026-12-08T09:49:25+00:00",
+  "foreign_pool_effects_discarded": 0,
+  "history_elder_ledger": {
+   "end": 59578561,
+   "start": 59578561
+  },
+  "history_latest_ledger": {
+   "end": 65886423,
+   "start": 65886422
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 1363777,
+   "requests": 8,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T09:49:18+00:00",
+  "streams": {
+   "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79/effects": {
+    "complete": true,
+    "first": null,
+    "last": "282464541470621696-0",
+    "order": "asc",
+    "pages": 1,
+    "records": 0
+   },
+   "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79/holders": {
+    "complete": true,
+    "first": "GA7Z2JM5V4MKFP6F3J7SDHVYGZV5YAKFX75SVTRELBG6PACAIPYF6FVW",
+    "last": "GDSAOPLQT6JPQJ2HE25EZZMLBV6OG5GUNN54C4XF6EWSICQ64V6XHDUO",
+    "order": "asc",
+    "pages": 2,
+    "records": 3
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 31,
+    "sha256": "a2d0819fbe9753278d60593b4eb57f3473b68f8d224642fc14601348a46b158e"
+   },
+   "holders.parquet": {
+    "rows": 651,
+    "sha256": "4e678f6b3b531a109defc547f4440ac129066e1716eae828a69e78a1ffa2b123"
+   },
+   "operations.parquet": {
+    "rows": 42,
+    "sha256": "fea7cee1f95a8520931e93d9aa6ae0a7eef724fc8c016d7140bd940efb0b0b2b"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "2b2aa56d3330d270d47494b6aa197fbf714c0105d5932baf718da138c343f421"
+   },
+   "trades.parquet": {
+    "rows": 13,
+    "sha256": "8a24d98e6ff97e401f07c74319feb8011297da2db5e4b9ee9f2c3f7dbe861324"
+   }
+  },
+  "finished_at": "2026-12-08T12:20:27+00:00",
+  "foreign_pool_effects_discarded": 28,
+  "history_elder_ledger": {
+   "end": 59580721,
+   "start": 59580721
+  },
+  "history_latest_ledger": {
+   "end": 65888235,
+   "start": 65888224
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 50219430,
+   "requests": 33,
+   "retries": 0,
+   "retry_causes": {}
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T12:19:29+00:00",
+  "streams": {
+   "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0/effects": {
+    "complete": true,
+    "first": "282495160292610049-1",
+    "last": "282974860895006721-1",
+    "order": "asc",
+    "pages": 2,
+    "records": 96
+   },
+   "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0/holders": {
+    "complete": true,
+    "first": "GA27GUBPFOMDTBBQJ54YGP4UV3TXWED53HFYQSR43YDPBOZQVU4G3SJT",
+    "last": "GDZYY7RHIHPDBBOYHUUYKXZNO5O3PS64ZIT5WP7MKMYCYO57ZAOC6J6B",
+    "order": "asc",
+    "pages": 13,
+    "records": 651
+   },
+   "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0/operations": {
+    "complete": true,
+    "first": "282495160292610049",
+    "last": "282974860895006721",
+    "order": "asc",
+    "pages": 2,
+    "records": 42
+   },
+   "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0/trades": {
+    "complete": true,
+    "first": "282521694600454145-5",
+    "last": "282899866471243777-0",
+    "order": "asc",
+    "pages": 2,
+    "records": 13
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ },
+ "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e": {
+  "failures": [],
+  "files": {
+   "effects.parquet": {
+    "rows": 13909,
+    "sha256": "ae7db95b8311b431be3d01d5bb9963e480c52f90074bdef40f3666232bb0bfb0"
+   },
+   "holders.parquet": {
+    "rows": 230,
+    "sha256": "d7224216a9dd8e1d352a7296f2f630476a3783214ba579f6ff52dca7d8a6237f"
+   },
+   "operations.parquet": {
+    "rows": 5000,
+    "sha256": "5b9901b9036f45c77e128ec96c4e22ee15c822eee22156fe869b1135be839cca"
+   },
+   "pools.parquet": {
+    "rows": 1,
+    "sha256": "332c31404d0c6fead45da81b8e3ef9286217666f843e77736959de2bb1773c1c"
+   },
+   "trades.parquet": {
+    "rows": 13906,
+    "sha256": "43b5a5bf606e7e34e53a3bd198e2b0c0388f6dbd852e6d6f9ed02a6d8f633cb5"
+   }
+  },
+  "finished_at": "2026-12-08T11:45:22+00:00",
+  "foreign_pool_effects_discarded": 24961,
+  "history_elder_ledger": {
+   "end": 59580001,
+   "start": 59580001
+  },
+  "history_latest_ledger": {
+   "end": 65887814,
+   "start": 65887721
+  },
+  "horizon_url": "https://horizon.stellar.org",
+  "horizon_version": "30.0.1-6f7cff3903be1df4fb980a12910a1313c5d7d8dd",
+  "http": {
+   "bytes": 165638359,
+   "requests": 528,
+   "retries": 3,
+   "retry_causes": {
+    "HTTP 503": 3
+   }
+  },
+  "max_pages_per_stream": {
+   "effects": 1500,
+   "holders": 200,
+   "operations": 25,
+   "trades": 1500
+  },
+  "pools_requested": [
+   "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e"
+  ],
+  "schema_version": "2",
+  "started_at": "2026-12-08T11:37:34+00:00",
+  "streams": {
+   "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e/effects": {
+    "complete": true,
+    "first": "282464846413553667-1",
+    "last": "282978507322077185-7",
+    "order": "asc",
+    "pages": 417,
+    "records": 83317
+   },
+   "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e/holders": {
+    "complete": true,
+    "first": "GA2QR3IF6ZIIDYXED7QCL7HSCHXBOWZ2OVYRRS3FYDI2SRGNQVM5ZKIC",
+    "last": "GDZUYUDTAHZBE24RAOZOGQ52YHVPP6676USWSYC5ITFJ5WFGJQH3J3WP",
+    "order": "asc",
+    "pages": 6,
+    "records": 230
+   },
+   "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e/operations": {
+    "complete": false,
+    "first": "282464846413553667",
+    "last": "282512812608348161",
+    "order": "asc",
+    "pages": 25,
+    "records": 5000
+   },
+   "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e/trades": {
+    "complete": true,
+    "first": "282464846413553667-1",
+    "last": "282978507322077185-0",
+    "order": "asc",
+    "pages": 70,
+    "records": 13906
+   }
+  },
+  "unrecognised_effects": [],
+  "window_ledgers": [
+   65766401,
+   65886400
+  ]
+ }
+}
