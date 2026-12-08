@@ -14,7 +14,7 @@ been re-checked against current Stellar RPC documentation.
 | Risk | Today | Not yet |
 |---|---|---|
 | The endpoint goes away | Code reads a `PoolSource` protocol (`src/gauge/horizon/provider.py`), not the client | No second implementation, so the protocol is untested against one |
-| History rolls off | Every run records `history_elder_ledger` at its start and end | No off-machine archive; no backfill decision (M2) |
+| History rolls off | Every run records `history_elder_ledger` at its start and end | One archive on one machine ([ADR 0003](adr/0003-backfill.md), proposed); no schedule |
 | A response changes shape | Strict decoding: a missing or malformed field fails and nothing is defaulted; extra fields are ignored | No scheduled check against live Horizon |
 | Hostile or broken responses | No server-supplied link is followed, no redirect is followed, bodies are size-capped, requests are budgeted | Duplicate and out-of-order records are not detected |
 
@@ -45,4 +45,6 @@ that runs offline over recorded responses (`tests/fixtures/`).
 - Whether the effects feed is complete: the reconciliation above would show a
   missed change between two records, not records missing from either end of a
   window.
-- `trade_aggregations` is recorded but nothing decodes it yet.
+- `trade_aggregations` counts pool and order-book trades together (checked for
+  two hours of XLM/USDC, [result](runs/20261208-trade-aggregations.json)), so it
+  is not an independent price. Nothing decodes it.

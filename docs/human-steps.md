@@ -4,10 +4,15 @@ These touch GitHub settings or are decisions only the maintainer can make.
 
 ## Now
 
-1. **Review `python-first` and merge it into `main`.** The M0 work is there. CI
-   runs on the branch; `main` is at `4718774`.
-2. **Remove `python-first` from the push trigger** in `ci.yml` after the merge.
-3. **Name the branch for the next sitting** (M1).
+1. **Review [the data survey](data-survey.md).** Metric work (M3) waits for it.
+   Three things in it need your decision:
+   - the dust treatment it proposes;
+   - the backfill window in [ADR 0003](adr/0003-backfill.md);
+   - whether the 29 pools are the right set.
+2. **Back up `data/archive/` and `data/census/`.** They are on one machine and
+   git ignores them. Horizon will eventually drop the ledgers they came from.
+3. **Review `python-first` and merge it into `main`.** `main` is at `4718774`.
+   Then remove `python-first` from the push trigger in `ci.yml`.
 
 ## Repository settings
 
