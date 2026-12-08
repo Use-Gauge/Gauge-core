@@ -11,3 +11,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 .hypothesis/
+
+# The survey archive and census: too large for git, verified by their manifests.
+data/archive/
+data/census/

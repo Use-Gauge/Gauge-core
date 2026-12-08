@@ -1,0 +1,238 @@
+{
+  "census_sha256": "9e76b9cc5fbf8bdcef5f9c9ff4891aac86beb587e5a692dc785c0a33bddf9ade",
+  "census_started_at": "2026-12-08T09:37:39+00:00",
+  "pools": [
+    {
+      "id": "a468d41d8e9b8f3c7209651608b74b7db7ac9952dcae0cdf24871d1d9c7b0088",
+      "assets": [
+        "native",
+        "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "ac3c3766ff4277e6074a843a46cba97a91ff1a9039a0dd0a90c7c98213745c97",
+      "assets": [
+        "native",
+        "SHX:GDSTRSHXHGJ7ZIVRBXEYE5Q74XUVCUSEKEBR7UCHEUUEK72N7I7KJ6JH"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "e2a9f5911d196616998717a24bdaae599b957f46948785d3140e58116459dea0",
+      "assets": [
+        "native",
+        "yXLM:GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "36009c163d095cc05a20f415f9ae2709993c1430506931075376005ada4696d2",
+      "assets": [
+        "native",
+        "LDEX:GCTAWY73CNMLONWUID7TMJT55NW4MS2MHMW26O222UGG2PRFE6ZXEH7N"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "4e4c68baf2ea9ef222803b6f2063c08a35b4dd26225ddf08fea54254721f05b8",
+      "assets": [
+        "native",
+        "BTCLN:GDPKQ2TSNJOFSEE7XSUXPWRP27H6GFGLWD7JCHNEYYWQVGFA543EVBVT"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "59fa1dc57433dcfbd2db7319d26cb3da1f28f2d8095a3ec36ad4ef9cadb0013e",
+      "assets": [
+        "native",
+        "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "3fdb3afae74f0db26bd1b8cbf292743df687dde6d037cbf4790cba37dc63a110",
+      "assets": [
+        "native",
+        "VELO:GDM4RQUQQUVSKQA7S6EM7XBZP3FCGH4Q7CL6TABQ7B2BEJ5ERARM2M5M"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "74eb471f4145a19822ce0e57a1319ee1dbe706f5fed5656eca03fb603eef911f",
+      "assets": [
+        "native",
+        "BTC:GDPJALI4AZKUU2W426U5WKMAT6CN3AJRPIIRYR2YM54TL2GDWO5O2MZM"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "f18e8dbbf99edc6d4cbae9a1cd88aacc90983b2559dd48d2913d256cad34d92e",
+      "assets": [
+        "native",
+        "XRP:GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "5ad134fceee1a9bf50809b9aa8aafd3d78f2a36c9cd3a4fb5e84fe1359cfdc77",
+      "assets": [
+        "native",
+        "MTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "961aa6a2edc1709c19f2c28351a6a41b3aa187358e0d35c8d679ca7b889c639a",
+      "assets": [
+        "native",
+        "ETH:GBFXOHVAS43OIWNIO7XLRJAHT3BICFEIKOJLZVXNT572MISM4CMGSOCC"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "4ed8d49dd64134a2a19e8e2f0f035df095dfe6443a487af5018e6974a2065059",
+      "assets": [
+        "native",
+        "EURMTL:GACKTN5DAZGWXRWB2WLM6OPBDHAMT6SJNGLJZPQMEZBUR4JUGBX2UK7V"
+      ],
+      "rationale": "among the largest by XLM reserve"
+    },
+    {
+      "id": "d5c5426c3de9ac4e84efe834fe7ff90832bad4c62007238397803c5d826e8cc3",
+      "assets": [
+        "AMM:GARQ7O5JPBD2DDVEFFZ2LVWH77BYSC7K7RMGI7W5GLRVSWPHZBNGBDOQ",
+        "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+      ],
+      "rationale": "no XLM leg: among the most trustlines"
+    },
+    {
+      "id": "a4c9aa3095120b31772916fd18aca0f6906752099325deb8f813c2ce8bbd07be",
+      "assets": [
+        "AMM:GARQ7O5JPBD2DDVEFFZ2LVWH77BYSC7K7RMGI7W5GLRVSWPHZBNGBDOQ",
+        "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+      ],
+      "rationale": "no XLM leg: among the most trustlines"
+    },
+    {
+      "id": "199f77d0163c1c441f84fa75cc16cb7f0f6ba585c84b2d1acdcfbcfccd549312",
+      "assets": [
+        "AMM:GARQ7O5JPBD2DDVEFFZ2LVWH77BYSC7K7RMGI7W5GLRVSWPHZBNGBDOQ",
+        "yXLM:GARDNV3Q7YGT4AKSDF25LT32YSCCW4EV22Y2TV3I2PU2MMXJTEDL5T55"
+      ],
+      "rationale": "no XLM leg: among the most trustlines"
+    },
+    {
+      "id": "988355af9fc7278644e991606ee2e19789ed8fcfb17df8b861b752d9eb6d2288",
+      "assets": [
+        "AMM:GARQ7O5JPBD2DDVEFFZ2LVWH77BYSC7K7RMGI7W5GLRVSWPHZBNGBDOQ",
+        "XRP:GBXRPL45NPHCVMFFAYZVUVFFVKSIZ362ZXFP7I2ETNQ3QKZMFLPRDTD5"
+      ],
+      "rationale": "no XLM leg: among the most trustlines"
+    },
+    {
+      "id": "02e4600ed018740803d22731af181dbb6edb305d0905a14a3ad63260e3c690ed",
+      "assets": [
+        "native",
+        "eMIL:GC2WZF42EXZXVPVKYJGEZJE2AENQYHBTCXO3JXQMF33UJP33GRF5A2DK"
+      ],
+      "rationale": "thin: 10 to 100 XLM, lowest pool id"
+    },
+    {
+      "id": "02f143753cb67265eec42b039068dc643e13810ce389d899a9eef6656bf5eb88",
+      "assets": [
+        "native",
+        "AXL:GD6PQQAIG5FSIBKGM5FH7RUUSKP5V4VT2VWDX5OHDEEZFPPUYAU2RKUR"
+      ],
+      "rationale": "thin: 10 to 100 XLM, lowest pool id"
+    },
+    {
+      "id": "0426a50a1097fc69a77d96b48f99dcdf8427c09c534fce6a25d51abcdc05c0d2",
+      "assets": [
+        "native",
+        "LP:GAF2F7BJYLGLUVVQ5OXZ5ETAXU4XBYS24LDN3XZ677YRVTCLIXJA35IQ"
+      ],
+      "rationale": "thin: 10 to 100 XLM, lowest pool id"
+    },
+    {
+      "id": "0368eee8b5fbf9498166ff6f69b91a2edd73ad0cbb3d5004a794be79f0a2b73e",
+      "assets": [
+        "native",
+        "X:GAVY2GZ3LRQF6EUMPSXNOARKHAU2WAQSZIRRGRUCU53F7M5QEZC6H2II"
+      ],
+      "rationale": "thin: 100 to 1,000 XLM, lowest pool id"
+    },
+    {
+      "id": "03a8b8e1de86b24ba7a183d67b9e163f1c75bd9b7cec3926a89bd68a152df812",
+      "assets": [
+        "native",
+        "GRACE:GCXNSZQ6PQ6P5EPULQ5KCQ72IXXYGFATMRLHBQLWKVOPIDAU5LWYTHXZ"
+      ],
+      "rationale": "thin: 100 to 1,000 XLM, lowest pool id"
+    },
+    {
+      "id": "04536e5ffb4138455233e3610318efa563730d2b8796477209c8021a5bd86daf",
+      "assets": [
+        "native",
+        "TRUMPET:GA3VI5ERI2F5OEYGKWYXYXBEZLG4NDO5OCQ3FXI5SJRE2QZUJ7XMM6LW"
+      ],
+      "rationale": "thin: 100 to 1,000 XLM, lowest pool id"
+    },
+    {
+      "id": "015b936abb3447ebcc302e54e77d751790683d2a8475e2a3070d694b078ff87c",
+      "assets": [
+        "native",
+        "RBT:GCMSCRWZ3QBOI6AF75B5ZWDBXOSMIRW4FSBZH5OI65Y4H4GVH7LPSOYS"
+      ],
+      "rationale": "thin: 1,000 to 10,000 XLM, lowest pool id"
+    },
+    {
+      "id": "02002cb976154f8afc010425aa66b74f26a4269485b652001be9dd75d0aa3c42",
+      "assets": [
+        "native",
+        "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+      ],
+      "rationale": "thin: 1,000 to 10,000 XLM, lowest pool id"
+    },
+    {
+      "id": "08ae2415f00b42f07465c939a756fec88a8c852178e53fa8d284e82514a8a949",
+      "assets": [
+        "native",
+        "NLT:GAX25ZVO4JVPEDK3R7EUFCGVI5XCOQGMVGQNZVFLGY2RWTBIQBW2ZNLT"
+      ],
+      "rationale": "thin: 1,000 to 10,000 XLM, lowest pool id"
+    },
+    {
+      "id": "507b6ba7676045c579a89d84e77b457e5a9238af73697c5f04b1dde626876306",
+      "assets": [
+        "native",
+        "MACV:GDAY56STMHCTGW3T6GY6UBRV6OGF6QKL4RI373Y3OS2K5S2IYODNK3KS"
+      ],
+      "rationale": "stale: unchanged since before retained history, most XLM"
+    },
+    {
+      "id": "e009df1b1c89c4e749541e77346ed1e89f67dc8eed6a3305a8154c1f8f0cce79",
+      "assets": [
+        "native",
+        "TERENX:GCL6FFYTZ4I3LUVMXA4HHMBIYFALR7WP5F6ACLTPHGLOSEW5EJ2D77MP"
+      ],
+      "rationale": "stale: unchanged since before retained history, most XLM"
+    },
+    {
+      "id": "912f1e51086b864ec505c8fa24ff8bfca8029055789a88c943569aff3c2c1bd8",
+      "assets": [
+        "native",
+        "GME:GDIVPKVVP7ZRW63ZKZJWUOG3WNXDOQBCSDSHTJ6FMES5UOBBUSHRX5OB"
+      ],
+      "rationale": "stale: unchanged since before retained history, most XLM"
+    },
+    {
+      "id": "9698cafd25d72ff73fa3e33daf4f2cda20fa4abeadc126356d497e85f60b2f2a",
+      "assets": [
+        "native",
+        "WUSD:GDADXXLLLWQPALK7VFVXGY4W3QVFPUKS3UE3XPKSQHGIRPTJOWVCS7PI"
+      ],
+      "rationale": "stale: unchanged since before retained history, most XLM"
+    }
+  ]
+}
