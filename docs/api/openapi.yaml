@@ -45,7 +45,9 @@ paths:
         - {name: snapshot, in: query, description: Snapshot id; defaults to the latest, schema: {type: string}}
       responses:
         "200":
-          description: Metric envelopes, one per metric id
+          description: >
+            Metric envelopes. A metric that compares two moments appears once
+            for each `since`; every other metric appears once.
           content:
             application/json:
               schema:
@@ -107,6 +109,13 @@ components:
       properties:
         metric: {type: string, enum: [il, fee_yield, net_pnl, hhi, top_holder_share, max_drawdown, realised_vol]}
         layer: {type: integer, enum: [2], description: "2 = deterministic calculation. 3 is reserved for gauge-ai."}
+        since:
+          type: object
+          description: When the measured window began, for a metric that compares two moments.
+          required: [at, ledger]
+          properties:
+            at: {type: string, format: date-time}
+            ledger: {type: integer}
         status: {type: string, enum: [OK, UNKNOWN]}
         value: {type: string, description: decimal string; realised_vol is a statistic and is a decimal string of a float}
         unit: {type: string, example: fraction}
