@@ -1,14 +1,15 @@
 # Kickoff brief: gauge-frontend
 
-**Not created.** Do not scaffold before the trigger holds and the human says go.
+**Started 2026-12-25** in [Gauge-frontend](https://github.com/Use-Gauge/Gauge-frontend),
+on the maintainer's go. There is still no server. The site is built from files that
+`python -m gauge_metrics.export` writes in the shape of the API.
 
 ## Trigger
 
 All of:
-1. gauge-core serves a documented read API (spec: [openapi.yaml](../api/openapi.yaml);
-   **no server exists yet**).
-2. At least 2 weeks of snapshots are served (none are, as of this writing).
-3. gauge-ai has a baseline (not started).
+1. gauge-core serves a documented read API (spec: [openapi.yaml](../api/openapi.yaml)).
+2. At least 2 weeks of snapshots are served.
+3. gauge-ai has a baseline.
 4. The human says go.
 
 ## Inputs

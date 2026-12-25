@@ -37,7 +37,9 @@ The weakest points:
   cost cannot be recovered ([survey](docs/data-survey.md)).
 - **A pool's price is whatever its last trades made it.** There is no
   independent price cross-check yet.
-- **One census.** The survey describes one day; nothing in it is longitudinal.
+- **One census.** The survey describes one day. Weekly pool states going back about a
+  year can be read for a fixed list of pools, but that list was made at one moment, so
+  pools that had already closed are missing.
 
 What can go wrong and what is tested: [threat model](docs/threat-model.md).
 
@@ -69,6 +71,17 @@ uv run --no-sync python -m gauge.ingest --out data/runs/mine \
 It reads the newest page of trades and effects and one page of holders, so it
 prints how many streams it stopped early. Raise `--max-pages` to read more.
 
+A year of weekly pool states, and what a deposit would have done over them:
+
+```sh
+uv run --no-sync python -m gauge.ingest.history --out data/runs/history
+cd pkg/metrics && uv run --no-sync --project ../.. python -m gauge_metrics.export \
+  ../../data/runs/history --pools ../../data/pools.json --out ../../data/runs/api
+```
+
+The first command makes about 1,700 requests, one at a time, and takes from a few
+minutes to half an hour.
+
 ## The survey
 
 Findings, each reproducible from [docs/data-survey.md](docs/data-survey.md):
@@ -80,9 +93,12 @@ Findings, each reproducible from [docs/data-survey.md](docs/data-survey.md):
 
 ## Other Gauge repositories
 
-This is the core, and the only Gauge repository with work in it. A model layer,
-a dashboard and an on-chain attestation are separate repositories that have not
-started; their starting conditions are in [docs/handoff/](docs/handoff/).
+This is the core. Three smaller repositories use what it writes:
+
+- [Gauge-contracts](https://github.com/Use-Gauge/Gauge-contracts): the data contract
+  they share, and a checker for it. Not an on-chain contract.
+- [Gauge-ai](https://github.com/Use-Gauge/Gauge-ai): tested ranges for next week.
+- [Gauge-frontend](https://github.com/Use-Gauge/Gauge-frontend): a site that shows both.
 
 ## Contributing
 

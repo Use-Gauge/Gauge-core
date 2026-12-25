@@ -4,6 +4,9 @@ Capability-based, not date-based. No release has been tagged; tags are cut by th
 
 ## Unreleased (toward v0.1 Survey)
 
+- `python -m gauge.ingest.history` reads each pool's state at the end of every week
+  Horizon retains. `python -m gauge_metrics.export` turns that into the read API's
+  responses, as files. API metrics can carry `since`, the start of their window.
 - Python ingestion refuses trades, effects and operations that arrive out of order,
   and counts and drops repeated records. The manifest has `duplicates_dropped`.
 - Python ingestion: a provider protocol, a bounded Horizon client, strict record

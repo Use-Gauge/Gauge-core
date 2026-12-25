@@ -1,7 +1,9 @@
 # gauge-contracts: deferred
 
-**Not created, and nothing here should start it.** The only artefact in this
-repo for it is the [OpenAPI spec](../api/openapi.yaml).
+This is about an **on-chain** contract, and nothing here should start one. The
+[Gauge-contracts](https://github.com/Use-Gauge/Gauge-contracts) repository holds
+the data contract between the Gauge repositories instead: a schema and a checker
+that has to agree with the [OpenAPI spec](../api/openapi.yaml).
 
 ## Why deferred
 
