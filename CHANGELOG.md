@@ -4,6 +4,8 @@ Capability-based, not date-based. No release has been tagged; tags are cut by th
 
 ## Unreleased (toward v0.1 Survey)
 
+- Python ingestion refuses trades, effects and operations that arrive out of order,
+  and counts and drops repeated records. The manifest has `duplicates_dropped`.
 - Python ingestion: a provider protocol, a bounded Horizon client, strict record
   decoding, Parquet runs with hashed manifests, and recorded fixtures.
 - Python-first (ADR 0004): `src/gauge/` with a hash-locked toolchain and strict

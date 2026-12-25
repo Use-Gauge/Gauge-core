@@ -243,22 +243,14 @@ Items marked *maintainer* touch [maintainer-owned areas](maintainer-owned-areas.
 - **Do not touch:** survey docs
 - **Test command:** `make race`
 
-## 25. Count a duplicated record once
+## 25. ~~Count a duplicated record once~~ — done 2026-12-25
 
-**Size:** S
+`src/gauge/ingest/cursor.py`. A repeat is dropped and counted per stream as
+`duplicates_dropped`; two different records under one token fail the stream.
 
-- **Context:** Ingestion stores whatever a page returns. A record repeated across two pages is stored twice and would be counted twice.
-- **Acceptance:** A repeated paging token in one stream is stored once and counted in the manifest; two different records with the same token fail the stream.
-- **Touch:** src/gauge/ingest/, tests/unit/test_ingest.py
-- **Do not touch:** the Parquet columns
-- **Test command:** `uv run --no-sync pytest -q`
+## 26. ~~Reject a page that is out of order~~ — done 2026-12-25
 
-## 26. Reject a page that is out of order
-
-**Size:** S
-
-- **Context:** Ingestion sorts rows before writing, which would hide a server returning records out of order, and the resume cursor assumes order.
-- **Acceptance:** A stream whose paging tokens do not move strictly in the requested order fails and is listed under `failures`. Holder streams, whose tokens are account ids, are covered or explicitly excluded with a reason.
-- **Touch:** src/gauge/ingest/cursor.py, tests/unit/test_ingest.py
-- **Do not touch:** the client's retry and budget logic
-- **Test command:** `uv run --no-sync pytest -q`
+Trades, effects and operations are checked against the order asked for, starting
+from the cursor. Holder streams are excluded: their tokens are account ids, and
+Horizon does not document how it sorts them. The pool census does not go through
+`walk`: it counts repeats already, and its order is not checked.
