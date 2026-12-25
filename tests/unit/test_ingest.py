@@ -1,12 +1,14 @@
 """Ingestion over recorded records, served through the PoolSource protocol."""
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from gauge.horizon.client import BudgetExceeded, HorizonError
+from gauge.horizon.models import DecodeError
 from gauge.horizon.provider import Order, Page, Record
 from gauge.ingest.cursor import ledger_of, walk
 from gauge.ingest.snapshot import Plan, snapshot
@@ -59,7 +61,10 @@ class FromFixtures:
     def operations(
         self, pool_id: str, cursor: str | None = None, order: Order = "asc"
     ) -> Page:
-        return page_of(records("operations_busy"), cursor, self.size)
+        # Recorded newest first; serve it in the order asked for.
+        newest_first = records("operations_busy")
+        ordered = newest_first if order == "desc" else newest_first[::-1]
+        return page_of(ordered, cursor, self.size)
 
     def effects(
         self, pool_id: str, cursor: str | None = None, order: Order = "asc"
@@ -226,3 +231,83 @@ def test_streams_left_out_of_the_plan_are_not_read(tmp_path: Path) -> None:
         plan=Plan(streams={"holders": 5}),
     )
     assert list(record["streams"]) == [f"{POOL}/holders"]
+
+
+def tokens(*numbers: int) -> list[Record]:
+    return [{"paging_token": f"{n}-1"} for n in numbers]
+
+
+def pages(*batches: list[Record]) -> Callable[[str | None], Page]:
+    """A server that answers with these pages, whatever cursor it is given."""
+    left = [Page(b, b[-1]["paging_token"]) for b in batches] + [Page([], None)]
+    return lambda cursor: left.pop(0)
+
+
+def test_a_record_repeated_on_the_next_page_is_kept_once() -> None:
+    got = walk(pages(tokens(1, 2, 3), tokens(2, 3, 4)), max_pages=9, order="asc")
+    assert got.records == tokens(1, 2, 3, 4)
+    assert got.duplicates == 2
+
+
+@pytest.mark.parametrize("order", ["asc", None])
+def test_two_records_with_one_token_fail(order: Order | None) -> None:
+    changed = [{"paging_token": "2-1", "amount": "5"}]
+    with pytest.raises(DecodeError, match="share the token 2-1"):
+        walk(pages(tokens(1, 2), changed), max_pages=9, order=order)
+
+
+@pytest.mark.parametrize(
+    ("order", "good", "bad"),
+    [("asc", (9, 10, 11), (9, 11, 10)), ("desc", (11, 10, 9), (10, 11, 9))],
+)
+def test_a_stream_that_goes_back_fails(
+    order: Order, good: tuple[int, ...], bad: tuple[int, ...]
+) -> None:
+    # 9 to 10 also shows tokens are compared as numbers, not as text.
+    assert len(walk(pages(tokens(*good)), max_pages=9, order=order).records) == 3
+    with pytest.raises(DecodeError, match="out of order"):
+        walk(pages(tokens(*bad)), max_pages=9, order=order)
+
+
+def test_order_is_checked_from_the_cursor_and_across_pages() -> None:
+    with pytest.raises(DecodeError, match="out of order"):
+        walk(pages(tokens(4)), start="5-0", max_pages=9, order="asc")
+    with pytest.raises(DecodeError, match="out of order"):
+        walk(pages(tokens(1, 5), tokens(3)), max_pages=9, order="asc")
+
+
+@pytest.mark.parametrize("token", [7, "", "1-", "-1", "one", "\u0661-1"])
+def test_a_token_that_is_not_one_fails_as_a_decode_error(token: Any) -> None:
+    with pytest.raises(DecodeError):
+        walk(pages([{"paging_token": token}]), max_pages=9, order="asc")
+
+
+def test_a_run_lists_the_disorder_and_stores_none_of_the_stream(
+    tmp_path: Path,
+) -> None:
+    source = FromFixtures()
+    source.effect_records = [*source.effect_records[1:3], source.effect_records[0]]
+    record = run(source, tmp_path)
+    assert [f["stream"] for f in record["failures"]] == ["effects"]
+    assert "out of order" in record["failures"][0]["error"]
+    assert parquet.read(tmp_path, "effects") == []
+
+
+def test_a_run_counts_what_it_dropped(tmp_path: Path) -> None:
+    class Repeating(FromFixtures):
+        """Starts each page with the last record of the one before."""
+
+        def effects(
+            self, pool_id: str, cursor: str | None = None, order: Order = "asc"
+        ) -> Page:
+            page = super().effects(pool_id, cursor, order)
+            if cursor is None or not page.records:
+                return page
+            repeated = [r for r in self.effect_records if r["paging_token"] == cursor]
+            return Page([*repeated, *page.records], page.next_cursor)
+
+    plain = run(FromFixtures(), tmp_path / "plain")
+    repeated = run(Repeating(), tmp_path / "repeated")
+    assert repeated["streams"][f"{POOL}/effects"]["duplicates_dropped"] == 2
+    assert plain["streams"][f"{POOL}/effects"]["duplicates_dropped"] == 0
+    assert repeated["files"] == plain["files"]

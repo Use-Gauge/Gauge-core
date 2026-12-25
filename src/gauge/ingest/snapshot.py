@@ -16,7 +16,7 @@ from typing import Any
 from gauge.horizon import models
 from gauge.horizon.client import BudgetExceeded, HorizonError
 from gauge.horizon.provider import Order, Page, PoolSource, Record
-from gauge.ingest.cursor import Walk, walk
+from gauge.ingest.cursor import Walk, token_key, walk
 from gauge.store import manifest, parquet
 from gauge.store.schema import SCHEMA_VERSION, SCHEMAS
 
@@ -169,10 +169,6 @@ class Plan:
     )
 
 
-def _token_order(row: Row) -> tuple[int, ...]:
-    return tuple(int(part) for part in row["paging_token"].split("-"))
-
-
 def _pool(run: _Run, source: PoolSource, pool_id: str, plan: Plan) -> None:
     def attempt(stream: str, work: Callable[[], None]) -> None:
         try:
@@ -211,10 +207,14 @@ def _pool(run: _Run, source: PoolSource, pool_id: str, plan: Plan) -> None:
                 start=start,
                 max_pages=plan.streams[name] or plan.max_pages,
                 through_ledger=through,
+                # Holder tokens are account ids. Horizon does not document how
+                # it sorts those, so their order is not checked.
+                order=None if name == "holders" else order,
             )
             run.tables[name] += rows(run, pool_id, walked.records)
             run.streams[f"{pool_id}/{name}"] = {
                 "records": len(walked.records),
+                "duplicates_dropped": walked.duplicates,
                 "pages": walked.pages,
                 "first": walked.first,
                 "last": walked.last,
@@ -259,7 +259,7 @@ def snapshot(
     files = {}
     for name, rows in run.tables.items():
         if "paging_token" in SCHEMAS[name].names:  # type: ignore[attr-defined]
-            rows.sort(key=lambda r: (r["pool_id"], _token_order(r)))
+            rows.sort(key=lambda r: (r["pool_id"], token_key(r["paging_token"])))
         digest, count = parquet.write(directory, name, rows)
         files[f"{name}.parquet"] = {"sha256": digest, "rows": count}
 
