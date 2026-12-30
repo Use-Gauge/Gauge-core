@@ -1,7 +1,8 @@
 # Kickoff brief: gauge-ai
 
-**Not created.** This is the brief for when it is. Do not scaffold the repo
-before the trigger below holds *and* the human says go.
+**Started 2026-12-25** in [Gauge-ai](https://github.com/Use-Gauge/Gauge-ai). The
+history condition is met by reading past pool states from Horizon
+([spike, corrected](../spikes/spike-min-history.md)), and the maintainer said go.
 
 ## Trigger
 
@@ -10,8 +11,7 @@ All of:
    and a stable v0.1 [API spec](../api/openapi.yaml) (all present as of this
    writing; "stable" is the human's call).
 2. The history condition in [spike-min-history](../spikes/spike-min-history.md)
-   holds — currently **not met** (0 weeks of snapshots; see the spike for the
-   numbers and the alternative path).
+   holds.
 3. The human says go.
 
 ## Goal
@@ -52,7 +52,7 @@ and the baseline's score. Output decimals as strings.
 3. A test that every output carries `layer: 3` and a confidence statement.
 4. Reproducible from a pinned run with one command.
 
-## Questions to answer first
+## Answered
 
-Is a fee model acceptable as layer 3 when fee accrual cannot be observed
-(spike §"Reading it", item 1)?
+No fee model is needed: fees stay in the reserves, so the change in what a share
+can claim already includes them.
